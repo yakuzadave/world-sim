@@ -1,0 +1,351 @@
+{
+  "nodes": [
+    {
+      "id": "a400000000000001",
+      "type": "group",
+      "x": -80,
+      "y": -80,
+      "width": 2240,
+      "height": 900,
+      "label": "Controlled heat/toxicity expansion batch",
+      "color": "3"
+    },
+    {
+      "id": "a400000000000002",
+      "type": "file",
+      "x": 0,
+      "y": 0,
+      "width": 360,
+      "height": 150,
+      "file": "00_System/Expansion Design Notes.md"
+    },
+    {
+      "id": "a400000000000003",
+      "type": "file",
+      "x": 420,
+      "y": 0,
+      "width": 300,
+      "height": 150,
+      "file": "01_Rules/Resources/heat.md"
+    },
+    {
+      "id": "a400000000000004",
+      "type": "file",
+      "x": 760,
+      "y": 0,
+      "width": 300,
+      "height": 150,
+      "file": "01_Rules/Resources/toxicity.md"
+    },
+    {
+      "id": "a400000000000005",
+      "type": "text",
+      "x": 1100,
+      "y": 0,
+      "width": 420,
+      "height": 150,
+      "color": "5",
+      "text": "## Pressure clocks\n\nHeat tracks attention, warrants, witnesses, and faction scrutiny. Toxicity tracks bad air, chemical exposure, poisons, and leaking implants."
+    },
+    {
+      "id": "a400000000000006",
+      "type": "file",
+      "x": 0,
+      "y": 230,
+      "width": 300,
+      "height": 150,
+      "file": "01_Rules/Skills/Heat Sink.md"
+    },
+    {
+      "id": "a400000000000007",
+      "type": "file",
+      "x": 340,
+      "y": 230,
+      "width": 300,
+      "height": 150,
+      "file": "01_Rules/Skills/Chem Resilience.md"
+    },
+    {
+      "id": "a400000000000008",
+      "type": "file",
+      "x": 680,
+      "y": 230,
+      "width": 300,
+      "height": 150,
+      "file": "01_Rules/Skills/Hazard Scan.md"
+    },
+    {
+      "id": "a400000000000009",
+      "type": "file",
+      "x": 1060,
+      "y": 230,
+      "width": 300,
+      "height": 150,
+      "file": "01_Rules/Abilities/Heat Dump.md"
+    },
+    {
+      "id": "a40000000000000a",
+      "type": "file",
+      "x": 1400,
+      "y": 230,
+      "width": 300,
+      "height": 150,
+      "file": "01_Rules/Abilities/Toxin Flush.md"
+    },
+    {
+      "id": "a40000000000000b",
+      "type": "file",
+      "x": 0,
+      "y": 460,
+      "width": 300,
+      "height": 150,
+      "file": "01_Rules/Triggers/Heat Spike.md"
+    },
+    {
+      "id": "a40000000000000c",
+      "type": "file",
+      "x": 340,
+      "y": 460,
+      "width": 300,
+      "height": 150,
+      "file": "01_Rules/Triggers/Toxic Spill.md"
+    },
+    {
+      "id": "a40000000000000d",
+      "type": "file",
+      "x": 680,
+      "y": 460,
+      "width": 300,
+      "height": 150,
+      "file": "01_Rules/Triggers/Augment Glitch.md"
+    },
+    {
+      "id": "a40000000000000e",
+      "type": "file",
+      "x": 1020,
+      "y": 460,
+      "width": 300,
+      "height": 150,
+      "file": "01_Rules/Triggers/Rumor Spread.md"
+    },
+    {
+      "id": "a40000000000000f",
+      "type": "file",
+      "x": 0,
+      "y": 690,
+      "width": 300,
+      "height": 150,
+      "file": "03_Factions/Bone Dust Reclaimers.md"
+    },
+    {
+      "id": "a400000000000010",
+      "type": "file",
+      "x": 340,
+      "y": 690,
+      "width": 300,
+      "height": 150,
+      "file": "02_World/Regions/Sintered Barrens.md"
+    },
+    {
+      "id": "a400000000000011",
+      "type": "file",
+      "x": 680,
+      "y": 690,
+      "width": 300,
+      "height": 150,
+      "file": "02_World/Locations/Bone Filter Fields.md"
+    },
+    {
+      "id": "a400000000000012",
+      "type": "file",
+      "x": 1020,
+      "y": 690,
+      "width": 300,
+      "height": 150,
+      "file": "02_World/Locations/Shardwind Gate.md"
+    },
+    {
+      "id": "a400000000000013",
+      "type": "file",
+      "x": 1400,
+      "y": 460,
+      "width": 300,
+      "height": 150,
+      "file": "05_Player/Traits/Heat Magnet.md"
+    },
+    {
+      "id": "a400000000000014",
+      "type": "file",
+      "x": 1740,
+      "y": 460,
+      "width": 300,
+      "height": 150,
+      "file": "05_Player/Traits/Bone Dust Ties.md"
+    },
+    {
+      "id": "a400000000000015",
+      "type": "text",
+      "x": 1560,
+      "y": 0,
+      "width": 440,
+      "height": 170,
+      "color": "1",
+      "text": "## Guardrail\n\nProve heat and toxicity first. Do not promote radiation or power as core mechanics until this loop has play evidence."
+    }
+  ],
+  "edges": [
+    {
+      "id": "b400000000000001",
+      "fromNode": "a400000000000002",
+      "fromSide": "right",
+      "toNode": "a400000000000003",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "heat"
+    },
+    {
+      "id": "b400000000000002",
+      "fromNode": "a400000000000002",
+      "fromSide": "right",
+      "toNode": "a400000000000004",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "toxicity"
+    },
+    {
+      "id": "b400000000000003",
+      "fromNode": "a400000000000003",
+      "fromSide": "bottom",
+      "toNode": "a400000000000006",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "managed by"
+    },
+    {
+      "id": "b400000000000004",
+      "fromNode": "a400000000000004",
+      "fromSide": "bottom",
+      "toNode": "a400000000000007",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "resisted by"
+    },
+    {
+      "id": "b400000000000005",
+      "fromNode": "a400000000000004",
+      "fromSide": "bottom",
+      "toNode": "a400000000000008",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "detected by"
+    },
+    {
+      "id": "b400000000000006",
+      "fromNode": "a400000000000006",
+      "fromSide": "right",
+      "toNode": "a400000000000009",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "ability"
+    },
+    {
+      "id": "b400000000000007",
+      "fromNode": "a400000000000007",
+      "fromSide": "right",
+      "toNode": "a40000000000000a",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "ability"
+    },
+    {
+      "id": "b400000000000008",
+      "fromNode": "a400000000000003",
+      "fromSide": "bottom",
+      "toNode": "a40000000000000b",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "trigger"
+    },
+    {
+      "id": "b400000000000009",
+      "fromNode": "a400000000000004",
+      "fromSide": "bottom",
+      "toNode": "a40000000000000c",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "trigger"
+    },
+    {
+      "id": "b40000000000000a",
+      "fromNode": "a400000000000004",
+      "fromSide": "bottom",
+      "toNode": "a40000000000000d",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "implant leak"
+    },
+    {
+      "id": "b40000000000000b",
+      "fromNode": "a400000000000003",
+      "fromSide": "bottom",
+      "toNode": "a40000000000000e",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "public consequences"
+    },
+    {
+      "id": "b40000000000000c",
+      "fromNode": "a40000000000000f",
+      "fromSide": "right",
+      "toNode": "a400000000000010",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "works the barrens"
+    },
+    {
+      "id": "b40000000000000d",
+      "fromNode": "a400000000000010",
+      "fromSide": "right",
+      "toNode": "a400000000000011",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "location"
+    },
+    {
+      "id": "b40000000000000e",
+      "fromNode": "a400000000000010",
+      "fromSide": "right",
+      "toNode": "a400000000000012",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "gateway"
+    },
+    {
+      "id": "b40000000000000f",
+      "fromNode": "a400000000000003",
+      "fromSide": "bottom",
+      "toNode": "a400000000000013",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "burden"
+    },
+    {
+      "id": "b400000000000010",
+      "fromNode": "a40000000000000f",
+      "fromSide": "right",
+      "toNode": "a400000000000014",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "affiliation"
+    },
+    {
+      "id": "b400000000000011",
+      "fromNode": "a400000000000015",
+      "fromSide": "bottom",
+      "toNode": "a400000000000005",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "design intent"
+    }
+  ]
+}

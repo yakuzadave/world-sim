@@ -1,0 +1,230 @@
+{
+  "nodes": [
+    {
+      "id": "a200000000000001",
+      "type": "group",
+      "x": -80,
+      "y": -80,
+      "width": 2100,
+      "height": 820,
+      "label": "Safe Voyage/Vantarum JSON migration workflow",
+      "color": "2"
+    },
+    {
+      "id": "a200000000000002",
+      "type": "text",
+      "x": 0,
+      "y": 0,
+      "width": 360,
+      "height": 160,
+      "color": "6",
+      "text": "# Import migration workflow\n\nNever import unknown JSON directly into the canonical vault. Scratch first, review, then promote deliberately."
+    },
+    {
+      "id": "a200000000000003",
+      "type": "file",
+      "x": 420,
+      "y": 0,
+      "width": 360,
+      "height": 160,
+      "file": "00_System/Import Voyage JSON.md"
+    },
+    {
+      "id": "a200000000000004",
+      "type": "text",
+      "x": 820,
+      "y": 0,
+      "width": 360,
+      "height": 160,
+      "color": "3",
+      "text": "## Source JSON\n\nIdentify the real source file. Record path, schema variants, unsupported sections, and any unresolved relationships."
+    },
+    {
+      "id": "a200000000000005",
+      "type": "text",
+      "x": 1220,
+      "y": 0,
+      "width": 360,
+      "height": 160,
+      "color": "4",
+      "text": "## Scratch vault\n\nCopy the canonical vault outside the workspace. Import into scratch with merge mode. Keep scratch until reviewed."
+    },
+    {
+      "id": "a200000000000006",
+      "type": "file",
+      "x": 1620,
+      "y": 0,
+      "width": 320,
+      "height": 160,
+      "file": "99_Sidecar/vantarum_sidecar/import_voyage.py"
+    },
+    {
+      "id": "a200000000000007",
+      "type": "text",
+      "x": 0,
+      "y": 240,
+      "width": 360,
+      "height": 180,
+      "color": "5",
+      "text": "## Run import\n\n`vantarum import-voyage --vault <scratch> --input <source.json> --mode merge`\n\nGenerated import reports live under scratch `09_Exports/`."
+    },
+    {
+      "id": "a200000000000008",
+      "type": "text",
+      "x": 420,
+      "y": 240,
+      "width": 360,
+      "height": 180,
+      "color": "2",
+      "text": "## Validate scratch\n\nRun index, validate, strict validation, compile runtime, compile Voyage, and report against the scratch vault."
+    },
+    {
+      "id": "a200000000000009",
+      "type": "file",
+      "x": 820,
+      "y": 240,
+      "width": 360,
+      "height": 180,
+      "file": "99_Sidecar/tests/test_import_realistic_legacy.py"
+    },
+    {
+      "id": "a20000000000000a",
+      "type": "text",
+      "x": 1220,
+      "y": 240,
+      "width": 360,
+      "height": 180,
+      "color": "1",
+      "text": "## Fix mappings only if needed\n\nIf real schema drift appears, add tests first, patch importer/compiler/validator, then rerun scratch import."
+    },
+    {
+      "id": "a20000000000000b",
+      "type": "text",
+      "x": 1620,
+      "y": 240,
+      "width": 320,
+      "height": 180,
+      "color": "4",
+      "text": "## Promote deliberately\n\nDo not bulk-copy everything. Promote only clean notes that preserve source-of-truth and pass validation."
+    },
+    {
+      "id": "a20000000000000c",
+      "type": "file",
+      "x": 420,
+      "y": 500,
+      "width": 360,
+      "height": 160,
+      "file": "00_System/Validation Settings.md"
+    },
+    {
+      "id": "a20000000000000d",
+      "type": "file",
+      "x": 820,
+      "y": 500,
+      "width": 360,
+      "height": 160,
+      "file": "09_Exports/export_report.md"
+    }
+  ],
+  "edges": [
+    {
+      "id": "b200000000000001",
+      "fromNode": "a200000000000002",
+      "fromSide": "right",
+      "toNode": "a200000000000003",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "read guidance"
+    },
+    {
+      "id": "b200000000000002",
+      "fromNode": "a200000000000003",
+      "fromSide": "right",
+      "toNode": "a200000000000004",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "select source"
+    },
+    {
+      "id": "b200000000000003",
+      "fromNode": "a200000000000004",
+      "fromSide": "right",
+      "toNode": "a200000000000005",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "copy vault"
+    },
+    {
+      "id": "b200000000000004",
+      "fromNode": "a200000000000005",
+      "fromSide": "right",
+      "toNode": "a200000000000006",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "use importer"
+    },
+    {
+      "id": "b200000000000005",
+      "fromNode": "a200000000000006",
+      "fromSide": "bottom",
+      "toNode": "a200000000000007",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "run merge"
+    },
+    {
+      "id": "b200000000000006",
+      "fromNode": "a200000000000007",
+      "fromSide": "right",
+      "toNode": "a200000000000008",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "verify"
+    },
+    {
+      "id": "b200000000000007",
+      "fromNode": "a200000000000008",
+      "fromSide": "right",
+      "toNode": "a200000000000009",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "cover with tests"
+    },
+    {
+      "id": "b200000000000008",
+      "fromNode": "a200000000000009",
+      "fromSide": "right",
+      "toNode": "a20000000000000a",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "harden"
+    },
+    {
+      "id": "b200000000000009",
+      "fromNode": "a20000000000000a",
+      "fromSide": "right",
+      "toNode": "a20000000000000b",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "promote"
+    },
+    {
+      "id": "b20000000000000a",
+      "fromNode": "a200000000000008",
+      "fromSide": "bottom",
+      "toNode": "a20000000000000c",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "policies"
+    },
+    {
+      "id": "b20000000000000b",
+      "fromNode": "a200000000000008",
+      "fromSide": "bottom",
+      "toNode": "a20000000000000d",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "export health"
+    }
+  ]
+}

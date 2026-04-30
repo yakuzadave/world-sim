@@ -1,0 +1,12 @@
+{
+    "hooks": {
+        "Stop": [
+            {
+                "type": "command",
+                "command": "python -B 99_Sidecar/hooks/stop_report.py",
+                "windows": "python -B 99_Sidecar\\hooks\\stop_report.py",
+                "timeout": 180
+            }
+        ]
+    }
+}

@@ -1,0 +1,12 @@
+{
+    "hooks": {
+        "SubagentStop": [
+            {
+                "type": "command",
+                "command": "python -B 99_Sidecar/hooks/subagent_stop_verify.py",
+                "windows": "python -B 99_Sidecar\\hooks\\subagent_stop_verify.py",
+                "timeout": 90
+            }
+        ]
+    }
+}

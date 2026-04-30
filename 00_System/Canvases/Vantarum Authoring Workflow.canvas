@@ -1,0 +1,201 @@
+{
+  "nodes": [
+    {
+      "id": "a100000000000001",
+      "type": "group",
+      "x": -80,
+      "y": -80,
+      "width": 2020,
+      "height": 760,
+      "label": "Daily vault authoring loop",
+      "color": "5"
+    },
+    {
+      "id": "a100000000000002",
+      "type": "text",
+      "x": 0,
+      "y": 0,
+      "width": 360,
+      "height": 140,
+      "color": "6",
+      "text": "# Vantarum authoring workflow\n\nUse the vault as source of truth. Edit Markdown notes, validate with the sidecar, then regenerate exports."
+    },
+    {
+      "id": "a100000000000003",
+      "type": "file",
+      "x": 420,
+      "y": 0,
+      "width": 360,
+      "height": 180,
+      "file": "AGENTS.md"
+    },
+    {
+      "id": "a100000000000004",
+      "type": "file",
+      "x": 820,
+      "y": 0,
+      "width": 430,
+      "height": 180,
+      "file": ".github/prompts/vantarum-vault-steward-expansion.prompt.md"
+    },
+    {
+      "id": "a100000000000005",
+      "type": "file",
+      "x": 1290,
+      "y": 0,
+      "width": 360,
+      "height": 180,
+      "file": "00_System/Schema Notes.md"
+    },
+    {
+      "id": "a100000000000006",
+      "type": "text",
+      "x": 0,
+      "y": 230,
+      "width": 360,
+      "height": 160,
+      "color": "4",
+      "text": "## Choose work mode\n\n- Content expansion\n- Content refinement\n- Import/migration\n- Sidecar development\n- Runtime preparation"
+    },
+    {
+      "id": "a100000000000007",
+      "type": "text",
+      "x": 420,
+      "y": 250,
+      "width": 360,
+      "height": 180,
+      "color": "3",
+      "text": "## Edit source notes\n\nRead target files first. Preserve stable IDs. Pair wiki links with stable IDs. Keep new mechanics draft and bespoke-only unless reviewed."
+    },
+    {
+      "id": "a100000000000008",
+      "type": "file",
+      "x": 820,
+      "y": 250,
+      "width": 360,
+      "height": 180,
+      "file": "00_System/Validation Checklist.md"
+    },
+    {
+      "id": "a100000000000009",
+      "type": "text",
+      "x": 1220,
+      "y": 250,
+      "width": 380,
+      "height": 200,
+      "color": "2",
+      "text": "## Validate + compile\n\nRun index, validate, strict validation, warnings-as-errors when relevant, then compile runtime and Voyage exports."
+    },
+    {
+      "id": "a10000000000000a",
+      "type": "file",
+      "x": 1640,
+      "y": 250,
+      "width": 260,
+      "height": 180,
+      "file": "09_Exports/export_report.md"
+    },
+    {
+      "id": "a10000000000000b",
+      "type": "text",
+      "x": 420,
+      "y": 500,
+      "width": 500,
+      "height": 120,
+      "color": "1",
+      "text": "## Never edit generated exports as source\n\nIf an export looks wrong, fix the Markdown source or sidecar compiler, then regenerate."
+    },
+    {
+      "id": "a10000000000000c",
+      "type": "file",
+      "x": 980,
+      "y": 500,
+      "width": 360,
+      "height": 120,
+      "file": "99_Sidecar/README.md"
+    }
+  ],
+  "edges": [
+    {
+      "id": "b100000000000001",
+      "fromNode": "a100000000000002",
+      "fromSide": "right",
+      "toNode": "a100000000000003",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "start with"
+    },
+    {
+      "id": "b100000000000002",
+      "fromNode": "a100000000000003",
+      "fromSide": "right",
+      "toNode": "a100000000000004",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "daily prompt"
+    },
+    {
+      "id": "b100000000000003",
+      "fromNode": "a100000000000004",
+      "fromSide": "right",
+      "toNode": "a100000000000005",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "schema rules"
+    },
+    {
+      "id": "b100000000000004",
+      "fromNode": "a100000000000002",
+      "fromSide": "bottom",
+      "toNode": "a100000000000006",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "select mode"
+    },
+    {
+      "id": "b100000000000005",
+      "fromNode": "a100000000000006",
+      "fromSide": "right",
+      "toNode": "a100000000000007",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "edit notes"
+    },
+    {
+      "id": "b100000000000006",
+      "fromNode": "a100000000000007",
+      "fromSide": "right",
+      "toNode": "a100000000000008",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "check"
+    },
+    {
+      "id": "b100000000000007",
+      "fromNode": "a100000000000008",
+      "fromSide": "right",
+      "toNode": "a100000000000009",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "run sidecar"
+    },
+    {
+      "id": "b100000000000008",
+      "fromNode": "a100000000000009",
+      "fromSide": "right",
+      "toNode": "a10000000000000a",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "report"
+    },
+    {
+      "id": "b100000000000009",
+      "fromNode": "a10000000000000b",
+      "fromSide": "right",
+      "toNode": "a10000000000000c",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "sidecar owns outputs"
+    }
+  ]
+}

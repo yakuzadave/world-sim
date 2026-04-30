@@ -1,0 +1,154 @@
+{
+    "resourceSettings": {
+        "wounds": {
+            "name": "wounds",
+            "initialValue": 4,
+            "maxValue": 4,
+            "rechargeRate": 0,
+            "restRechargeMultiplier": 0,
+            "color": "#ef4444",
+            "gainPerLevel": 1,
+            "isHealth": true
+        }
+    },
+    "attributeSettings": {
+        "movement": {
+            "name": "movement",
+            "displayName": "Movement",
+            "shortName": "Mv",
+            "defaultValue": 3,
+            "maxStartingValue": 5,
+            "lowThreshold": 2
+        }
+    },
+    "skills": {
+        "Clamber": {
+            "attribute": "movement",
+            "skillType": "utility",
+            "description": "Climb through industrial terrain."
+        }
+    },
+    "abilities": {
+        "Suppressing Fire": {
+            "requirements": [
+                "skill.clamber"
+            ],
+            "bonus": 1,
+            "cooldown": 2,
+            "description": "Keep enemies pinned behind cover."
+        }
+    },
+    "triggers": {
+        "Heat Spike": {
+            "conditions": [
+                "alarm tripped"
+            ],
+            "effects": [
+                "increase heat"
+            ],
+            "script": "increase_pressure('resource.heat', 1)",
+            "recurring": true
+        }
+    },
+    "realms": {
+        "Vantarum Hive": {
+            "basicInfo": "A vertical industrial city."
+        }
+    },
+    "factions": {
+        "Municipal Enclosure": {
+            "factionType": "major",
+            "baseLocation": "Toll Gate 17-Black",
+            "values": [
+                "order"
+            ],
+            "conflicts": [
+                "Ledger Guild"
+            ],
+            "signature": "Permit seals and shock mauls.",
+            "hiddenInfo": "Their ledgers are dirtier than their cells."
+        },
+        "Ledger Guild": {
+            "factionType": "major",
+            "baseLocation": "Toll Gate 17-Black",
+            "values": [
+                "debt"
+            ],
+            "conflicts": [
+                "Municipal Enclosure"
+            ],
+            "signature": "Red ledgers and armed clerks."
+        }
+    },
+    "regions": {
+        "Redmarket": {
+            "realm": "Vantarum Hive",
+            "x": 1,
+            "y": -1,
+            "factions": [
+                "Municipal Enclosure",
+                "Ledger Guild"
+            ],
+            "basicInfo": "A market where every witness has a price."
+        }
+    },
+    "locations": {
+        "Toll Gate 17-Black": {
+            "region": "Redmarket",
+            "x": 2,
+            "y": -1,
+            "radius": 10,
+            "factions": [
+                "Municipal Enclosure",
+                "Ledger Guild"
+            ],
+            "visualTags": [
+                "checkpoint"
+            ],
+            "basicInfo": "A municipal checkpoint under bad lamps."
+        }
+    },
+    "traits": {
+        "Redmarket Ear": {
+            "requirements": [
+                "skill.clamber"
+            ],
+            "effects": [
+                "Ask one extra market question."
+            ]
+        }
+    },
+    "items": {
+        "Breath Mask": {
+            "itemType": "gear",
+            "cost": 2,
+            "rarity": "common",
+            "effects": [
+                "Reduce one bad-air complication."
+            ]
+        }
+    },
+    "npcs": {
+        "Marshal Drem": {
+            "role": "checkpoint marshal",
+            "faction": "Municipal Enclosure",
+            "location": "Toll Gate 17-Black"
+        }
+    },
+    "combatSettings": {
+        "damageTypes": [
+            "kinetic",
+            "heat"
+        ]
+    },
+    "itemSettings": {
+        "itemTypes": [
+            "gear",
+            "weapon",
+            "tool"
+        ]
+    },
+    "storySettings": {
+        "tone": "industrial pressure"
+    }
+}

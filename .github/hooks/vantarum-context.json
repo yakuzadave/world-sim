@@ -1,0 +1,12 @@
+{
+    "hooks": {
+        "UserPromptSubmit": [
+            {
+                "type": "command",
+                "command": "python -B 99_Sidecar/hooks/user_prompt_context.py",
+                "windows": "python -B 99_Sidecar\\hooks\\user_prompt_context.py",
+                "timeout": 10
+            }
+        ]
+    }
+}

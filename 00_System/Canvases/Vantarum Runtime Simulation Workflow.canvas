@@ -1,0 +1,231 @@
+{
+  "nodes": [
+    {
+      "id": "a300000000000001",
+      "type": "group",
+      "x": -80,
+      "y": -80,
+      "width": 2200,
+      "height": 820,
+      "label": "Bespoke runtime simulation flow",
+      "color": "6"
+    },
+    {
+      "id": "a300000000000002",
+      "type": "file",
+      "x": 0,
+      "y": 0,
+      "width": 380,
+      "height": 170,
+      "file": "00_System/Multi-Agent Runtime Design.md"
+    },
+    {
+      "id": "a300000000000003",
+      "type": "file",
+      "x": 430,
+      "y": 0,
+      "width": 360,
+      "height": 170,
+      "file": "09_Exports/runtime_bundle.json"
+    },
+    {
+      "id": "a300000000000004",
+      "type": "text",
+      "x": 840,
+      "y": 0,
+      "width": 360,
+      "height": 170,
+      "color": "5",
+      "text": "## Context packet\n\nAssemble current scene, relevant objects, relationship IDs, visible facts, hidden facts allowed for GM agents, and campaign state."
+    },
+    {
+      "id": "a300000000000005",
+      "type": "text",
+      "x": 1250,
+      "y": 0,
+      "width": 360,
+      "height": 170,
+      "color": "3",
+      "text": "## Director Agent\n\nFrames the scene, stakes, clocks, and immediate pressures without mutating source files."
+    },
+    {
+      "id": "a300000000000006",
+      "type": "text",
+      "x": 1660,
+      "y": 0,
+      "width": 360,
+      "height": 170,
+      "color": "2",
+      "text": "## Mechanics Agent\n\nProposes checks, resource changes, trigger activation, cooldowns, and consequence severity."
+    },
+    {
+      "id": "a300000000000007",
+      "type": "text",
+      "x": 0,
+      "y": 250,
+      "width": 360,
+      "height": 170,
+      "color": "4",
+      "text": "## Faction + NPC Agents\n\nUse relationship IDs to propose reactions, offers, threats, witnesses, and debt consequences."
+    },
+    {
+      "id": "a300000000000008",
+      "type": "text",
+      "x": 430,
+      "y": 250,
+      "width": 360,
+      "height": 170,
+      "color": "1",
+      "text": "## Validator Agent\n\nPython validates proposed events before anything is committed. Invalid or unsupported events are rejected."
+    },
+    {
+      "id": "a300000000000009",
+      "type": "text",
+      "x": 840,
+      "y": 250,
+      "width": 360,
+      "height": 170,
+      "color": "5",
+      "text": "## Event notes\n\nAccepted changes become event/session/campaign notes, not direct mutations to generated JSON."
+    },
+    {
+      "id": "a30000000000000a",
+      "type": "file",
+      "x": 1250,
+      "y": 250,
+      "width": 360,
+      "height": 170,
+      "file": "06_Campaigns/Active Campaign/Campaign State.md"
+    },
+    {
+      "id": "a30000000000000b",
+      "type": "text",
+      "x": 1660,
+      "y": 250,
+      "width": 360,
+      "height": 170,
+      "color": "4",
+      "text": "## Renderer + Summarizer\n\nRenderer writes player-facing narration. Summarizer updates session memory and campaign notes after validation."
+    },
+    {
+      "id": "a30000000000000c",
+      "type": "file",
+      "x": 430,
+      "y": 500,
+      "width": 360,
+      "height": 160,
+      "file": "00_System/Validation Checklist.md"
+    },
+    {
+      "id": "a30000000000000d",
+      "type": "text",
+      "x": 840,
+      "y": 500,
+      "width": 420,
+      "height": 160,
+      "color": "6",
+      "text": "## Runtime invariant\n\nLLM agents propose events. Python validates events. Only validated events are committed."
+    }
+  ],
+  "edges": [
+    {
+      "id": "b300000000000001",
+      "fromNode": "a300000000000002",
+      "fromSide": "right",
+      "toNode": "a300000000000003",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "compile input"
+    },
+    {
+      "id": "b300000000000002",
+      "fromNode": "a300000000000003",
+      "fromSide": "right",
+      "toNode": "a300000000000004",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "build context"
+    },
+    {
+      "id": "b300000000000003",
+      "fromNode": "a300000000000004",
+      "fromSide": "right",
+      "toNode": "a300000000000005",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "frame scene"
+    },
+    {
+      "id": "b300000000000004",
+      "fromNode": "a300000000000005",
+      "fromSide": "right",
+      "toNode": "a300000000000006",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "mechanics"
+    },
+    {
+      "id": "b300000000000005",
+      "fromNode": "a300000000000006",
+      "fromSide": "bottom",
+      "toNode": "a300000000000007",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "social reaction"
+    },
+    {
+      "id": "b300000000000006",
+      "fromNode": "a300000000000007",
+      "fromSide": "right",
+      "toNode": "a300000000000008",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "validate proposal"
+    },
+    {
+      "id": "b300000000000007",
+      "fromNode": "a300000000000008",
+      "fromSide": "right",
+      "toNode": "a300000000000009",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "commit accepted events"
+    },
+    {
+      "id": "b300000000000008",
+      "fromNode": "a300000000000009",
+      "fromSide": "right",
+      "toNode": "a30000000000000a",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "update state"
+    },
+    {
+      "id": "b300000000000009",
+      "fromNode": "a30000000000000a",
+      "fromSide": "right",
+      "toNode": "a30000000000000b",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "render + summarize"
+    },
+    {
+      "id": "b30000000000000a",
+      "fromNode": "a300000000000008",
+      "fromSide": "bottom",
+      "toNode": "a30000000000000c",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "rules"
+    },
+    {
+      "id": "b30000000000000b",
+      "fromNode": "a30000000000000c",
+      "fromSide": "right",
+      "toNode": "a30000000000000d",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "invariant"
+    }
+  ]
+}

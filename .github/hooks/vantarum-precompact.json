@@ -1,0 +1,12 @@
+{
+    "hooks": {
+        "PreCompact": [
+            {
+                "type": "command",
+                "command": "python -B 99_Sidecar/hooks/precompact_snapshot.py",
+                "windows": "python -B 99_Sidecar\\hooks\\precompact_snapshot.py",
+                "timeout": 60
+            }
+        ]
+    }
+}

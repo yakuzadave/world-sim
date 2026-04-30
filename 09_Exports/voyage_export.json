@@ -1,0 +1,1656 @@
+{
+  "resourceSettings": {
+    "focus": {
+      "color": "#a855f7",
+      "gainPerLevel": 1,
+      "initialValue": 4,
+      "isHealth": false,
+      "known": true,
+      "maxValue": 4,
+      "name": "focus",
+      "rechargeRate": 1,
+      "resourceClass": "character_resource",
+      "restRechargeMultiplier": 2
+    },
+    "heat": {
+      "color": "#fb7185",
+      "gainPerLevel": 0,
+      "initialValue": 0,
+      "isHealth": false,
+      "known": true,
+      "maxValue": 10,
+      "name": "heat",
+      "rechargeRate": 0,
+      "resourceClass": "pressure_clock",
+      "restRechargeMultiplier": 0
+    },
+    "morale": {
+      "color": "#3b82f6",
+      "gainPerLevel": 1,
+      "initialValue": 4,
+      "isHealth": false,
+      "known": true,
+      "maxValue": 4,
+      "name": "morale",
+      "rechargeRate": 1,
+      "resourceClass": "character_resource",
+      "restRechargeMultiplier": 2
+    },
+    "stamina": {
+      "color": "#f59e0b",
+      "gainPerLevel": 1,
+      "initialValue": 4,
+      "isHealth": false,
+      "known": true,
+      "maxValue": 4,
+      "name": "stamina",
+      "rechargeRate": 1,
+      "resourceClass": "character_resource",
+      "restRechargeMultiplier": 3
+    },
+    "toxicity": {
+      "color": "#22c55e",
+      "gainPerLevel": 0,
+      "initialValue": 0,
+      "isHealth": false,
+      "known": true,
+      "maxValue": 10,
+      "name": "toxicity",
+      "rechargeRate": 0,
+      "resourceClass": "pressure_clock",
+      "restRechargeMultiplier": 0
+    },
+    "wounds": {
+      "color": "#ef4444",
+      "gainPerLevel": 1,
+      "initialValue": 4,
+      "isHealth": true,
+      "known": true,
+      "maxValue": 4,
+      "name": "wounds",
+      "rechargeRate": 0,
+      "resourceClass": "character_resource",
+      "restRechargeMultiplier": 0
+    }
+  },
+  "attributeSettings": {
+    "attacks": {
+      "defaultValue": 3,
+      "displayName": "Attacks",
+      "known": true,
+      "lowThreshold": 2,
+      "maxStartingValue": 5,
+      "modifierAmount": 1,
+      "modifiesResource": "stamina",
+      "name": "attacks",
+      "shortName": "A"
+    },
+    "ballistic_skill": {
+      "defaultValue": 3,
+      "displayName": "Ballistic Skill",
+      "known": true,
+      "lowThreshold": 2,
+      "maxStartingValue": 5,
+      "modifierAmount": 1,
+      "modifiesResource": "focus",
+      "name": "ballistic_skill",
+      "shortName": "BS"
+    },
+    "cool": {
+      "defaultValue": 3,
+      "displayName": "Cool",
+      "known": true,
+      "lowThreshold": 2,
+      "maxStartingValue": 5,
+      "modifierAmount": 1,
+      "modifiesResource": "morale",
+      "name": "cool",
+      "shortName": "Cl"
+    },
+    "initiative": {
+      "defaultValue": 3,
+      "displayName": "Initiative",
+      "known": true,
+      "lowThreshold": 2,
+      "maxStartingValue": 5,
+      "modifierAmount": 1,
+      "modifiesResource": "focus",
+      "name": "initiative",
+      "shortName": "I"
+    },
+    "intellect": {
+      "defaultValue": 3,
+      "displayName": "Intellect",
+      "known": true,
+      "lowThreshold": 2,
+      "maxStartingValue": 5,
+      "modifierAmount": 1,
+      "modifiesResource": "focus",
+      "name": "intellect",
+      "shortName": "Int"
+    },
+    "leadership": {
+      "defaultValue": 3,
+      "displayName": "Leadership",
+      "known": true,
+      "lowThreshold": 2,
+      "maxStartingValue": 5,
+      "modifierAmount": 1,
+      "modifiesResource": "morale",
+      "name": "leadership",
+      "shortName": "Ld"
+    },
+    "movement": {
+      "defaultValue": 3,
+      "displayName": "Movement",
+      "known": true,
+      "lowThreshold": 2,
+      "maxStartingValue": 5,
+      "modifierAmount": 1,
+      "modifiesResource": "stamina",
+      "name": "movement",
+      "shortName": "Mv"
+    },
+    "strength": {
+      "defaultValue": 3,
+      "displayName": "Strength",
+      "known": true,
+      "lowThreshold": 2,
+      "maxStartingValue": 5,
+      "modifierAmount": 1,
+      "modifiesResource": "stamina",
+      "name": "strength",
+      "shortName": "S"
+    },
+    "toughness": {
+      "defaultValue": 3,
+      "displayName": "Toughness",
+      "known": true,
+      "lowThreshold": 2,
+      "maxStartingValue": 5,
+      "modifierAmount": 1,
+      "modifiesResource": "wounds",
+      "name": "toughness",
+      "shortName": "T"
+    },
+    "weapon_skill": {
+      "defaultValue": 3,
+      "displayName": "Weapon Skill",
+      "known": true,
+      "lowThreshold": 2,
+      "maxStartingValue": 5,
+      "modifierAmount": 1,
+      "modifiesResource": "stamina",
+      "name": "weapon_skill",
+      "shortName": "WS"
+    },
+    "willpower": {
+      "defaultValue": 3,
+      "displayName": "Willpower",
+      "known": true,
+      "lowThreshold": 2,
+      "maxStartingValue": 5,
+      "modifierAmount": 1,
+      "modifiesResource": "focus",
+      "name": "willpower",
+      "shortName": "WP"
+    },
+    "wounds": {
+      "defaultValue": 3,
+      "displayName": "Wounds",
+      "known": true,
+      "lowThreshold": 2,
+      "maxStartingValue": 5,
+      "modifierAmount": 1,
+      "modifiesResource": "wounds",
+      "name": "wounds",
+      "shortName": "W"
+    },
+    "attributeNames": [
+      "movement",
+      "weapon_skill",
+      "ballistic_skill",
+      "strength",
+      "toughness",
+      "wounds",
+      "initiative",
+      "attacks",
+      "leadership",
+      "cool",
+      "willpower",
+      "intellect"
+    ],
+    "lowAttributeTraits": {
+      "movement": "slow, limping, burdened, or poor footing",
+      "weapon_skill": "clumsy in melee, poor guard, hesitates up close, or telegraphs attacks",
+      "ballistic_skill": "poor shot, shaky aim, wastes ammunition, or struggles at range",
+      "strength": "weak grip, underfed, poor leverage, or easily overpowered",
+      "toughness": "fragile, bad lungs, low pain tolerance, or easily winded",
+      "wounds": "scarred, poor recovery, old injury, or one bad hit from collapse",
+      "initiative": "slow reaction, poor balance, tunnel-blind, or late to danger",
+      "attacks": "poor follow-through, slow to press advantage, overcommits, or loses momentum",
+      "leadership": "low authority, ignored under pressure, unproven, or bad at command",
+      "cool": "jumpy, easily rattled, fearful under fire, or breaks formation",
+      "willpower": "suggestible, haunted, weak nerve, or susceptible to terror",
+      "intellect": "poor technical memory, bad with systems, misses details, or easily misled by complex machinery"
+    },
+    "maxStartingAttribute": 5,
+    "lowAttributeThreshold": 2,
+    "attributeBonusModifier": 5,
+    "attributeStatModifiers": {
+      "toughness": {
+        "type": "characterResources",
+        "amount": 1,
+        "variable": "wounds"
+      },
+      "wounds": {
+        "type": "characterResources",
+        "amount": 1,
+        "variable": "wounds"
+      },
+      "movement": {
+        "type": "characterResources",
+        "amount": 1,
+        "variable": "stamina"
+      },
+      "strength": {
+        "type": "characterResources",
+        "amount": 1,
+        "variable": "stamina"
+      },
+      "cool": {
+        "type": "characterResources",
+        "amount": 1,
+        "variable": "morale"
+      },
+      "leadership": {
+        "type": "characterResources",
+        "amount": 1,
+        "variable": "morale"
+      },
+      "willpower": {
+        "type": "characterResources",
+        "amount": 1,
+        "variable": "focus"
+      },
+      "intellect": {
+        "type": "characterResources",
+        "amount": 1,
+        "variable": "focus"
+      }
+    },
+    "startingAttributeValue": 3,
+    "startingAttributePoints": 8
+  },
+  "skills": {
+    "Chem Resilience": {
+      "attribute": "toughness",
+      "known": true,
+      "name": "Chem Resilience",
+      "skillType": "utility",
+      "startingItems": []
+    },
+    "Clamber": {
+      "attribute": "movement",
+      "known": true,
+      "name": "Clamber",
+      "skillType": "utility",
+      "startingItems": []
+    },
+    "Dodge": {
+      "attribute": "initiative",
+      "known": true,
+      "name": "Dodge",
+      "skillType": "combat",
+      "startingItems": []
+    },
+    "Hazard Scan": {
+      "attribute": "intellect",
+      "known": true,
+      "name": "Hazard Scan",
+      "skillType": "utility",
+      "startingItems": []
+    },
+    "Heat Sink": {
+      "attribute": "toughness",
+      "known": true,
+      "name": "Heat Sink",
+      "skillType": "utility",
+      "startingItems": []
+    },
+    "Lie Low": {
+      "attribute": "cool",
+      "known": true,
+      "name": "Lie Low",
+      "skillType": "utility",
+      "startingItems": []
+    },
+    "Medicae": {
+      "attribute": "intellect",
+      "known": true,
+      "name": "Medicae",
+      "skillType": "utility",
+      "startingItems": []
+    },
+    "Overwatch": {
+      "attribute": "ballistic_skill",
+      "known": true,
+      "name": "Overwatch",
+      "skillType": "combat",
+      "startingItems": []
+    },
+    "Savvy Trader": {
+      "attribute": "leadership",
+      "known": true,
+      "name": "Savvy Trader",
+      "skillType": "utility",
+      "startingItems": []
+    }
+  },
+  "abilities": {
+    "Black Clinic Hands": {
+      "bonus": 2,
+      "cooldown": 3,
+      "description": "Stabilize a patient with ugly tools, incomplete supplies, and no legal permission to fail.",
+      "known": true,
+      "name": "Black Clinic Hands",
+      "requirements": [
+        "skill.medicae",
+        "attribute.intellect"
+      ]
+    },
+    "Brace for Impact": {
+      "bonus": 1,
+      "cooldown": 2,
+      "description": "Reduce the cost of one incoming physical pressure by bracing, rolling, or catching the force on armor and muscle.",
+      "known": true,
+      "name": "Brace for Impact",
+      "requirements": [
+        "attribute.toughness",
+        "skill.dodge"
+      ]
+    },
+    "Heat Dump": {
+      "name": "Heat Dump",
+      "known": true,
+      "description": "Vent stored heat through armor, coolant tabs, or furnace-worker pacing before it becomes a scene-ending liability.",
+      "requirements": [
+        "skill.heat_sink",
+        "resource.heat"
+      ],
+      "bonus": 1,
+      "cooldown": 2
+    },
+    "Iron Nerve": {
+      "bonus": 1,
+      "cooldown": 2,
+      "description": "Hold your ground under threat, humiliation, alarm, or public pressure when most people flinch.",
+      "known": true,
+      "name": "Iron Nerve",
+      "requirements": [
+        "attribute.cool",
+        "resource.morale"
+      ]
+    },
+    "Jury Rig": {
+      "bonus": 1,
+      "cooldown": 1,
+      "description": "Turn scrap, cable, clamps, and bad ideas into a temporary tool that works long enough to matter.",
+      "known": true,
+      "name": "Jury Rig",
+      "requirements": [
+        "attribute.intellect",
+        "skill.hazard_scan"
+      ]
+    },
+    "Toxin Flush": {
+      "name": "Toxin Flush",
+      "known": true,
+      "description": "Force bad chems out of the body with purgatives, breath discipline, and ugly timing.",
+      "requirements": [
+        "skill.chem_resilience",
+        "resource.toxicity"
+      ],
+      "bonus": 1,
+      "cooldown": 3
+    }
+  },
+  "triggers": {
+    "Augment Glitch": {
+      "name": "Augment Glitch",
+      "known": true,
+      "conditions": [
+        "chrome implant stressed",
+        "bad power surge",
+        "forbidden clinic firmware wakes"
+      ],
+      "effects": [
+        "impose a temporary item or focus complication",
+        "invite Chrome Sepulcher attention"
+      ],
+      "script": "create_complication('augment_glitch'); surface_faction('faction.chrome_sepulcher')",
+      "recurring": false
+    },
+    "Bad Air Bloom": {
+      "conditions": [
+        "sealed space",
+        "broken vent",
+        "chemical fire"
+      ],
+      "effects": [
+        "test Chem Resilience",
+        "increase toxicity pressure"
+      ],
+      "known": true,
+      "name": "Bad Air Bloom",
+      "recurring": true,
+      "script": "call_for_skill('skill.chem_resilience'); increase_pressure('resource.toxicity', 1)"
+    },
+    "Debt Marker Due": {
+      "conditions": [
+        "session start",
+        "failed bargain",
+        "Ledger Guild clock fills"
+      ],
+      "effects": [
+        "call in a debt",
+        "offer a costly favor"
+      ],
+      "known": true,
+      "name": "Debt Marker Due",
+      "recurring": false,
+      "script": "surface_faction('faction.ledger_guild'); create_complication('debt_marker')"
+    },
+    "Heat Spike": {
+      "conditions": [
+        "public violence",
+        "alarm tripped",
+        "checkpoint bypassed"
+      ],
+      "effects": [
+        "increase resource.heat by 1",
+        "introduce Municipal Enclosure attention"
+      ],
+      "known": true,
+      "name": "Heat Spike",
+      "recurring": true,
+      "script": "increase_pressure('resource.heat', 1); flag('municipal_attention')"
+    },
+    "Rumor Spread": {
+      "name": "Rumor Spread",
+      "known": true,
+      "conditions": [
+        "public scene witnessed",
+        "market lie seeded",
+        "faction humiliation visible"
+      ],
+      "effects": [
+        "move a rumor to a new faction",
+        "create a social pressure or opportunity"
+      ],
+      "script": "propagate_rumor(); create_opportunity_or_pressure('rumor')",
+      "recurring": true
+    },
+    "Toxic Spill": {
+      "name": "Toxic Spill",
+      "known": true,
+      "conditions": [
+        "chemical container breached",
+        "sump line ruptured",
+        "bad-air seal failed"
+      ],
+      "effects": [
+        "call for Chem Resilience or Hazard Scan",
+        "increase resource.toxicity pressure"
+      ],
+      "script": "call_for_skill('skill.chem_resilience'); increase_pressure('resource.toxicity', 1)",
+      "recurring": true
+    }
+  },
+  "factions": {
+    "Chain Choir": {
+      "baseLocation": "Chain Choir House",
+      "conflicts": [
+        "Municipal Enclosure",
+        "Helix Furnace Combine"
+      ],
+      "factionType": "minor",
+      "hiddenInfo": "Their hymns encode routes through sealed maintenance shafts.",
+      "known": true,
+      "leader": "Cantor Pask",
+      "name": "Chain Choir",
+      "signature": "Chain bells, chorus signals, ration pews, calloused hands.",
+      "values": [
+        "mutual aid",
+        "work songs",
+        "collective memory"
+      ]
+    },
+    "Chrome Sepulcher": {
+      "baseLocation": "Sepulcher Vault",
+      "conflicts": [
+        "Spire Regents",
+        "Gravewater Kin"
+      ],
+      "factionType": "minor",
+      "hiddenInfo": "They archive client confessions inside recovered implants.",
+      "known": true,
+      "leader": "Prior Chrome",
+      "name": "Chrome Sepulcher",
+      "signature": "Chrome reliquaries, cold incense, surgical hymns.",
+      "values": [
+        "augmentation",
+        "devotion",
+        "profitable repair"
+      ]
+    },
+    "Free Coil Union": {
+      "baseLocation": "Union Boltroom",
+      "conflicts": [
+        "Helix Furnace Combine",
+        "Ledger Guild"
+      ],
+      "factionType": "major",
+      "hiddenInfo": "They have proof Helix falsified pressure data before three worker deaths.",
+      "known": true,
+      "leader": "Coil Mother Jan",
+      "name": "Free Coil Union",
+      "signature": "Copper coil pins, shared masks, strike maps, welded doors.",
+      "values": [
+        "worker survival",
+        "repair truth",
+        "shared leverage"
+      ]
+    },
+    "Gravewater Kin": {
+      "baseLocation": "Gravewater Lock",
+      "conflicts": [
+        "Municipal Enclosure",
+        "Chrome Sepulcher"
+      ],
+      "factionType": "minor",
+      "hiddenInfo": "They know which bodies were delivered to the sump before their official death dates.",
+      "known": true,
+      "leader": "Nessa Gravetide",
+      "name": "Gravewater Kin",
+      "signature": "Fog lamps, bone charms, black boats, hook poles.",
+      "values": [
+        "kinship",
+        "sump routes",
+        "the useful dead"
+      ]
+    },
+    "Helix Furnace Combine": {
+      "baseLocation": "Furnace Nine",
+      "conflicts": [
+        "Free Coil Union",
+        "Helix Ascendants"
+      ],
+      "factionType": "major",
+      "hiddenInfo": "Their production ledgers are failing faster than the public records admit.",
+      "known": true,
+      "leader": "Marta Helix",
+      "name": "Helix Furnace Combine",
+      "signature": "Red-black furnace seals, heat-scarred enforcers, production ledgers.",
+      "values": [
+        "furnace output",
+        "worker discipline",
+        "industrial control"
+      ]
+    },
+    "Ledger Guild": {
+      "baseLocation": "Red Ledger Countinghouse",
+      "conflicts": [
+        "Null Cartel",
+        "Free Coil Union"
+      ],
+      "factionType": "major",
+      "hiddenInfo": "Some foundational debts are forged, but the city depends on them being believed.",
+      "known": true,
+      "leader": "Auditor Rusk",
+      "name": "Ledger Guild",
+      "signature": "Red ledgers, chain abaci, armed clerks, stamped mercy.",
+      "values": [
+        "debt",
+        "record keeping",
+        "enforceable truth"
+      ]
+    },
+    "Municipal Enclosure": {
+      "baseLocation": "Toll Gate 17-Black",
+      "conflicts": [
+        "Chain Choir",
+        "Gravewater Kin"
+      ],
+      "factionType": "major",
+      "hiddenInfo": "A bribery ledger could topple three checkpoint captains if it surfaced intact.",
+      "known": true,
+      "leader": "Marshal Drem",
+      "name": "Municipal Enclosure",
+      "signature": "Permit seals, shock mauls, bad lamps, numbered gates.",
+      "values": [
+        "order",
+        "permits",
+        "managed movement"
+      ]
+    },
+    "Null Cartel": {
+      "baseLocation": "Null Exchange",
+      "conflicts": [
+        "Ledger Guild",
+        "Velvet Circuit"
+      ],
+      "factionType": "major",
+      "hiddenInfo": "They keep duplicates of records they are paid to erase.",
+      "known": true,
+      "leader": "No-Face Kel",
+      "name": "Null Cartel",
+      "signature": "Blank masks, unsigned receipts, silent brokers.",
+      "values": [
+        "erasure",
+        "deniability",
+        "controlled absence"
+      ]
+    },
+    "Spire Regents": {
+      "baseLocation": "Regent Lift Terminus",
+      "conflicts": [
+        "Velvet Circuit",
+        "Free Coil Union"
+      ],
+      "factionType": "major",
+      "hiddenInfo": "Several regent houses are functionally bankrupt but hiding behind ceremonial access rights.",
+      "known": true,
+      "leader": "Regent Sol",
+      "name": "Spire Regents",
+      "signature": "White tiles, altitude seals, quiet guards, perfumed air.",
+      "values": [
+        "altitude",
+        "lineage",
+        "clean air"
+      ]
+    },
+    "Velvet Circuit": {
+      "baseLocation": "Velvet Switchyard",
+      "conflicts": [
+        "Spire Regents",
+        "Null Cartel"
+      ],
+      "factionType": "minor",
+      "hiddenInfo": "They maintain a private lift route no regent can audit.",
+      "known": true,
+      "leader": "Sable Venn",
+      "name": "Velvet Circuit",
+      "signature": "Soft gloves, black switch keys, velvet-wrapped cables.",
+      "values": [
+        "access",
+        "secrets",
+        "social routing"
+      ]
+    }
+  },
+  "realms": {
+    "Vantarum Hive": {
+      "basicInfo": "The vertical industrial city where clean air, heat, law, debt, and space are sold as privileges.",
+      "known": true,
+      "name": "Vantarum Hive"
+    }
+  },
+  "regions": {
+    "Furnace Belt": {
+      "basicInfo": "A heat-scarred belt of furnaces, conveyors, salvage yards, and worker barracks.",
+      "factions": [
+        "Helix Furnace Combine",
+        "Free Coil Union",
+        "Bone Dust Reclaimers"
+      ],
+      "hiddenInfo": "Several furnace pressure reports are falsified to hide imminent structural failure.",
+      "imageUrl": "",
+      "known": true,
+      "name": "Furnace Belt",
+      "realm": "Vantarum Hive",
+      "x": -1,
+      "y": 0
+    },
+    "Gravewater Sump": {
+      "basicInfo": "A drowned underworks of black canals, rusted sluices, bone docks, and poisoned salvage.",
+      "factions": [
+        "Gravewater Kin",
+        "Null Cartel"
+      ],
+      "hiddenInfo": "The sump level is being managed deliberately to expose something buried below the old lock gates.",
+      "imageUrl": "",
+      "known": true,
+      "name": "Gravewater Sump",
+      "realm": "Vantarum Hive",
+      "x": -2,
+      "y": -2
+    },
+    "Redmarket": {
+      "basicInfo": "A crowded trade region where everything has two prices and every witness has a buyer.",
+      "factions": [
+        "Ledger Guild",
+        "Municipal Enclosure",
+        "Null Cartel"
+      ],
+      "hiddenInfo": "The old drainage tunnels under Redmarket are used to move medicine, fugitives, and bodies.",
+      "imageUrl": "",
+      "known": true,
+      "name": "Redmarket",
+      "realm": "Vantarum Hive",
+      "x": 1,
+      "y": -1
+    },
+    "Sintered Barrens": {
+      "name": "Sintered Barrens",
+      "known": false,
+      "basicInfo": "A wind-scoured ash plain of fused slag, bone filters, and failed furnace outskirts beyond regular municipal patrol.",
+      "x": -4,
+      "y": -1,
+      "realm": "Vantarum Hive",
+      "factions": [
+        "Bone Dust Reclaimers",
+        "Helix Furnace Combine"
+      ],
+      "hiddenInfo": "The ash storms expose sealed purge sites whenever the wind shifts hard enough.",
+      "imageUrl": ""
+    },
+    "Spireline": {
+      "basicInfo": "A vertical transit and privilege corridor where elevation is law made visible.",
+      "factions": [
+        "Spire Regents",
+        "Velvet Circuit",
+        "Chrome Sepulcher"
+      ],
+      "hiddenInfo": "A maintenance shaft gives service crews access to private regent lifts during power dips.",
+      "imageUrl": "",
+      "known": true,
+      "name": "Spireline",
+      "realm": "Vantarum Hive",
+      "x": 0,
+      "y": 2
+    }
+  },
+  "locations": {
+    "Ash Sieve Yard": {
+      "areas": {},
+      "basicInfo": "A draft expansion salvage yard where ash, bone, slag, and lost work orders are sifted for value.",
+      "complexityType": "complex",
+      "detailType": "detailed",
+      "factions": [
+        "Bone Dust Reclaimers",
+        "Helix Furnace Combine"
+      ],
+      "hiddenInfo": "One ash hill contains stamped Helix evidence from a purge that officially never happened.",
+      "known": true,
+      "name": "Ash Sieve Yard",
+      "radius": 10,
+      "region": "Furnace Belt",
+      "visualTags": [
+        "ash piles",
+        "bone sifters",
+        "gray tarps",
+        "salvage carts"
+      ],
+      "x": -3,
+      "y": -1
+    },
+    "Bone Filter Fields": {
+      "name": "Bone Filter Fields",
+      "known": false,
+      "basicInfo": "Rows of pale filter frames strain ash, teeth, slag flakes, and useful evidence from furnace runoff.",
+      "x": -4,
+      "y": -2,
+      "radius": 12,
+      "region": "Sintered Barrens",
+      "complexityType": "complex",
+      "detailType": "detailed",
+      "areas": {},
+      "factions": [
+        "Bone Dust Reclaimers",
+        "Helix Furnace Combine"
+      ],
+      "visualTags": [
+        "bone filters",
+        "ash wind",
+        "slag ponds",
+        "gray tarps"
+      ],
+      "hiddenInfo": "One filter row is catching stamped bone tags from a Helix purge site."
+    },
+    "Chain Choir House": {
+      "areas": {},
+      "basicInfo": "A labor chapel and mutual-aid hall where songs organize crews faster than orders do.",
+      "complexityType": "complex",
+      "detailType": "detailed",
+      "factions": [
+        "Chain Choir",
+        "Municipal Enclosure"
+      ],
+      "hiddenInfo": "The old bell chain doubles as a message line into three sealed furnace shafts.",
+      "known": true,
+      "name": "Chain Choir House",
+      "radius": 10,
+      "region": "Redmarket",
+      "visualTags": [
+        "chain bells",
+        "work hymns",
+        "ration pews",
+        "rusted pulpit"
+      ],
+      "x": 1,
+      "y": -2
+    },
+    "Furnace Nine": {
+      "areas": {},
+      "basicInfo": "A roaring furnace complex where heat contracts, worker discipline, and failing pressure systems keep the district alive.",
+      "complexityType": "complex",
+      "detailType": "detailed",
+      "factions": [
+        "Helix Furnace Combine",
+        "Free Coil Union",
+        "Helix Ascendants"
+      ],
+      "hiddenInfo": "Furnace Nine is running hotter than the safety logs admit, and the emergency bleed valves have been stripped for parts.",
+      "known": true,
+      "name": "Furnace Nine",
+      "radius": 10,
+      "region": "Furnace Belt",
+      "visualTags": [
+        "furnace",
+        "red gantries",
+        "heat shimmer",
+        "quota sirens"
+      ],
+      "x": -1,
+      "y": 0
+    },
+    "Gravewater Lock": {
+      "areas": {},
+      "basicInfo": "A sump lock where salvage boats, bodies, and old promises move under fog and hooklight.",
+      "complexityType": "complex",
+      "detailType": "detailed",
+      "factions": [
+        "Gravewater Kin",
+        "Null Cartel"
+      ],
+      "hiddenInfo": "The lock teeth can be set to drain a forgotten lower chamber for exactly thirteen minutes.",
+      "known": true,
+      "name": "Gravewater Lock",
+      "radius": 10,
+      "region": "Gravewater Sump",
+      "visualTags": [
+        "black water",
+        "bone docks",
+        "sluice chains",
+        "fog lamps"
+      ],
+      "x": -2,
+      "y": -3
+    },
+    "Null Exchange": {
+      "areas": {},
+      "basicInfo": "A market-within-a-market where names, records, access phrases, and inconvenient memories disappear for a price.",
+      "complexityType": "complex",
+      "detailType": "detailed",
+      "factions": [
+        "Null Cartel",
+        "Ledger Guild"
+      ],
+      "hiddenInfo": "The Exchange keeps a duplicate of every erased record in a cold safe behind a fishmonger stall.",
+      "known": true,
+      "name": "Null Exchange",
+      "radius": 10,
+      "region": "Redmarket",
+      "visualTags": [
+        "blank signs",
+        "quiet brokers",
+        "sealed packets",
+        "memory stalls"
+      ],
+      "x": 2,
+      "y": -2
+    },
+    "Red Ledger Countinghouse": {
+      "areas": {},
+      "basicInfo": "A fortified accounting house where debt is recorded with ritual care and enforced with practical cruelty.",
+      "complexityType": "complex",
+      "detailType": "detailed",
+      "factions": [
+        "Ledger Guild"
+      ],
+      "hiddenInfo": "The oldest ledger pages are written on ration paper signed by the first municipal wardens.",
+      "known": true,
+      "name": "Red Ledger Countinghouse",
+      "radius": 10,
+      "region": "Redmarket",
+      "visualTags": [
+        "red ledgers",
+        "abacus chains",
+        "receipt shrines",
+        "armed clerks"
+      ],
+      "x": 1,
+      "y": -1
+    },
+    "Regent Lift Terminus": {
+      "areas": {},
+      "basicInfo": "A guarded lift terminus where class privilege is checked by seal, bloodline, and breath allowance.",
+      "complexityType": "complex",
+      "detailType": "detailed",
+      "factions": [
+        "Spire Regents",
+        "Velvet Circuit"
+      ],
+      "hiddenInfo": "A service crawl behind the air scrubbers bypasses the public seal reader.",
+      "known": true,
+      "name": "Regent Lift Terminus",
+      "radius": 10,
+      "region": "Spireline",
+      "visualTags": [
+        "private lift",
+        "armed valets",
+        "white tile",
+        "altitude permits"
+      ],
+      "x": 0,
+      "y": 3
+    },
+    "Sepulcher Vault": {
+      "areas": {},
+      "basicInfo": "A polished reliquary clinic where flesh, debt, memory, and chrome are arranged into devotional accounting.",
+      "complexityType": "complex",
+      "detailType": "detailed",
+      "factions": [
+        "Chrome Sepulcher",
+        "Spire Regents"
+      ],
+      "hiddenInfo": "Some stored implants contain recorded confessions from clients who are still publicly alive.",
+      "known": true,
+      "name": "Sepulcher Vault",
+      "radius": 10,
+      "region": "Spireline",
+      "visualTags": [
+        "chrome reliquaries",
+        "cold lamps",
+        "implant vault",
+        "silent orderlies"
+      ],
+      "x": 1,
+      "y": 2
+    },
+    "Shardwind Gate": {
+      "name": "Shardwind Gate",
+      "known": false,
+      "basicInfo": "A cracked outer checkpoint where glassy ash cuts exposed skin and the toll is paid in filters, water, or names.",
+      "x": -3,
+      "y": -1,
+      "radius": 10,
+      "region": "Sintered Barrens",
+      "complexityType": "complex",
+      "detailType": "detailed",
+      "areas": {},
+      "factions": [
+        "Municipal Enclosure",
+        "Bone Dust Reclaimers"
+      ],
+      "visualTags": [
+        "cracked checkpoint",
+        "glass ash",
+        "filter toll",
+        "wind siren"
+      ],
+      "hiddenInfo": "The gatehouse has an unregistered crawl into old municipal storm maps."
+    },
+    "Toll Gate 17-Black": {
+      "areas": {},
+      "basicInfo": "A municipal checkpoint where papers, bribes, bodies, and lies are weighed under bad lamps.",
+      "complexityType": "complex",
+      "detailType": "detailed",
+      "factions": [
+        "Municipal Enclosure",
+        "Ledger Guild"
+      ],
+      "hiddenInfo": "The scanner can be bypassed from the clerk booth if the old punch-card relay is still connected.",
+      "known": true,
+      "name": "Toll Gate 17-Black",
+      "radius": 10,
+      "region": "Redmarket",
+      "visualTags": [
+        "checkpoint",
+        "chain barriers",
+        "bribe window",
+        "red ledger marks"
+      ],
+      "x": 2,
+      "y": -1
+    },
+    "Union Boltroom": {
+      "areas": {},
+      "basicInfo": "A hidden union room inside an abandoned bolt store where workers plan stoppages, escapes, and repairs no one approved.",
+      "complexityType": "complex",
+      "detailType": "detailed",
+      "factions": [
+        "Free Coil Union",
+        "Helix Furnace Combine"
+      ],
+      "hiddenInfo": "The Boltroom has a working pressure map that proves Helix negligence.",
+      "known": true,
+      "name": "Union Boltroom",
+      "radius": 10,
+      "region": "Furnace Belt",
+      "visualTags": [
+        "bolt crates",
+        "strike maps",
+        "shared masks",
+        "welded doors"
+      ],
+      "x": -2,
+      "y": 0
+    },
+    "Velvet Switchyard": {
+      "areas": {},
+      "basicInfo": "A transit-switching room where illicit routing keys move bodies, data, and contraband between social layers.",
+      "complexityType": "complex",
+      "detailType": "detailed",
+      "factions": [
+        "Velvet Circuit",
+        "Spire Regents"
+      ],
+      "hiddenInfo": "One relay bank still answers to a dead regent's private access phrase.",
+      "known": true,
+      "name": "Velvet Switchyard",
+      "radius": 10,
+      "region": "Spireline",
+      "visualTags": [
+        "signal relays",
+        "velvet cables",
+        "black switches",
+        "private lifts"
+      ],
+      "x": 0,
+      "y": 2
+    }
+  },
+  "traits": {
+    "Bone Dust Ties": {
+      "name": "Bone Dust Ties",
+      "known": true,
+      "category": "faction background",
+      "requirements": [
+        "skill.savvy_trader"
+      ],
+      "effects": [
+        "You know which reclaimers will trade in evidence, remains, or silence without asking the wrong questions."
+      ]
+    },
+    "Debt-Marked": {
+      "category": "social burden",
+      "effects": [
+        "Start with one useful contact and one creditor who can appear as a complication."
+      ],
+      "known": true,
+      "name": "Debt-Marked",
+      "requirements": []
+    },
+    "Furnace-Born": {
+      "category": "industrial background",
+      "effects": [
+        "Once per session, reduce a heat or stamina complication tied to furnace conditions."
+      ],
+      "known": true,
+      "name": "Furnace-Born",
+      "requirements": [
+        "attribute.toughness"
+      ]
+    },
+    "Heat Magnet": {
+      "name": "Heat Magnet",
+      "known": true,
+      "category": "pressure burden",
+      "requirements": [
+        "resource.heat"
+      ],
+      "effects": [
+        "When official attention rises because of you, gain one useful clue about who is watching."
+      ]
+    },
+    "Redmarket Ear": {
+      "category": "social background",
+      "effects": [
+        "Ask one extra question when reading a market, broker, or price."
+      ],
+      "known": true,
+      "name": "Redmarket Ear",
+      "requirements": [
+        "skill.savvy_trader"
+      ]
+    },
+    "Sump-Survivor": {
+      "category": "hazard background",
+      "effects": [
+        "Ignore the first minor bad-air complication in a sump or drainage scene."
+      ],
+      "known": true,
+      "name": "Sump-Survivor",
+      "requirements": [
+        "skill.chem_resilience"
+      ]
+    }
+  },
+  "items": {
+    "Breath Mask": {
+      "cost": 2,
+      "effects": [
+        "Reduce one bad-air complication when filters are fresh."
+      ],
+      "itemType": "gear",
+      "known": true,
+      "name": "Breath Mask",
+      "rarity": "common"
+    },
+    "Punch-Card Relay Key": {
+      "cost": 3,
+      "effects": [
+        "Bypass one old municipal relay when the matching booth hardware exists."
+      ],
+      "itemType": "tool",
+      "known": true,
+      "name": "Punch-Card Relay Key",
+      "rarity": "uncommon"
+    },
+    "Shock Maul": {
+      "cost": 4,
+      "effects": [
+        "Threatens stamina or wounds depending on force and armor."
+      ],
+      "itemType": "weapon",
+      "known": true,
+      "name": "Shock Maul",
+      "rarity": "restricted"
+    }
+  },
+  "npcs": {
+    "Auditor Rusk": {
+      "faction": "Ledger Guild",
+      "hiddenInfo": "Rusk knows which debts are forged and which forgeries are load-bearing.",
+      "known": true,
+      "location": "Red Ledger Countinghouse",
+      "name": "Auditor Rusk",
+      "role": "debt auditor"
+    },
+    "Cantor Pask": {
+      "faction": "Chain Choir",
+      "hiddenInfo": "Pask can call a strike with a hymn no enforcer recognizes until too late.",
+      "known": true,
+      "location": "Chain Choir House",
+      "name": "Cantor Pask",
+      "role": "labor cantor"
+    },
+    "Coil Mother Jan": {
+      "faction": "Free Coil Union",
+      "hiddenInfo": "Jan is keeping one sabotage plan sealed until Helix crosses a line.",
+      "known": true,
+      "location": "Union Boltroom",
+      "name": "Coil Mother Jan",
+      "role": "union organizer"
+    },
+    "Ilyra Helix-White": {
+      "faction": "Helix Ascendants",
+      "hiddenInfo": "Ilyra wants Furnace Nine to fail publicly enough to justify a new order.",
+      "known": true,
+      "location": "Furnace Nine",
+      "name": "Ilyra Helix-White",
+      "role": "ascendant heir"
+    },
+    "Marshal Drem": {
+      "faction": "Municipal Enclosure",
+      "hiddenInfo": "Drem's bribe ledger is hidden in an evidence locker marked as spoiled medicine.",
+      "known": true,
+      "location": "Toll Gate 17-Black",
+      "name": "Marshal Drem",
+      "role": "checkpoint marshal"
+    },
+    "Marta Helix": {
+      "faction": "Helix Furnace Combine",
+      "hiddenInfo": "Marta knows the furnace numbers are worse than her public threats imply.",
+      "known": true,
+      "location": "Furnace Nine",
+      "name": "Marta Helix",
+      "role": "Combine contract matriarch"
+    },
+    "Nessa Gravetide": {
+      "faction": "Gravewater Kin",
+      "hiddenInfo": "Nessa knows which bodies came downstream alive.",
+      "known": true,
+      "location": "Gravewater Lock",
+      "name": "Nessa Gravetide",
+      "role": "sump navigator"
+    },
+    "No-Face Kel": {
+      "faction": "Null Cartel",
+      "hiddenInfo": "Kel's blank mask hides a municipal seal tattoo.",
+      "known": true,
+      "location": "Null Exchange",
+      "name": "No-Face Kel",
+      "role": "record broker"
+    },
+    "Prior Chrome": {
+      "faction": "Chrome Sepulcher",
+      "hiddenInfo": "The Prior can identify clients by the way their implants pray at idle.",
+      "known": true,
+      "location": "Sepulcher Vault",
+      "name": "Prior Chrome",
+      "role": "implant prior"
+    },
+    "Regent Sol": {
+      "faction": "Spire Regents",
+      "hiddenInfo": "Sol's household is poorer than its altitude permits suggest.",
+      "known": true,
+      "location": "Regent Lift Terminus",
+      "name": "Regent Sol",
+      "role": "minor spire regent"
+    },
+    "Sable Venn": {
+      "faction": "Velvet Circuit",
+      "hiddenInfo": "Sable sells access to both rebels and regents, but keeps one route for herself.",
+      "known": true,
+      "location": "Velvet Switchyard",
+      "name": "Sable Venn",
+      "role": "routing broker"
+    },
+    "Toma Bone-Dust": {
+      "faction": "Bone Dust Reclaimers",
+      "hiddenInfo": "Toma is selling proof of a Helix purge one spoonful at a time.",
+      "known": true,
+      "location": "Ash Sieve Yard",
+      "name": "Toma Bone-Dust",
+      "role": "ash boss"
+    }
+  },
+  "combatSettings": {
+    "minCombatXP": 1,
+    "baseCombatXP": 90,
+    "abilityCooldown": 25,
+    "abilityBonus": 10,
+    "npcDailyHealingAmount": 4,
+    "damageTypes": [
+      "ballistic",
+      "blade",
+      "blunt",
+      "explosive",
+      "fire",
+      "thermal",
+      "shock",
+      "toxin",
+      "chemical",
+      "radiation",
+      "corrosion",
+      "pressure",
+      "sonic",
+      "psychic",
+      "void"
+    ]
+  },
+  "itemSettings": {
+    "currencyName": "scrip",
+    "itemSlots": [
+      {
+        "slot": "head",
+        "category": "Armor",
+        "quantity": 1
+      },
+      {
+        "slot": "body",
+        "category": "Armor",
+        "quantity": 1
+      },
+      {
+        "slot": "legs",
+        "category": "Armor",
+        "quantity": 1
+      },
+      {
+        "slot": "feet",
+        "category": "Armor",
+        "quantity": 1
+      },
+      {
+        "slot": "hands",
+        "category": "Armor",
+        "quantity": 1
+      },
+      {
+        "slot": "mainhand",
+        "category": "Weapon",
+        "quantity": 1
+      },
+      {
+        "slot": "offhand",
+        "category": "Weapon",
+        "quantity": 1
+      },
+      {
+        "slot": "back",
+        "category": "Tool",
+        "quantity": 1
+      },
+      {
+        "slot": "belt",
+        "category": "Consumable",
+        "quantity": 4
+      },
+      {
+        "slot": "implant",
+        "category": "Augment",
+        "quantity": 2
+      }
+    ],
+    "itemCategories": [
+      "Currency",
+      "Armor",
+      "Weapon",
+      "Tool",
+      "Consumable",
+      "Augment",
+      "Evidence",
+      "Trade Good"
+    ],
+    "startingItems": [
+      {
+        "item": "patchwork_flak",
+        "quantity": 1
+      },
+      {
+        "item": "stub_revolver",
+        "quantity": 1
+      },
+      {
+        "item": "filter_canister",
+        "quantity": 2
+      },
+      {
+        "item": "medicae_patch",
+        "quantity": 1
+      },
+      {
+        "item": "ammo_handful",
+        "quantity": 2
+      },
+      {
+        "item": "work_lamp",
+        "quantity": 1
+      }
+    ]
+  },
+  "skillSettings": {
+    "maxSkillLevel": 25,
+    "maxSkillSuccessLevel": 25,
+    "skillXPRewards": {
+      "huge": 150,
+      "large": 100,
+      "small": 40,
+      "medium": 60
+    },
+    "xpFromNewSkill": 200,
+    "trainingCooldown": 10,
+    "skillBonusModifier": 1,
+    "charXPPerSkillLevel": 5,
+    "baseXPFromSkillUpgrade": 125,
+    "skillTypeDifficultyBonus": {
+      "none": 0,
+      "magic": 0,
+      "combat": 0,
+      "utility": 0
+    },
+    "startingXPToLevelUpSkill": 100,
+    "baseChanceToLearnNewSkill": 0.1,
+    "skillLearningBonusModifier": 0.01,
+    "additionalXPRequiredPerSkillLevel": 40
+  },
+  "locationSettings": {
+    "regionSize": 120,
+    "simpleRadius": 2,
+    "complexRadius": 6,
+    "regionLocationCount": 10,
+    "avgTravelDistance": 12,
+    "minTravelDistance": 2,
+    "regionFactionCount": 5,
+    "newRegionGenerationEnabled": true,
+    "encountersEnabled": true
+  },
+  "storySettings": {
+    "worldBackground": "Vantarum Hive rises from the poisoned world of Kharon VI like a continent of metal stacked into the clouds. Its upper spires house regents, guild magnates, oath-brokers, and families who inherit air so clean they never notice it. Below them, the mid-stack manufactoria burn day and night, feeding the city with weapons, filters, rails, corpse-starch, machine parts, and lies. Below that, the underworks sprawl through forgotten decks, flooded sump cathedrals, dead transit arteries, illegal shrines, rust markets, hab warrens, and gang-held corridors where law is a rumor with a gun.\n\nThe city is old enough to have buried several versions of itself. Most residents never see the sky. They know the world through lumen strips, warning bells, pressure doors, freight lifts, ration stamps, heat shimmer, bad air, and territory signs painted over older blood. Life runs on scrip, favors, water rights, ammunition, medical credit, and the fragile belief that tomorrow's shift will not kill you.\n\nThe player begins as a person with more need than safety. They might be a ganger, scavenger, failed noble, guild apprentice, rogue medic, ash-runner, municipal enforcer, pit fighter, data-clerk, tech-heretic, prophet, hired gun, or underhive nobody with one useful skill. Their story is not about saving the galaxy. It is about surviving the machine, gaining leverage, choosing loyalties, and deciding what kind of person they become when every ladder is greased with someone else's blood.\n",
+    "questGenerationGuidance": "Generate quests as jobs, favors, disputes, investigations, raids, rescues, bargains, pilgrimages, sabotage runs, recovery missions, political maneuvers, or survival problems.\nEach quest should include:\n- a concrete client or pressure\n- a location with a practical obstacle\n- at least two factions or NPCs with conflicting interests\n- a noncombat route such as negotiation, stealth, repair, forgery, intimidation, blackmail, medicine, performance, or trade\n- a consequence that changes reputation, territory, resources, access, or relationships\nAvoid epic destiny unless the player earns that scale through play. Start with street-level stakes and let larger machinery emerge.\n"
+  },
+  "storyStarts": {
+    "Random": {
+      "name": "Random",
+      "description": "Begin somewhere in Vantarum Hive where hunger, debt, territory, or opportunity has teeth.",
+      "storyStart": "Generate a story start appropriate to the player's chosen traits. Draw on Vantarum Hive lore to create a concrete situation in a specific location. Include a practical pressure, a visible NPC, and at least one route besides fighting. Do not force a predetermined destiny.",
+      "locations": [],
+      "locationAreas": [],
+      "isDefault": true
+    },
+    "Toll Trouble": {
+      "name": "Toll Trouble",
+      "description": "A checkpoint dispute turns ugly at the edge of Redmarket.",
+      "storyStart": "Begin at Toll Gate 17-Black in Redmarket. The player is stuck in a crowd while an Enclosure officer blocks passage over a disputed toll, a crying courier clutches a sealed package, and gang lookouts watch from a tea stall roof. The pressure is immediate but not yet violent.",
+      "locations": [
+        "Toll Gate 17-Black"
+      ],
+      "locationAreas": [
+        "Redmarket"
+      ],
+      "isDefault": false
+    },
+    "Bad Air Shift": {
+      "name": "Bad Air Shift",
+      "description": "A filter engine fails during a work cycle, and someone is hiding the cause.",
+      "storyStart": "Begin near The Brass Lung in Furnace Nine. Sirens cut through the heat as workers seal cloth over their mouths. A foreman orders everyone back to work, while a Free Coil contact whispers that the failure was no accident.",
+      "locations": [
+        "The Brass Lung"
+      ],
+      "locationAreas": [
+        "Furnace Nine"
+      ],
+      "isDefault": false
+    },
+    "Sump Ferry Debt": {
+      "name": "Sump Ferry Debt",
+      "description": "A lantern ferry offers passage below the floodline, but the price is not only scrip.",
+      "storyStart": "Begin on the Mournlight Ferry in the Black Sump. Chemical water knocks against the hull. The ferryman knows the player's name and asks for a favor before he will cross. Something large moves under the black water.",
+      "locations": [
+        "Mournlight Ferry"
+      ],
+      "locationAreas": [
+        "Black Sump"
+      ],
+      "isDefault": false
+    },
+    "The Broke Saint Job": {
+      "name": "The Broke Saint Job",
+      "description": "A job offer arrives in a cantina where every table is listening.",
+      "storyStart": "Begin inside The Broke Saint Cantina. A singer cuts her song short as a wounded broker drops a brass guild seal onto the player's table and says, 'I need someone stupid, brave, or hungry.' Several people hear him.",
+      "locations": [
+        "The Broke Saint Cantina"
+      ],
+      "locationAreas": [
+        "Redmarket"
+      ],
+      "isDefault": false
+    },
+    "Ashline Run": {
+      "name": "Ashline Run",
+      "description": "A convoy beacon calls from outside the hive wall.",
+      "storyStart": "Begin at Pale Road Beacon on the Ash Verge. The storm is low and gray. A broken convoy signal repeats three words over the vox: 'alive, trapped, paid.' A rival crew arrives at the same time.",
+      "locations": [
+        "Pale Road Beacon"
+      ],
+      "locationAreas": [
+        "Ash Verge"
+      ],
+      "isDefault": false
+    },
+    "White Mask Error": {
+      "name": "White Mask Error",
+      "description": "A forbidden machine archive wakes and names the player as authorized.",
+      "storyStart": "Begin in the Wireways outside the White Mask Annex. A sealed door opens when the player approaches. Inside, cold lights switch on one by one, and a machine voice says the player's name wrong.",
+      "locations": [
+        "White Mask Annex"
+      ],
+      "locationAreas": [
+        "The Wireways"
+      ],
+      "isDefault": false
+    },
+    "Cinderlift Drop": {
+      "name": "Cinderlift Drop",
+      "description": "A sabotaged freight lift starts moving with the wrong cargo and too many witnesses.",
+      "storyStart": "Begin on Cinderlift 9 in Furnace Nine. The lift doors grind shut around workers, chained cargo, and Brakk Helix-Low. The emergency brake warning blinks red, someone whispers that Free Coil did it, and the lift begins descending toward sealed levels it is not scheduled to visit.",
+      "locations": [
+        "Cinderlift 9"
+      ],
+      "locationAreas": [
+        "Furnace Nine"
+      ],
+      "isDefault": false
+    },
+    "Clinic Bill Comes Due": {
+      "name": "Clinic Bill Comes Due",
+      "description": "A black clinic calls in a medical debt during a crowded market night.",
+      "storyStart": "Begin outside Dross Saint Clinic in Redmarket. Vexa Morrowglass sends a masked orderly to find the player with a stamped clinic debt tag. The debt can be paid with scrip, a favor, or the sealed evidence packet currently being carried by someone who does not know its worth.",
+      "locations": [
+        "Dross Saint Clinic",
+        "The Broke Saint Cantina"
+      ],
+      "locationAreas": [
+        "Redmarket"
+      ],
+      "isDefault": false
+    },
+    "Moth Canal Quarantine": {
+      "name": "Moth Canal Quarantine",
+      "description": "A sump canal is sealed while kin, smugglers, and officers argue over who counts as contaminated.",
+      "storyStart": "Begin on Moth Canal in the Black Sump. Enclosure lanterns sweep the water. Mire-Anka's boat is trapped between a quarantine chain and a Cartel skiff full of nervous cargo. Pale moths gather under the bridge where no body is visible yet.",
+      "locations": [
+        "Moth Canal",
+        "Mournlight Ferry"
+      ],
+      "locationAreas": [
+        "Black Sump"
+      ],
+      "isDefault": false
+    },
+    "The Breath Ledger": {
+      "name": "The Breath Ledger",
+      "description": "An auditor asks for help proving that an air shutoff was murder by paperwork.",
+      "storyStart": "Begin in the public waiting room of the Ledger Hall of Breath. The vent coughs warm dust. Auditor Sella Vane slides a number ticket into the player's hand and murmurs that seven hours of air were not lost by mistake. A notary with a shock baton watches the benches.",
+      "locations": [
+        "Ledger Hall of Breath"
+      ],
+      "locationAreas": [
+        "Crownsmoke Spire"
+      ],
+      "isDefault": false
+    }
+  },
+  "otherSettings": {
+    "startingCharacterLevelUpRequirement": 1000,
+    "extraRequiredXPPerCharacterLevel": 400,
+    "maxCharacterLevel": 100,
+    "npcHealthPerLevel": 12,
+    "npcMinHealth": 66
+  },
+  "tipSettings": {
+    "tips": [
+      "In Vantarum Hive, a favor can be more valuable than scrip.",
+      "Ask who owns the air, the lift, the door, or the gun. The answer usually matters.",
+      {
+        "Most fights have another route": "bribe, sneak, repair, threaten, expose, bargain, or run."
+      },
+      "Look around is safe. Use it to read territory marks, exits, cover, witnesses, and hazards.",
+      "NPCs remember mercy and humiliation. Both can come back later.",
+      "A public insult may start a gang war. A private apology may prevent one.",
+      "Bad air, debt, noise, heat, and reputation are as dangerous as bullets.",
+      "Ask the Narrator about local customs before entering new territory.",
+      "Keep track of who benefits when something breaks.",
+      "A cheap tool used well can beat an expensive weapon used badly.",
+      "Rest scenes matter. Eat, repair gear, talk to allies, mourn the dead, and spend the victory.",
+      "When stuck, look for a person, a machine, a route, or a ledger.",
+      "The upper hive lies with documents. The lower hive tells the truth with paint.",
+      "If a machine opens for you by name, ask why before stepping inside.",
+      "Do not trust a clean room in a dirty district."
+    ],
+    "tipDisplayEnabled": false,
+    "tipTurnInterval": 5,
+    "tipMinimumTurns": 1,
+    "tipMaximumTurns": 50
+  },
+  "nameFilterSettings": {
+    "Marcus": {
+      "replacements": [
+        "Kade",
+        "Rook",
+        "Marek",
+        "Voss",
+        "Calder",
+        "Drex"
+      ]
+    },
+    "Elara": {
+      "replacements": [
+        "Nyra",
+        "Vesper",
+        "Sable",
+        "Ione",
+        "Sevra",
+        "Kessa"
+      ]
+    },
+    "Pip": {
+      "replacements": [
+        "Nix",
+        "Lark",
+        "Jax",
+        "Tarn",
+        "Mire",
+        "Ora"
+      ]
+    },
+    "Serra": {
+      "replacements": [
+        "Cindel",
+        "Valka",
+        "Cassia",
+        "Dahl",
+        "Hest",
+        "Anka"
+      ]
+    },
+    "Malik": {
+      "replacements": [
+        "Tovan",
+        "Joric",
+        "Ciro",
+        "Bram",
+        "Orlen",
+        "Lucan"
+      ]
+    },
+    "Mira": {
+      "replacements": [
+        "Mara",
+        "Ilya",
+        "Talia",
+        "Noor",
+        "Kiva",
+        "Zara"
+      ]
+    }
+  },
+  "death": {
+    "permadeath": false,
+    "instructions": "Death is not always the end in Vantarum Hive. A character may return through black-clinic revival, guild debt surgery, illegal memory grafting, vat-grown tissue, sump superstition, or a patron's hidden investment. They retain memories and most possessions, but something changes: a new debt marker, a missing implant, a scar that aches near radiation, a rival claiming ownership of their life, a lost favor, or a rumor that they came back wrong.\n"
+  }
+}

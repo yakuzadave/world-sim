@@ -1,0 +1,12 @@
+{
+    "hooks": {
+        "PreToolUse": [
+            {
+                "type": "command",
+                "command": "python -B 99_Sidecar/hooks/pre_tool_safety.py",
+                "windows": "python -B 99_Sidecar\\hooks\\pre_tool_safety.py",
+                "timeout": 10
+            }
+        ]
+    }
+}

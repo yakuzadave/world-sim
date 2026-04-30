@@ -1,0 +1,12 @@
+{
+    "hooks": {
+        "SessionStart": [
+            {
+                "type": "command",
+                "command": "python -B .github/hooks/scripts/vantarum_session_context.py",
+                "windows": "python -B .github\\hooks\\scripts\\vantarum_session_context.py",
+                "timeout": 5
+            }
+        ]
+    }
+}

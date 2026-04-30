@@ -1,0 +1,12 @@
+{
+    "hooks": {
+        "PostToolUse": [
+            {
+                "type": "command",
+                "command": "python -B 99_Sidecar/hooks/post_tool_validate.py",
+                "windows": "python -B 99_Sidecar\\hooks\\post_tool_validate.py",
+                "timeout": 120
+            }
+        ]
+    }
+}
