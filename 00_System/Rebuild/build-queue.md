@@ -50,3 +50,24 @@ Standing rules for every run:
 - 2026-12-25 setup. Queue created, hourly schedule created, tracked item goal_e0abceb1c675.
 
 Standing update 2026-12-25: yakuzadave/world-sim main is primary head. Each increment pushes snapshot mapped into vault folders, NPCs 04_Characters/NPCs, tools 99_Sidecar/rebuild_tools, synthesis 00_System/Rebuild. Organize and improve as needed per Dave.
+
+## Phase 2 queue, added 2026-12-25 at Dave direction
+
+19. [ ] Promotion execution. Promote recommend group 23 after Dave decision, hold group 9 stays draft, export recount.
+20. [ ] Attribute traits corpus. Turn attribute-traits-28 proposal into twelve draft trait objects, low and high pairs, character_check integration.
+21. [ ] Campaign state template alignment. Apply campaign-state-schema-29 to Campaign State template, event log template, validator gate.
+22. [ ] Location areas. Populate areas for six core locations, retire or fill remaining twelve, scene packet areas support.
+23. [ ] Skill startingItems decision packet. Grant or retire proposal with kit effects, Medicae and Chem Resilience first.
+24. [ ] Faction conflict reciprocity. Resolve five one-way conflicts, add counter moves, escalation clocks per faction.
+25. [ ] Missing story people. Draft Brakk Helix-Low, Vexa Morrowglass, Mire-Anka, Auditor Sella Vane NPCs.
+26. [ ] Remaining archetypes. Ganger, failed noble variants, tech heretic, prophet, hired gun, pit fighter, data clerk, underhive nobody.
+27. [ ] Tables per region completion. Sintered Barrens, Brownout Spire, Redmarket encounter tables, toll tables remaining regions.
+28. [ ] Quest expansion. Three more quests, succession voices, managed water, privilege bypass chains.
+29. [ ] Route graph validation. Reachability, toll totals, pressure clock per route, canvas refresh.
+30. [ ] Trigger cooldowns and arming. Condition kinds, cooldownScenes, armed flags, script allowlist compiler.
+31. [ ] Python runtime validator. Event schema, hidden leak check, clock threshold, repair attempt, test suite.
+32. [ ] Python scene director. Scene packet to event proposals, faction moves, NPC demand prompts, deterministic seed mode.
+33. [ ] Export compiler hardening. Schema version, stable ordering, diff report, Voyage import round trip check.
+34. [ ] Canvas refresh post rename. Regenerate maps and graphs with current names, PyJSONCanvas validation.
+35. [ ] World-sim reconciliation. Inspect original sidecar, AGENTS, folder 07, dashboards, merge rebuild tools without duplication.
+36. [ ] Playtest slice two. Toll Trouble at Toll Gate 17-Black, bribery ledger quest, heat and debt clocks scored.
