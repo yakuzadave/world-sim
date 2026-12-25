@@ -4,9 +4,13 @@ baseLocationId: location.furnace_nine
 conflictIds:
 - faction.free_coil_union
 - faction.second_voices
+- faction.bone_dust_reclaimers
+- faction.chain_choir
 conflicts:
 - '[[Free Coil Union]]'
 - '[[The Second Voices]]'
+- '[[Bone Dust Reclaimers]]'
+- '[[Chain Choir]]'
 escalation: Heat 3 description taken, heat 6 warrant pattern, heat 10 enclosure sweep.
 export:
   bespoke: true

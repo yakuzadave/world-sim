@@ -160,3 +160,5 @@ AGENTS.md and the vault steward prompt, sidecar README and code and tests, Datav
 - Location areas done 2026-12-25: six core locations three areas each, empty areas census 18 to 12.
 
 - Skill startingItems done 2026-12-25: grant applied nine skills, Medicae patch, Chem Resilience filter, census cleared.
+
+- Faction reciprocity done 2026-12-25: Helix, White Tile, Free Coil counter conflicts added, one-way conflicts zero.

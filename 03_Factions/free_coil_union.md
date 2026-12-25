@@ -4,9 +4,11 @@ baseLocationId: location.union_boltroom
 conflictIds:
 - faction.helix_furnace_combine
 - faction.guild_of_stamped_mercy
+- faction.white_tile_houses
 conflicts:
 - '[[Helix Furnace Combine]]'
 - '[[Guild of Stamped Mercy]]'
+- '[[The White Tile Houses]]'
 escalation: Heat 3 description taken, heat 6 warrant pattern, heat 10 enclosure sweep.
 export:
   bespoke: true

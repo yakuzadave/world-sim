@@ -6,9 +6,13 @@ baseLocationId: location.altitude_seal_terminus
 conflictIds:
 - faction.the_black_switch
 - faction.free_coil_union
+- faction.second_voices
+- faction.sepulcher_of_recovered_hands
 conflicts:
 - '[[The Black Switch]]'
 - '[[Free Coil Union]]'
+- '[[The Second Voices]]'
+- '[[Sepulcher of Recovered Hands]]'
 escalation: Heat 3 description taken, heat 6 warrant pattern, heat 10 enclosure sweep.
 export:
   bespoke: true

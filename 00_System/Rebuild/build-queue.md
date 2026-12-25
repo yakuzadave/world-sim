@@ -58,7 +58,7 @@ Standing update 2026-12-25: yakuzadave/world-sim main is primary head. Each incr
 21. [x] Campaign state template alignment. Done 2026-12-25, schema fields in template, render verified. Apply campaign-state-schema-29 to Campaign State template, event log template, validator gate.
 22. [x] Location areas. Done 2026-12-25, six core locations areas populated, empty areas down to twelve. Populate areas for six core locations, retire or fill remaining twelve, scene packet areas support.
 23. [x] Skill startingItems decision packet. Done 2026-12-25, grant proposal applied nine skills, empty startingItems zero. Grant or retire proposal with kit effects, Medicae and Chem Resilience first.
-24. [ ] Faction conflict reciprocity. Resolve five one-way conflicts, add counter moves, escalation clocks per faction.
+24. [x] Faction conflict reciprocity. Done 2026-12-25, five one-way conflicts resolved zero remaining. Resolve five one-way conflicts, add counter moves, escalation clocks per faction.
 25. [ ] Missing story people. Draft Brakk Helix-Low, Vexa Morrowglass, Mire-Anka, Auditor Sella Vane NPCs.
 26. [ ] Remaining archetypes. Ganger, failed noble variants, tech heretic, prophet, hired gun, pit fighter, data clerk, underhive nobody.
 27. [ ] Tables per region completion. Sintered Barrens, Brownout Spire, Redmarket encounter tables, toll tables remaining regions.
