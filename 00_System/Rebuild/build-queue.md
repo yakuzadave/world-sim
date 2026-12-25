@@ -40,7 +40,7 @@ Standing rules for every run:
 12. [x] Tables. Done 2026-12-25, three draft tables furnace encounter gravewater toll spireline rumor, corpus 136 objects. Draft encounter, rumor, and toll tables per region, six rows, trigger and faction links.
 13. [x] Quests. Done 2026-12-25, three draft quests recipe complete, corpus 139 objects. Draft three quests from hidden fact chains, furnace negligence, bribery ledger, forged debts, recipe fields complete.
 14. [x] Archetypes and character creation. Done 2026-12-25, six draft archetypes, corpus 145 objects. Draft archetype notes, point buy proposal applied, starting kits per archetype.
-15. [ ] Playtest slice. Countinghouse debt scene packet, event log, one rejected proposal repaired, rest scene recovery, success criteria scored.
+15. [x] Playtest slice. Done 2026-12-25, playtest-slice-32.md criteria pass. Countinghouse debt scene packet, event log, one rejected proposal repaired, rest scene recovery, success criteria scored.
 16. [x] Validator build. Done 2026-12-25: ban list, boilerplate, parallel arrays, quest recipe gate, table rows, one-way conflicts, empty census in audit_corpus.py.
 17. [x] Export compiler sketch. Done 2026-12-25, tools/export_compiler.py runtime 139 voyage 113 barred 26. Runtime bundle and Voyage shaped export from corpus, report file, draft objects barred.
 18. [ ] Schema convention table. Name field and relationship style per type, empty field cleanup decisions as proposal.

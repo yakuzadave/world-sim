@@ -134,3 +134,5 @@ AGENTS.md and the vault steward prompt, sidecar README and code and tests, Datav
 - Python scripts added 2026-12-25: export_compiler.py, push_world_sim.py, character_check.py. Export runtime 139, voyage 113, barred 26. Character check point buy resources traits verified.
 
 - Archetypes done 2026-12-25: Ash Runner, Rogue Medic, Guild Apprentice, Municipal Enforcer, Scavenger, Failed Noble draft archetypes with kits, corpus 145 objects zero errors.
+
+- Playtest slice done 2026-12-25: Countinghouse debt simulated, hidden leak rejected repaired, heat threshold fired, rest recovery applied, criteria pass.
