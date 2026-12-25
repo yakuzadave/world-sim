@@ -164,3 +164,5 @@ AGENTS.md and the vault steward prompt, sidecar README and code and tests, Datav
 - Faction reciprocity done 2026-12-25: Helix, White Tile, Free Coil counter conflicts added, one-way conflicts zero.
 
 - Missing story people done 2026-12-25: Brakk Helix-Low, Vexa Morrowglass, Mire-Anka, Auditor Sella Vane draft NPCs.
+
+- Remaining archetypes done 2026-12-25: Ganger, Tech Heretic, Prophet, Hired Gun, Pit Fighter, Data Clerk, Underhive Nobody.
