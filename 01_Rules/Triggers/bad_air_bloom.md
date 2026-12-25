@@ -1,8 +1,11 @@
 ---
+armedByDefault: false
+conditionKind: scene_event
 conditions:
 - sealed space
 - broken vent
 - chemical fire
+cooldownScenes: 2
 effects:
 - test Chem Resilience
 - increase toxicity pressure

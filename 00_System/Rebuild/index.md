@@ -170,3 +170,6 @@ AGENTS.md and the vault steward prompt, sidecar README and code and tests, Datav
 - Tables completion done 2026-12-25: Sintered Barrens Encounter, Brownout Spire Rumor, Redmarket Encounter draft tables.
 
 - Quest expansion done 2026-12-25: Succession Voices, Managed Water, Privilege Bypass draft quests.
+- Standing directive recorded 2026-12-25 at Dave direction: queue exhaustion triggers planning session, new self improvement tasks assigned, work continues.
+
+- Trigger cooldowns done 2026-12-25: thirteen triggers cooldown 2 scenes, condition kinds, threshold triggers armed by default.

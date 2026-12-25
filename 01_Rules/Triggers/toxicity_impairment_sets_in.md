@@ -1,6 +1,9 @@
 ---
+armedByDefault: true
+conditionKind: clock_threshold
 conditions:
 - toxicity clock reaches 6
+cooldownScenes: 2
 effects:
 - one character resource maximum drops by 1 until treated or flushed
 - Chem Resilience or Medicae can hold the line for a scene

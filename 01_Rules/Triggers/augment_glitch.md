@@ -1,24 +1,27 @@
 ---
-id: trigger.augment_glitch
-type: trigger
-name: Augment Glitch
-status: ready
-known: true
+armedByDefault: false
+conditionKind: scene_event
 conditions:
-  - implant stressed
-  - bad power surge
-  - forbidden clinic firmware wakes
+- implant stressed
+- bad power surge
+- forbidden clinic firmware wakes
+cooldownScenes: 2
 effects:
-  - impose a temporary item or focus complication
-  - invite Sepulcher of Recovered Hands attention
-script: create_complication('augment_glitch'); surface_faction('faction.sepulcher_of_recovered_hands')
-recurring: false
+- impose a temporary item or focus complication
+- invite Sepulcher of Recovered Hands attention
 export:
-  voyage: true
   bespoke: true
+  voyage: true
+id: trigger.augment_glitch
+known: true
+name: Augment Glitch
+recurring: false
+script: create_complication('augment_glitch'); surface_faction('faction.sepulcher_of_recovered_hands')
+status: ready
 tags:
-  - vantarum/trigger
-  - expansion/augment
+- vantarum/trigger
+- expansion/augment
+type: trigger
 ---
 
 # Augment Glitch

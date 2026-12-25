@@ -1,6 +1,9 @@
 ---
+armedByDefault: true
+conditionKind: clock_threshold
 conditions:
 - heat clock reaches 10
+cooldownScenes: 2
 effects:
 - Municipal Enclosure moves in force, or a faction delivers an ultimatum
 - heat clock resets to 6 after the crisis resolves

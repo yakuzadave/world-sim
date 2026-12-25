@@ -1,8 +1,11 @@
 ---
+armedByDefault: false
+conditionKind: scene_event
 conditions:
 - session start
 - failed bargain
 - Guild of Stamped Mercy clock fills
+cooldownScenes: 2
 effects:
 - call in a debt
 - offer a costly favor

@@ -1,6 +1,9 @@
 ---
+armedByDefault: true
+conditionKind: clock_threshold
 conditions:
 - toxicity clock reaches 3
+cooldownScenes: 2
 effects:
 - 'visible symptoms: cough, rash, shaking hands, chemical sweat'
 - social scenes notice, and clinics smell a customer

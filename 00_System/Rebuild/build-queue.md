@@ -64,10 +64,14 @@ Standing update 2026-12-25: yakuzadave/world-sim main is primary head. Each incr
 27. [x] Tables per region completion. Done 2026-12-25, three draft tables, seven total, corpus 190 objects. Sintered Barrens, Brownout Spire, Redmarket encounter tables, toll tables remaining regions.
 28. [x] Quest expansion. Done 2026-12-25, three draft quests, six total, corpus 193 objects. Three more quests, succession voices, managed water, privilege bypass chains.
 29. [x] Route graph validation. Done 2026-12-25, route_graph.py seven isolated locations found. Reachability, toll totals, pressure clock per route, canvas refresh.
-30. [ ] Trigger cooldowns and arming. Condition kinds, cooldownScenes, armed flags, script allowlist compiler.
+30. [x] Trigger cooldowns and arming. Done 2026-12-25, cooldownScenes conditionKind armedByDefault on thirteen triggers. Condition kinds, cooldownScenes, armed flags, script allowlist compiler.
 31. [x] Python runtime validator. Done 2026-12-25, runtime_validator.py four tests passing. Event schema, hidden leak check, clock threshold, repair attempt, test suite.
 32. [ ] Python scene director. Scene packet to event proposals, faction moves, NPC demand prompts, deterministic seed mode.
 33. [ ] Export compiler hardening. Schema version, stable ordering, diff report, Voyage import round trip check.
 34. [ ] Canvas refresh post rename. Regenerate maps and graphs with current names, PyJSONCanvas validation.
 35. [ ] World-sim reconciliation. Inspect original sidecar, AGENTS, folder 07, dashboards, merge rebuild tools without duplication.
 36. [ ] Playtest slice two. Toll Trouble at Toll Gate 17-Black, bribery ledger quest, heat and debt clocks scored.
+
+## Standing directive, Dave 2026-12-25
+
+If queue runs out of tasks, perform another planning session: review corpus, audit, empty fields, draft groups, Python tooling, playtest evidence, world-sim reconciliation. Create next assigned tasks with goal of self improvement, append numbered queue items, update index and space, commit and push, then continue first new item. Never idle on complete queue while improvement areas remain. Drafts never self promoted, proposals labeled, Dave decisions asked once.

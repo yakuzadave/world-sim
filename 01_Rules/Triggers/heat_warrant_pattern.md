@@ -1,6 +1,9 @@
 ---
+armedByDefault: true
+conditionKind: clock_threshold
 conditions:
 - heat clock reaches 6
+cooldownScenes: 2
 effects:
 - patrol patterns change around the character's known routes
 - a faction with enclosure ties offers to make the paper go away, for a price

@@ -1,6 +1,9 @@
 ---
+armedByDefault: true
+conditionKind: clock_threshold
 conditions:
 - toxicity clock reaches 10
+cooldownScenes: 2
 effects:
 - clinic care at a debt price, Toxin Flush at a hard cost, or collapse in a bad place
 - toxicity clock resets to 6 after the crisis resolves

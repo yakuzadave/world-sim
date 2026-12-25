@@ -1,8 +1,11 @@
 ---
+armedByDefault: false
+conditionKind: scene_event
 conditions:
 - public violence
 - alarm tripped
 - checkpoint bypassed
+cooldownScenes: 2
 effects:
 - increase resource.heat by 1
 - introduce Municipal Enclosure attention

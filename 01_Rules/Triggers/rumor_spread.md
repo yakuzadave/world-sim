@@ -1,24 +1,27 @@
 ---
-id: trigger.rumor_spread
-type: trigger
-name: Rumor Spread
-status: ready
-known: true
+armedByDefault: false
+conditionKind: scene_event
 conditions:
-  - public scene witnessed
-  - market lie seeded
-  - faction humiliation visible
+- public scene witnessed
+- market lie seeded
+- faction humiliation visible
+cooldownScenes: 2
 effects:
-  - move a rumor to a new faction
-  - create a social pressure or opportunity
-script: propagate_rumor(); create_opportunity_or_pressure('rumor')
-recurring: true
+- move a rumor to a new faction
+- create a social pressure or opportunity
 export:
-  voyage: true
   bespoke: true
+  voyage: true
+id: trigger.rumor_spread
+known: true
+name: Rumor Spread
+recurring: true
+script: propagate_rumor(); create_opportunity_or_pressure('rumor')
+status: ready
 tags:
-  - vantarum/trigger
-  - expansion/social
+- vantarum/trigger
+- expansion/social
+type: trigger
 ---
 
 # Rumor Spread

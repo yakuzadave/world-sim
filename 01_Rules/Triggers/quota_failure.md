@@ -1,25 +1,28 @@
 ---
-id: trigger.quota_failure
-type: trigger
-name: Quota Failure
-status: draft
-known: true
+armedByDefault: false
+conditionKind: scene_event
 conditions:
-  - furnace output falls below declared quota
-  - worker accident interrupts a shift
-  - safety bleed valve triggers during a negotiation
+- furnace output falls below declared quota
+- worker accident interrupts a shift
+- safety bleed valve triggers during a negotiation
+cooldownScenes: 2
 effects:
-  - increase resource.heat by 2
-  - introduce Guild of Stamped Mercy attention
-  - create or advance a wage claim complication
-script: increase_pressure('resource.heat', 2); flag('ledger_attention'); introduce_threat('wage_claim')
-recurring: true
+- increase resource.heat by 2
+- introduce Guild of Stamped Mercy attention
+- create or advance a wage claim complication
 export:
-  voyage: false
   bespoke: true
+  voyage: false
+id: trigger.quota_failure
+known: true
+name: Quota Failure
+recurring: true
+script: increase_pressure('resource.heat', 2); flag('ledger_attention'); introduce_threat('wage_claim')
+status: draft
 tags:
-  - vantarum/trigger
-  - expansion/foundation
+- vantarum/trigger
+- expansion/foundation
+type: trigger
 ---
 
 # Quota Failure

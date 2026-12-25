@@ -1,6 +1,9 @@
 ---
+armedByDefault: true
+conditionKind: clock_threshold
 conditions:
 - heat clock reaches 3
+cooldownScenes: 2
 effects:
 - a lookout, clerk, or camera takes a usable description
 - the next checkpoint or toll scene starts suspicious
