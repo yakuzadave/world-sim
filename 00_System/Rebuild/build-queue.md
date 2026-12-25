@@ -89,8 +89,8 @@ If queue runs out of tasks, perform another planning session: review corpus, aud
 43. [x] Character sheet script. Done 2026-12-25 verified.
 44. [x] Oracle deck script. Done 2026-12-25 verified.
 45. [x] Balance report script. Done 2026-12-25 verified.
-46. [ ] Name lint script.
-47. [ ] Rename object script.
-48. [ ] Intake batch script.
+46. [x] Name lint script. Done 2026-12-25 verified, orchestrator expanded.
+47. [x] Rename object script. Done 2026-12-25 verified, orchestrator expanded.
+48. [x] Intake batch script. Done 2026-12-25 verified, orchestrator expanded.
 49. [ ] Multi scene session runner with transcript.
 50. [ ] Trigger engine script.

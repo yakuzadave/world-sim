@@ -193,3 +193,5 @@ AGENTS.md and the vault steward prompt, sidecar README and code and tests, Datav
 - Agent entry point 2026-12-25 at Dave direction: AGENTS.md breadcrumbs read order PLAN SUBAGENT_PROMPTS index queue defaults alias tools, staged root world-sim.
 
 - Bundle 2026-12-25: character sheet, oracle deck body rows, balance report, items 43 44 45 done.
+
+- Orchestration Python 2026-12-25: orchestrator.py bundle and subagent prompts, name lint zero banned, rename dry run, intake batch, items 46 47 48 done.
