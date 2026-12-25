@@ -19,6 +19,7 @@ def stage():
     rebuild = STAGE / "00_System/Rebuild"; rebuild.mkdir(parents=True)
     for p in list(ROOT.glob("*.md")) + list(ROOT.glob("*.canvas")):
         shutil.copy(p, rebuild / p.name)
+    shutil.copy(ROOT / "AGENTS.md", STAGE / "AGENTS.md")
     tools = STAGE / "99_Sidecar/rebuild_tools"; tools.mkdir(parents=True)
     for p in list((ROOT / "tools").glob("*.py")) + [ROOT / "tools/requirements.txt"]:
         if p.exists():

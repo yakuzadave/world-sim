@@ -189,3 +189,5 @@ AGENTS.md and the vault steward prompt, sidecar README and code and tests, Datav
 - Subagent prompt library saved 2026-12-25 at Dave direction: SUBAGENT_PROMPTS.md eight templates, orchestration rules in PLAN.md.
 
 - Bundle 2026-12-25: build guard, promotion review two recommend 48 hold 9, areas completion, items 40 41 42 done.
+
+- Agent entry point 2026-12-25 at Dave direction: AGENTS.md breadcrumbs read order PLAN SUBAGENT_PROMPTS index queue defaults alias tools, staged root world-sim.
