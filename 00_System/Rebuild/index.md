@@ -146,3 +146,4 @@ AGENTS.md and the vault steward prompt, sidecar README and code and tests, Datav
 - Attribute traits corpus done 2026-12-25: 24 draft low and high traits, corpus 169 objects zero errors.
 - Python utility plan drafted 2026-12-25: python-utility-plan-35.md, seventeen scripts in four tiers, build order runtime validator first.
 - Runtime validator implemented 2026-12-25: tools/runtime_validator.py, four tests passing, hidden leak, clock reason, thresholds, crisis reset fiction.
+- Campaign state implemented 2026-12-25: tools/campaign_state.py, validated events only, crisis reset 6, fact promotion clears suspected, four tests passing.
