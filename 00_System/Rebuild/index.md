@@ -175,6 +175,8 @@ AGENTS.md and the vault steward prompt, sidecar README and code and tests, Datav
 - Trigger cooldowns done 2026-12-25: thirteen triggers cooldown 2 scenes, condition kinds, threshold triggers armed by default.
 - Codebase review 2026-12-25: codebase-review-36.md, tools 36 files 2873 lines, phase 3 items 37 to 50 assigned, item 32 marked done.
 - Plan touchstone saved 2026-12-25 at Dave direction: PLAN.md story engine goal, architecture, standing rules, open tasks, roadmap milestones.
-- Scene director finished 2026-12-25: item 32 done, sorted deterministic faction moves and NPC demands, armed threshold trigger proposals highest met per clock, clock range validation, hidden facts count only with leak test, six new tests, twenty tool tests passing. Corpus 193 objects, 136 ready, 57 draft, zero errors, zero warnings, 116 references resolved. Finding queued as item 37: all twelve factions share one identical escalation line, audit boilerplate detector misses repeated frontmatter values. Style lint flags only argparse flag code tokens, same pattern in fifteen existing tools.
+- Scene director finished 2026-12-25: item 32 done, sorted deterministic faction moves and NPC demands, armed threshold trigger proposals highest met per clock, clock range validation, hidden facts count only with leak test, six new tests, twenty tool tests passing. Corpus 193 objects, 136 ready, 57 draft, zero errors, zero warnings, 116 references resolved. Finding queued as item 51, renumbered from 37 to avoid the Phase 3 queue collision: all twelve factions share one identical escalation line, audit boilerplate detector misses repeated frontmatter values. Style lint flags only argparse flag code tokens, same pattern in fifteen existing tools.
 
 - Export hardening done 2026-12-25: stable ID ordering, export_diff.py draft hidden leak alarm zero, voyage 136 runtime 193.
+
+- Canvas refresh done 2026-12-25: renamed labels across seven canvases, validation passed, zero orphans.

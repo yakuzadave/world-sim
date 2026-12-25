@@ -68,10 +68,10 @@ Standing update 2026-12-25: yakuzadave/world-sim main is primary head. Each incr
 31. [x] Python runtime validator. Done 2026-12-25, runtime_validator.py four tests passing. Event schema, hidden leak check, clock threshold, repair attempt, test suite.
 32. [x] Python scene director. Done 2026-12-25, tools/scene_director.py hardened with sorted deterministic faction and NPC proposals, armed threshold trigger proposals at 3, 6, 10, clock validation, hidden facts count only, tools/test_scene_director.py six tests passing, twenty tool tests total passing. Scene packet to event proposals, faction moves, NPC demand prompts, deterministic seed mode.
 33. [x] Export compiler hardening. Done 2026-12-25, stable ordering, export_diff leak alarm zero leaks. Schema version, stable ordering, diff report, Voyage import round trip check.
-34. [ ] Canvas refresh post rename. Regenerate maps and graphs with current names, PyJSONCanvas validation.
+34. [x] Canvas refresh post rename. Done 2026-12-25, seven canvases renamed labels, PyJSONCanvas validation passed zero orphans. Regenerate maps and graphs with current names, PyJSONCanvas validation.
 35. [ ] World-sim reconciliation. Inspect original sidecar, AGENTS, folder 07, dashboards, merge rebuild tools without duplication.
 36. [ ] Playtest slice two. Toll Trouble at Toll Gate 17-Black, bribery ledger quest, heat and debt clocks scored.
-37. [ ] Faction escalation boilerplate. Found 2026-12-25 during item 32: all twelve factions share one identical escalation line, and the audit boilerplate detector misses repeated frontmatter values. Write faction specific escalation moves tied to wants and conflicts, extend audit_corpus.py to census repeated frontmatter string values, keep draft status unchanged where a faction is draft.
+51. [ ] Faction escalation boilerplate. Found 2026-12-25 during item 32, renumbered from 37 to avoid the Phase 3 queue collision: all twelve factions share one identical escalation line, and the audit boilerplate detector misses repeated frontmatter values. Write faction specific escalation moves tied to wants and conflicts, extend audit_corpus.py to census repeated frontmatter string values, keep draft status unchanged where a faction is draft.
 
 ## Standing directive, Dave 2026-12-25
 
