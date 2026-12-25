@@ -61,7 +61,7 @@ Standing update 2026-12-25: yakuzadave/world-sim main is primary head. Each incr
 24. [x] Faction conflict reciprocity. Done 2026-12-25, five one-way conflicts resolved zero remaining. Resolve five one-way conflicts, add counter moves, escalation clocks per faction.
 25. [x] Missing story people. Done 2026-12-25, four draft NPCs, corpus 180 objects. Draft Brakk Helix-Low, Vexa Morrowglass, Mire-Anka, Auditor Sella Vane NPCs.
 26. [x] Remaining archetypes. Done 2026-12-25, seven draft archetypes, thirteen total, corpus 187 objects. Ganger, failed noble variants, tech heretic, prophet, hired gun, pit fighter, data clerk, underhive nobody.
-27. [ ] Tables per region completion. Sintered Barrens, Brownout Spire, Redmarket encounter tables, toll tables remaining regions.
+27. [x] Tables per region completion. Done 2026-12-25, three draft tables, seven total, corpus 190 objects. Sintered Barrens, Brownout Spire, Redmarket encounter tables, toll tables remaining regions.
 28. [ ] Quest expansion. Three more quests, succession voices, managed water, privilege bypass chains.
 29. [x] Route graph validation. Done 2026-12-25, route_graph.py seven isolated locations found. Reachability, toll totals, pressure clock per route, canvas refresh.
 30. [ ] Trigger cooldowns and arming. Condition kinds, cooldownScenes, armed flags, script allowlist compiler.
