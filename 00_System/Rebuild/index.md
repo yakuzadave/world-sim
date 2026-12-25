@@ -208,3 +208,4 @@ AGENTS.md and the vault steward prompt, sidecar README and code and tests, Datav
 - Quality scores 2026-12-25 at Dave direction: quality_score.py lint score 83, coverage 50 percent tested tools 27 of 54, improvement areas template parser, untested tools, empty fields.
 - Template parser failures addressed 2026-12-25: parser template mode Templater syntax, templates 43 gate pass 43, lint score 100, coverage 50 percent.
 - Coverage improved 2026-12-25: test_coverage imports all modules session runner functional, coverage 100 percent tested tools 54 of 54, lint 100, ideal 80 exceeded import level.
+- Pydantic dataclasses 2026-12-25 at Dave direction: models.py contracts events campaign rubric branch, corpus models validate, requirements pinned.

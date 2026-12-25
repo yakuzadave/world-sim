@@ -97,3 +97,7 @@ PROMPT_CHAINS.md LangChain style templates graph chain actions contracts rubric.
 ## Parser expansion, Dave 2026-12-25
 
 parser.py frontmatter body wiki links table rows hidden markers contract missing banned names rubric gate body words, folder summary, YAML error guard.
+
+## Pydantic dataclasses, Dave 2026-12-25
+
+models.py CorpusObject ExportFlags Event CampaignState Pydantic validation, RubricScore Branch dataclasses. Corpus 193 models validate tests.
