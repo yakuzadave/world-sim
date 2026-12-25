@@ -174,3 +174,4 @@ AGENTS.md and the vault steward prompt, sidecar README and code and tests, Datav
 
 - Trigger cooldowns done 2026-12-25: thirteen triggers cooldown 2 scenes, condition kinds, threshold triggers armed by default.
 - Codebase review 2026-12-25: codebase-review-36.md, tools 36 files 2873 lines, phase 3 items 37 to 50 assigned, item 32 marked done.
+- Plan touchstone saved 2026-12-25 at Dave direction: PLAN.md story engine goal, architecture, standing rules, open tasks, roadmap milestones.
