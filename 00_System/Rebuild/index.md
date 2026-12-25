@@ -128,3 +128,5 @@ AGENTS.md and the vault steward prompt, sidecar README and code and tests, Datav
 - Boilerplate replacement done 2026-12-25: nine skill Use When lines specific with failure complications, six core location Scene Pressures specific, boilerplate zero.
 
 - Tables done 2026-12-25: Furnace Belt Encounter, Gravewater Toll, Spireline Rumor draft tables, oracle verified, corpus 136 objects zero errors.
+
+- Quests done 2026-12-25: Furnace Negligence, Bribery Ledger, Forged Debts draft quests, recipe gate passes, corpus 139 objects zero errors.
