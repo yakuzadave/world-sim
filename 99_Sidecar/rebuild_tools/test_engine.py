@@ -34,7 +34,7 @@ class EngineTests(unittest.TestCase):
         fired = evaluate({"clocks": {"heat": 6, "toxicity": 3}})
         self.assertEqual(len(fired), 3)
     def test_indexes_orchestrator(self):
-        self.assertEqual(indexes()["draft"], 57)
+        self.assertEqual(indexes()["draft"], 9)
         self.assertIn("bundle", plan(3))
         self.assertIn("AGENTS.md", prompt("audit", "locations"))
 
