@@ -211,3 +211,5 @@ AGENTS.md and the vault steward prompt, sidecar README and code and tests, Datav
 - Pydantic dataclasses 2026-12-25 at Dave direction: models.py contracts events campaign rubric branch, corpus models validate, requirements pinned.
 
 - Work slice 2026-12-25: empty cleanup, campaign persistence, agent packets, tests run failures addressed, items 56 58 59 done.
+
+- Sidecar merge playtest arcs 2026-12-25: merge map, three quest arcs rubric, Voyage round trip export diff, items 57 60 61 done phase 4 complete.

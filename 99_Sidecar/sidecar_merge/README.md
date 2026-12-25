@@ -1,0 +1,1 @@
+Runtime modules merge map: models, story_router, prompt_chain, campaign_persistence into vantarum_sidecar package. Rebuild tools remain entry points.

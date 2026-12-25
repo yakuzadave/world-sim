@@ -20,6 +20,8 @@ def stage():
     for p in list(ROOT.glob("*.md")) + list(ROOT.glob("*.canvas")):
         shutil.copy(p, rebuild / p.name)
     shutil.copy(ROOT / "AGENTS.md", STAGE / "AGENTS.md")
+    merge = STAGE / "99_Sidecar/sidecar_merge"; merge.mkdir(parents=True)
+    (merge / "README.md").write_text("Runtime modules merge map: models, story_router, prompt_chain, campaign_persistence into vantarum_sidecar package. Rebuild tools remain entry points.")
     tools = STAGE / "99_Sidecar/rebuild_tools"; tools.mkdir(parents=True)
     for p in list((ROOT / "tools").glob("*.py")) + [ROOT / "tools/requirements.txt"]:
         if p.exists():
