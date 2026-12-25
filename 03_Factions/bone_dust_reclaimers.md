@@ -9,7 +9,7 @@ escalation: Heat 3 salvage share doubled, heat 6 ash road closed, heat 10 bone t
   confiscated.
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 factionType: minor
 hiddenFacts:
 - audience: gm
@@ -25,9 +25,10 @@ known: false
 leader: '[[Toma Bone-Dust]]'
 leaderId: npc.toma_bone_dust
 name: Bone Dust Reclaimers
+promoted: '2026-12-25'
 sells: Salvage, evidence, remains, silence.
 signature: Gray tarps, bone sieves, ash masks, stamped scrap tags.
-status: draft
+status: ready
 tags:
 - vantarum/faction
 - faction/minor

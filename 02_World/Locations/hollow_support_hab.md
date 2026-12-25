@@ -11,7 +11,7 @@ complexityType: complex
 detailType: detailed
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 factionIds:
 - faction.white_tile_houses
 - faction.the_black_switch
@@ -34,10 +34,11 @@ hiddenInfo: The hab is sinking because someone is hollowing out its lower suppor
 id: location.hollow_support_hab
 known: false
 name: Hollow Support Hab
+promoted: '2026-12-25'
 radius: 10
 region: '[[Brownout Spire]]'
 regionId: region.brownout_spire
-status: draft
+status: ready
 tags:
 - vantarum/location
 - expansion/world

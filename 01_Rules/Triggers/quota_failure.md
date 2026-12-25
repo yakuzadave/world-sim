@@ -12,13 +12,14 @@ effects:
 - create or advance a wage claim complication
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 id: trigger.quota_failure
 known: true
 name: Quota Failure
+promoted: '2026-12-25'
 recurring: true
 script: increase_pressure('resource.heat', 2); flag('ledger_attention'); introduce_threat('wage_claim')
-status: draft
+status: ready
 tags:
 - vantarum/trigger
 - expansion/foundation

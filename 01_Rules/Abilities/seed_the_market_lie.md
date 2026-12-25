@@ -13,7 +13,7 @@ description: Seed a useful falsehood through market talk, work songs, bribe queu
 effectKind: rumor
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 formerName: Rumor Weave
 id: ability.seed_the_market_lie
 known: true
@@ -21,10 +21,11 @@ name: Seed the Market Lie
 prerequisites:
 - skill.savvy_trader
 - attribute.leadership
+promoted: '2026-12-25'
 requirements:
 - skill.savvy_trader
 - attribute.leadership
-status: draft
+status: ready
 tags:
 - vantarum/ability
 - expansion/social

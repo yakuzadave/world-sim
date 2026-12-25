@@ -1,0 +1,59 @@
+{
+  "questId": "quest.succession_voices",
+  "status": "draft",
+  "origin": "claude_draft",
+  "export": {
+    "bespoke": true,
+    "voyage": false
+  },
+  "start": "compare_voice_seal",
+  "nodes": {
+    "compare_voice_seal": {
+      "check": {
+        "label": "Compare voice recording against archive seal",
+        "modifier": 3,
+        "difficulty": 12
+      },
+      "branches": {
+        "strong_success": {
+          "next": "clean_win"
+        },
+        "success": {
+          "next": "costly_win"
+        },
+        "failure": {
+          "next": "setback",
+          "clock": {
+            "name": "heat",
+            "add": 1
+          }
+        }
+      }
+    },
+    "setback": {
+      "conditionalBranches": [
+        {
+          "condition": {
+            "kind": "fact_discovered",
+            "factId": "fact.anselm_twice_heard"
+          },
+          "next": "escalation"
+        },
+        {
+          "condition": null,
+          "next": "costly_win"
+        }
+      ]
+    },
+    "clean_win": {
+      "text": "Voice compared against archive seal during brownout. Heir claim moves on evidence, not volume."
+    },
+    "costly_win": {
+      "text": "Comparison made, white tile witnesses dispute the seal and standing shifts both ways."
+    },
+    "escalation": {
+      "text": "Anselm Twice-Heard is already known to the archive, so a second hearing is granted on the spot."
+    }
+  },
+  "setbackNote": "Brownout ends early and the archive lamps come back."
+}

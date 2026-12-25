@@ -1,0 +1,59 @@
+{
+  "questId": "quest.bribery_ledger",
+  "status": "draft",
+  "origin": "claude_draft",
+  "export": {
+    "bespoke": true,
+    "voyage": false
+  },
+  "start": "locker_swap",
+  "nodes": {
+    "locker_swap": {
+      "check": {
+        "label": "Swap locker contents during toll dispute",
+        "modifier": 3,
+        "difficulty": 12
+      },
+      "branches": {
+        "strong_success": {
+          "next": "clean_win"
+        },
+        "success": {
+          "next": "costly_win"
+        },
+        "failure": {
+          "next": "setback",
+          "clock": {
+            "name": "heat",
+            "add": 1
+          }
+        }
+      }
+    },
+    "setback": {
+      "conditionalBranches": [
+        {
+          "condition": {
+            "kind": "fact_discovered",
+            "factId": "fact.kel_the_unsigned"
+          },
+          "next": "escalation"
+        },
+        {
+          "condition": null,
+          "next": "costly_win"
+        }
+      ]
+    },
+    "clean_win": {
+      "text": "Locker swapped clean. Broker pays in erasure, and the erasure has a price named later."
+    },
+    "costly_win": {
+      "text": "Locker swapped, but a checkpoint clerk keeps a description and a toll receipt with your mark."
+    },
+    "escalation": {
+      "text": "Kel the Unsigned already knows your face, so the broker collects early and names the favour in public."
+    }
+  },
+  "setbackNote": "Queue surge breaks the swap timing."
+}

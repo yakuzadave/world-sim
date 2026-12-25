@@ -11,17 +11,18 @@ description: Decode gang tags, maintenance chalk, toll schedules, and crowd post
 effectKind: information
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 id: ability.read_the_paint
 known: true
 name: Read the Paint
 prerequisites:
 - attribute.initiative
 - skill.hazard_scan
+promoted: '2026-12-25'
 requirements:
 - attribute.initiative
 - skill.hazard_scan
-status: draft
+status: ready
 tags:
 - vantarum/ability
 - expansion/recon

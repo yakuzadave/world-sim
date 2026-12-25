@@ -1,0 +1,60 @@
+{
+  "questId": "quest.forged_debts",
+  "status": "draft",
+  "origin": "claude_draft",
+  "export": {
+    "bespoke": true,
+    "voyage": false
+  },
+  "start": "audit_forgery",
+  "nodes": {
+    "audit_forgery": {
+      "check": {
+        "label": "Audit one load bearing forgery",
+        "modifier": 2,
+        "difficulty": 13
+      },
+      "branches": {
+        "strong_success": {
+          "next": "clean_win"
+        },
+        "success": {
+          "next": "costly_win"
+        },
+        "failure": {
+          "next": "setback",
+          "clock": {
+            "name": "heat",
+            "add": 1
+          }
+        }
+      }
+    },
+    "setback": {
+      "conditionalBranches": [
+        {
+          "condition": {
+            "kind": "standing_at_least",
+            "factionId": "faction.guild_of_stamped_mercy",
+            "value": 1
+          },
+          "next": "escalation"
+        },
+        {
+          "condition": null,
+          "next": "costly_win"
+        }
+      ]
+    },
+    "clean_win": {
+      "text": "One forgery audited and stamped by your choice. The queue believes the stamp, which is the point."
+    },
+    "costly_win": {
+      "text": "Duplicate sold to cover the audit. Guild standing moves and a rumor carries your handwriting."
+    },
+    "escalation": {
+      "text": "Guild standing shields you from the clerks, and the Guild writes that shield into your debt column."
+    }
+  },
+  "setbackNote": "Armed clerks close the receipt shrine early."
+}

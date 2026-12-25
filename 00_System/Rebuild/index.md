@@ -215,3 +215,8 @@ AGENTS.md and the vault steward prompt, sidecar README and code and tests, Datav
 - Sidecar merge playtest arcs 2026-12-25: merge map, three quest arcs rubric, Voyage round trip export diff, items 57 60 61 done phase 4 complete.
 
 - Promotions approved 2026-12-25 Dave: 48 promoted, corpus ready 184 draft 9, Voyage export 184.
+- Remaining nine promoted 2026-12-25 Dave: corpus ready 193 draft 0 Voyage export 193.
+
+- Quest branch graphs done 2026-12-25: item 63, six draft graphs bribery ledger, forged debts, furnace negligence, managed water, privilege bypass, succession voices in corpus/06_Campaigns/QuestBranches, each strong success success failure plus conditional clock fact standing or resource branch, tools/quest_branches.py validates structure and routes seed 7 to terminals, three tests passing. Draft bespoke only, awaiting Dave promotion. Corpus 193 objects ready 193 draft 0, branch graphs are data files outside corpus count.
+- World-sim push open line 2026-12-25: item 63 push attempted twice, service restarted both times, verified head still dd6cd1a40d18cee4fa8baa3d186c3569d84eef7e, push did not land. Local commit cd41ec0 holds item 63 plus remaining nine promotion state. Carry as one open line, next run pushes snapshot.
+- Functional coverage depth done 2026-12-25: item 64, tools/test_functional_depth.py nine tests, eleven canvas makers validated orphan free, export hidden strip and draft bar, promote temp corpus dry and real, templater subset, agent_packet and campaign_persistence. Coverage 58 of 58 tools 100 percent, lint 100, suite 51 passing, corpus 193 ready zero errors zero warnings 116 references.

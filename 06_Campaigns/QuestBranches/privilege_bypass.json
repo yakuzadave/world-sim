@@ -1,0 +1,60 @@
+{
+  "questId": "quest.privilege_bypass",
+  "status": "draft",
+  "origin": "claude_draft",
+  "export": {
+    "bespoke": true,
+    "voyage": false
+  },
+  "start": "walk_service_crawl",
+  "nodes": {
+    "walk_service_crawl": {
+      "check": {
+        "label": "Walk service crawl with soft glove token",
+        "modifier": 2,
+        "difficulty": 13
+      },
+      "branches": {
+        "strong_success": {
+          "next": "clean_win"
+        },
+        "success": {
+          "next": "costly_win"
+        },
+        "failure": {
+          "next": "setback",
+          "clock": {
+            "name": "heat",
+            "add": 1
+          }
+        }
+      }
+    },
+    "setback": {
+      "conditionalBranches": [
+        {
+          "condition": {
+            "kind": "clock_at_least",
+            "clock": "heat",
+            "value": 3
+          },
+          "next": "escalation"
+        },
+        {
+          "condition": null,
+          "next": "costly_win"
+        }
+      ]
+    },
+    "clean_win": {
+      "text": "Service crawl walked, buyer named, permit market shifts before the seal reader resets."
+    },
+    "costly_win": {
+      "text": "Crawl walked, buyer named, quiet guards keep the soft glove token as their fee."
+    },
+    "escalation": {
+      "text": "Heat already at threshold, so the seal audit opens and every permit sold twice gets read aloud."
+    }
+  },
+  "setbackNote": "Seal reader flags the token mid crawl."
+}

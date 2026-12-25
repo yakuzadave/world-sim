@@ -13,17 +13,18 @@ description: Lock attention around a repeated phrase, memory anchor, or pain foc
 effectKind: severity_reduction
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 formerName: Mind Bulwark
 id: ability.hold_your_name
 known: true
 name: Hold Your Name
 prerequisites:
 - attribute.willpower
+promoted: '2026-12-25'
 requirements:
 - attribute.willpower
 - resource.focus
-status: draft
+status: ready
 tags:
 - vantarum/ability
 - expansion/focus

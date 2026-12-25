@@ -111,8 +111,8 @@ If queue runs out of tasks, perform another planning session: review corpus, aud
 ## Phase 5 queue, planning session 2026-12-25
 
 62. [x] Promotion execution. Done 2026-12-25 Dave approved, 48 promoted ready 184 draft 9.
-63. [ ] Quest branch graphs six quests data files.
-64. [ ] Functional coverage depth canvas makers export promote templater.
+63. [x] Quest branch graphs six quests data files. Done 2026-12-25, six draft branch graphs in corpus/06_Campaigns/QuestBranches, tools/quest_branches.py validator, three tests passing, awaiting Dave promotion.
+64. [x] Functional coverage depth canvas makers export promote templater. Done 2026-12-25, tools/test_functional_depth.py nine tests: eleven canvas makers write valid orphan free canvases to temp paths, export bars draft and bespoke and strips hidden fields, promote dry run and real run against temp corpus with template exclusion, templater dates title prompt user functions and unsupported expression rejection, plus agent_packet and campaign_persistence closing the last untested names. Coverage 58 of 58 tools, lint 100, suite 51 passing, corpus 193 ready zero errors.
 65. [ ] Empty faction fields cleanup.
 66. [ ] Agent runtime loop prompt chain execution log.
 67. [ ] Campaign save slots and session resume.

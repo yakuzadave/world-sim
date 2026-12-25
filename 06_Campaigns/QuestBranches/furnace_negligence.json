@@ -1,0 +1,60 @@
+{
+  "questId": "quest.furnace_negligence",
+  "status": "draft",
+  "origin": "claude_draft",
+  "export": {
+    "bespoke": true,
+    "voyage": false
+  },
+  "start": "copy_pressure_map",
+  "nodes": {
+    "copy_pressure_map": {
+      "check": {
+        "label": "Copy pressure map during shift song",
+        "modifier": 3,
+        "difficulty": 12
+      },
+      "branches": {
+        "strong_success": {
+          "next": "clean_win"
+        },
+        "success": {
+          "next": "costly_win"
+        },
+        "failure": {
+          "next": "setback",
+          "clock": {
+            "name": "toxicity",
+            "add": 1
+          }
+        }
+      }
+    },
+    "setback": {
+      "conditionalBranches": [
+        {
+          "condition": {
+            "kind": "clock_at_least",
+            "clock": "toxicity",
+            "value": 3
+          },
+          "next": "escalation"
+        },
+        {
+          "condition": null,
+          "next": "costly_win"
+        }
+      ]
+    },
+    "clean_win": {
+      "text": "Pressure map copied during the shift song. Witness protection traded, wage claims ready to surface."
+    },
+    "costly_win": {
+      "text": "Map copied in part. A Helix witness trades silence for protection money from the union boltroom."
+    },
+    "escalation": {
+      "text": "Toxicity already high, so the bleed exposure sends the crew to the wash trough and the shift stops."
+    }
+  },
+  "setbackNote": "Bleed valve strips while the map is open."
+}

@@ -5,7 +5,7 @@ basicInfo: A half-abandoned vertical research district where Helix heirs, implan
   surgeons, and signal brokers compete over old experiments.
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 factionIds:
 - faction.second_voices
 - faction.sepulcher_of_recovered_hands
@@ -30,9 +30,10 @@ hiddenInfo: The spire repeats recorded voices from a failed Helix succession exp
 id: region.brownout_spire
 known: false
 name: Brownout Spire
+promoted: '2026-12-25'
 realm: '[[Vantarum Hive]]'
 realmId: realm.vantarum_hive
-status: draft
+status: ready
 tags:
 - vantarum/region
 - expansion/world

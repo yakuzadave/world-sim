@@ -1,0 +1,60 @@
+{
+  "questId": "quest.managed_water",
+  "status": "draft",
+  "origin": "claude_draft",
+  "export": {
+    "bespoke": true,
+    "voyage": false
+  },
+  "start": "trade_kin_names",
+  "nodes": {
+    "trade_kin_names": {
+      "check": {
+        "label": "Trade dead kin names for ration ledger copy",
+        "modifier": 2,
+        "difficulty": 11
+      },
+      "branches": {
+        "strong_success": {
+          "next": "clean_win"
+        },
+        "success": {
+          "next": "costly_win"
+        },
+        "failure": {
+          "next": "setback",
+          "clock": {
+            "name": "toxicity",
+            "add": 1
+          }
+        }
+      }
+    },
+    "setback": {
+      "conditionalBranches": [
+        {
+          "condition": {
+            "kind": "resource_at_least",
+            "resource": "focus",
+            "value": 2
+          },
+          "next": "escalation"
+        },
+        {
+          "condition": null,
+          "next": "costly_win"
+        }
+      ]
+    },
+    "clean_win": {
+      "text": "Kin names traded with respect, ration ledger copy in hand, lock tolls now have a paper trail."
+    },
+    "costly_win": {
+      "text": "Ledger copy bought with names and a water ration cut for the week."
+    },
+    "escalation": {
+      "text": "Focus held through the registry reading, so the copy is complete and the managed ration shows its pattern."
+    }
+  },
+  "setbackNote": "Lock level drops and the registry guard changes early."
+}

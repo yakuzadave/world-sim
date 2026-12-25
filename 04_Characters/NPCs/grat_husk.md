@@ -3,7 +3,7 @@ cannotLose: Free Coil witness network naming his writs.
 demand: Wage debt collected, districts quiet, writs obeyed.
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 faction: '[[Guild of Stamped Mercy]]'
 factionId: faction.guild_of_stamped_mercy
 hiddenFacts:
@@ -23,8 +23,9 @@ known: true
 location: '[[Furnace Wage Guard]]'
 locationId: location.furnace_wage_guard
 name: Grat Husk
+promoted: '2026-12-25'
 role: quota enforcer
-status: draft
+status: ready
 tags:
 - vantarum/npc
 - expansion/foundation

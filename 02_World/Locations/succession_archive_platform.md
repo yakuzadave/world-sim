@@ -11,7 +11,7 @@ complexityType: complex
 detailType: detailed
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 factionIds:
 - faction.second_voices
 - faction.sepulcher_of_recovered_hands
@@ -34,10 +34,11 @@ hiddenInfo: The platform's backup archive contains the succession experiment tha
 id: location.succession_archive_platform
 known: false
 name: Succession Archive Platform
+promoted: '2026-12-25'
 radius: 8
 region: '[[Brownout Spire]]'
 regionId: region.brownout_spire
-status: draft
+status: ready
 tags:
 - vantarum/location
 - expansion/world
