@@ -93,3 +93,7 @@ CONTRACTS.md universal type template runtime contracts continuity rules. contrac
 ## Prompt chains, Dave 2026-12-25
 
 PROMPT_CHAINS.md LangChain style templates graph chain actions contracts rubric. prompt_chain.py ten templates graph intake contract director mechanics faction npc validator repair renderer summarizer rubric commit.
+
+## Parser expansion, Dave 2026-12-25
+
+parser.py frontmatter body wiki links table rows hidden markers contract missing banned names rubric gate body words, folder summary, YAML error guard.

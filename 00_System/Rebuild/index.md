@@ -203,3 +203,4 @@ AGENTS.md and the vault steward prompt, sidecar README and code and tests, Datav
 - Data contracts 2026-12-25 at Dave direction: CONTRACTS.md universal type template runtime, contract_validator zero errors.
 
 - Prompt chains 2026-12-25 at Dave direction: PROMPT_CHAINS.md ten templates graph actions, prompt_chain.py verified director render.
+- Parser expansion 2026-12-25 at Dave direction: parser.py contracts rubric table links hidden, corpus files 236 gate pass 224 templates included.
