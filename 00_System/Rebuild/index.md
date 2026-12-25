@@ -136,3 +136,5 @@ AGENTS.md and the vault steward prompt, sidecar README and code and tests, Datav
 - Archetypes done 2026-12-25: Ash Runner, Rogue Medic, Guild Apprentice, Municipal Enforcer, Scavenger, Failed Noble draft archetypes with kits, corpus 145 objects zero errors.
 
 - Playtest slice done 2026-12-25: Countinghouse debt simulated, hidden leak rejected repaired, heat threshold fired, rest recovery applied, criteria pass.
+
+- Schema conventions done 2026-12-25: schema-conventions-33.md, all eighteen queue items done, corpus 145 objects zero errors.
