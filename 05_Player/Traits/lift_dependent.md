@@ -1,18 +1,19 @@
 ---
-id: trait.lift_dependent
-type: trait
-name: Lift-Dependent
-status: draft
-known: true
-origin: claude_draft
-category: attribute_low
 attributeId: attribute.movement
-threshold: 2
+category: attribute_low
 export:
-  voyage: false
   bespoke: true
+  voyage: true
+id: trait.lift_dependent
+known: true
+name: Lift-Dependent
+origin: claude_draft
+promoted: '2026-12-25'
+status: ready
 tags:
-  - vantarum/trait
+- vantarum/trait
+threshold: 2
+type: trait
 ---
 
 # Lift-Dependent

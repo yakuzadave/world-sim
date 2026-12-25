@@ -1,18 +1,19 @@
 ---
-id: trait.borrowed_muscle
-type: trait
-name: Borrowed Muscle
-status: draft
-known: true
-origin: claude_draft
-category: attribute_low
 attributeId: attribute.strength
-threshold: 2
+category: attribute_low
 export:
-  voyage: false
   bespoke: true
+  voyage: true
+id: trait.borrowed_muscle
+known: true
+name: Borrowed Muscle
+origin: claude_draft
+promoted: '2026-12-25'
+status: ready
 tags:
-  - vantarum/trait
+- vantarum/trait
+threshold: 2
+type: trait
 ---
 
 # Borrowed Muscle

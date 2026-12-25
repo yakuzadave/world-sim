@@ -1,18 +1,19 @@
 ---
-id: trait.first_word
-type: trait
-name: First Word
-status: draft
-known: true
-origin: claude_draft
-category: attribute_high
 attributeId: attribute.initiative
-threshold: 5
+category: attribute_high
 export:
-  voyage: false
   bespoke: true
+  voyage: true
+id: trait.first_word
+known: true
+name: First Word
+origin: claude_draft
+promoted: '2026-12-25'
+status: ready
 tags:
-  - vantarum/trait
+- vantarum/trait
+threshold: 5
+type: trait
 ---
 
 # First Word

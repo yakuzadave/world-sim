@@ -1,18 +1,19 @@
 ---
-id: trait.ledger_memory
-type: trait
-name: Ledger Memory
-status: draft
-known: true
-origin: claude_draft
-category: attribute_high
 attributeId: attribute.intellect
-threshold: 5
+category: attribute_high
 export:
-  voyage: false
   bespoke: true
+  voyage: true
+id: trait.ledger_memory
+known: true
+name: Ledger Memory
+origin: claude_draft
+promoted: '2026-12-25'
+status: ready
 tags:
-  - vantarum/trait
+- vantarum/trait
+threshold: 5
+type: trait
 ---
 
 # Ledger Memory

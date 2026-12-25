@@ -1,18 +1,19 @@
 ---
-id: trait.closed_name
-type: trait
-name: Closed Name
-status: draft
-known: true
-origin: claude_draft
-category: attribute_high
 attributeId: attribute.willpower
-threshold: 5
+category: attribute_high
 export:
-  voyage: false
   bespoke: true
+  voyage: true
+id: trait.closed_name
+known: true
+name: Closed Name
+origin: claude_draft
+promoted: '2026-12-25'
+status: ready
 tags:
-  - vantarum/trait
+- vantarum/trait
+threshold: 5
+type: trait
 ---
 
 # Closed Name

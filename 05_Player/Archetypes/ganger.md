@@ -1,21 +1,22 @@
 ---
+export:
+  bespoke: true
+  voyage: true
 id: archetype.ganger
-type: archetype
-name: Ganger
-status: draft
 known: true
+name: Ganger
 origin: claude_draft
+pointBuy: 8
+promoted: '2026-12-25'
+startingItemIds:
+- item.patchwork_flak
+- item.stub_revolver
 startingSkillId: skill.dodge
 startingTraitId: trait.heat_magnet
-startingItemIds:
-  - item.patchwork_flak
-  - item.stub_revolver
-pointBuy: 8
-export:
-  voyage: false
-  bespoke: true
+status: ready
 tags:
-  - vantarum/archetype
+- vantarum/archetype
+type: archetype
 ---
 
 # Ganger

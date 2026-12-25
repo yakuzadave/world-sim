@@ -1,18 +1,19 @@
 ---
-id: trait.tollgate_eye
-type: trait
-name: Tollgate Eye
-status: draft
-known: true
-origin: claude_draft
-category: attribute_high
 attributeId: attribute.ballistic_skill
-threshold: 5
+category: attribute_high
 export:
-  voyage: false
   bespoke: true
+  voyage: true
+id: trait.tollgate_eye
+known: true
+name: Tollgate Eye
+origin: claude_draft
+promoted: '2026-12-25'
+status: ready
 tags:
-  - vantarum/trait
+- vantarum/trait
+threshold: 5
+type: trait
 ---
 
 # Tollgate Eye

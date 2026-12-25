@@ -1,22 +1,23 @@
 ---
+export:
+  bespoke: true
+  voyage: true
 id: archetype.hired_gun
-type: archetype
-name: Hired Gun
-status: draft
 known: true
+name: Hired Gun
 origin: claude_draft
+pointBuy: 8
+promoted: '2026-12-25'
+startingItemIds:
+- item.stub_revolver
+- item.ammo_handful
+- item.patchwork_flak
 startingSkillId: skill.overwatch
 startingTraitId: trait.quota_runner
-startingItemIds:
-  - item.stub_revolver
-  - item.ammo_handful
-  - item.patchwork_flak
-pointBuy: 8
-export:
-  voyage: false
-  bespoke: true
+status: ready
 tags:
-  - vantarum/archetype
+- vantarum/archetype
+type: archetype
 ---
 
 # Hired Gun

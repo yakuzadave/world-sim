@@ -1,24 +1,25 @@
 ---
-id: quest.privilege_bypass
-type: quest
-name: Privilege Bypass
-status: draft
-known: true
-origin: claude_draft
 clientId: npc.vexa_morrowglass
-pressure: "Altitude permits forged, service crawl sold twice."
-locationId: location.altitude_seal_terminus
-obstacle: "Seal reader, quiet guards."
-factionIds:
-  - faction.the_black_switch
-  - faction.white_tile_houses
-noncombatRoute: "Walk service crawl with soft glove token, name buyer."
-consequence: "Permit market shifts, heat moves."
+consequence: Permit market shifts, heat moves.
 export:
-  voyage: false
   bespoke: true
+  voyage: true
+factionIds:
+- faction.the_black_switch
+- faction.white_tile_houses
+id: quest.privilege_bypass
+known: true
+locationId: location.altitude_seal_terminus
+name: Privilege Bypass
+noncombatRoute: Walk service crawl with soft glove token, name buyer.
+obstacle: Seal reader, quiet guards.
+origin: claude_draft
+pressure: Altitude permits forged, service crawl sold twice.
+promoted: '2026-12-25'
+status: ready
 tags:
-  - vantarum/quest
+- vantarum/quest
+type: quest
 ---
 
 # Privilege Bypass

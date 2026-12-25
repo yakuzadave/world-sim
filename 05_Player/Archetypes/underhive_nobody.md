@@ -1,21 +1,22 @@
 ---
+export:
+  bespoke: true
+  voyage: true
 id: archetype.underhive_nobody
-type: archetype
-name: Underhive Nobody
-status: draft
 known: true
+name: Underhive Nobody
 origin: claude_draft
+pointBuy: 8
+promoted: '2026-12-25'
+startingItemIds:
+- item.breath_mask
+- item.filter_canister
 startingSkillId: skill.clamber
 startingTraitId: trait.sump_survivor
-startingItemIds:
-  - item.breath_mask
-  - item.filter_canister
-pointBuy: 8
-export:
-  voyage: false
-  bespoke: true
+status: ready
 tags:
-  - vantarum/archetype
+- vantarum/archetype
+type: archetype
 ---
 
 # Underhive Nobody

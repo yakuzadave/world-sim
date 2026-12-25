@@ -1,18 +1,19 @@
 ---
-id: trait.glass_ribs
-type: trait
-name: Glass Ribs
-status: draft
-known: true
-origin: claude_draft
-category: attribute_low
 attributeId: attribute.wounds
-threshold: 2
+category: attribute_low
 export:
-  voyage: false
   bespoke: true
+  voyage: true
+id: trait.glass_ribs
+known: true
+name: Glass Ribs
+origin: claude_draft
+promoted: '2026-12-25'
+status: ready
 tags:
-  - vantarum/trait
+- vantarum/trait
+threshold: 2
+type: trait
 ---
 
 # Glass Ribs

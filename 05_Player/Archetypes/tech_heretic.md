@@ -1,21 +1,22 @@
 ---
+export:
+  bespoke: true
+  voyage: true
 id: archetype.tech_heretic
-type: archetype
-name: Tech Heretic
-status: draft
 known: true
+name: Tech Heretic
 origin: claude_draft
+pointBuy: 8
+promoted: '2026-12-25'
+startingItemIds:
+- item.punch_card_relay_key
+- item.work_lamp
 startingSkillId: skill.hazard_scan
 startingTraitId: trait.radiation_scarred
-startingItemIds:
-  - item.punch_card_relay_key
-  - item.work_lamp
-pointBuy: 8
-export:
-  voyage: false
-  bespoke: true
+status: ready
 tags:
-  - vantarum/archetype
+- vantarum/archetype
+type: archetype
 ---
 
 # Tech Heretic

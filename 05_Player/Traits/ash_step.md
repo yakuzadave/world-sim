@@ -1,18 +1,19 @@
 ---
-id: trait.ash_step
-type: trait
-name: Ash-Step
-status: draft
-known: true
-origin: claude_draft
-category: attribute_high
 attributeId: attribute.movement
-threshold: 5
+category: attribute_high
 export:
-  voyage: false
   bespoke: true
+  voyage: true
+id: trait.ash_step
+known: true
+name: Ash-Step
+origin: claude_draft
+promoted: '2026-12-25'
+status: ready
 tags:
-  - vantarum/trait
+- vantarum/trait
+threshold: 5
+type: trait
 ---
 
 # Ash-Step

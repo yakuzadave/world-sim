@@ -110,7 +110,7 @@ If queue runs out of tasks, perform another planning session: review corpus, aud
 
 ## Phase 5 queue, planning session 2026-12-25
 
-62. [ ] Promotion execution awaiting Dave recommend 48.
+62. [x] Promotion execution. Done 2026-12-25 Dave approved, 48 promoted ready 184 draft 9.
 63. [ ] Quest branch graphs six quests data files.
 64. [ ] Functional coverage depth canvas makers export promote templater.
 65. [ ] Empty faction fields cleanup.

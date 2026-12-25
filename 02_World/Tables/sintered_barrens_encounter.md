@@ -1,19 +1,20 @@
 ---
-id: table.sintered_barrens_encounter
-type: table
-name: Sintered Barrens Encounter Table
-status: draft
-known: true
-origin: claude_draft
-tableKind: encounter
-rollFormula: 1d6
-regionId: region.sintered_barrens
-factionId: faction.bone_dust_reclaimers
 export:
-  voyage: false
   bespoke: true
+  voyage: true
+factionId: faction.bone_dust_reclaimers
+id: table.sintered_barrens_encounter
+known: true
+name: Sintered Barrens Encounter Table
+origin: claude_draft
+promoted: '2026-12-25'
+regionId: region.sintered_barrens
+rollFormula: 1d6
+status: ready
+tableKind: encounter
 tags:
-  - vantarum/table
+- vantarum/table
+type: table
 ---
 
 # Sintered Barrens Encounter Table

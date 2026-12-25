@@ -1,18 +1,19 @@
 ---
-id: trait.shift_voice
-type: trait
-name: Shift Voice
-status: draft
-known: true
-origin: claude_draft
-category: attribute_high
 attributeId: attribute.leadership
-threshold: 5
+category: attribute_high
 export:
-  voyage: false
   bespoke: true
+  voyage: true
+id: trait.shift_voice
+known: true
+name: Shift Voice
+origin: claude_draft
+promoted: '2026-12-25'
+status: ready
 tags:
-  - vantarum/trait
+- vantarum/trait
+threshold: 5
+type: trait
 ---
 
 # Shift Voice

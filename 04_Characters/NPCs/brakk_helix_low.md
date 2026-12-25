@@ -1,20 +1,21 @@
 ---
-id: npc.brakk_helix_low
-type: npc
-name: Brakk Helix-Low
-status: draft
-known: true
-origin: claude_draft
-factionId: faction.helix_furnace_combine
-locationId: location.furnace_nine
-demand: "Quota met without witness deaths."
-tell: "Counts exits, gloves burned at fingertips."
-cannotLose: "Wage crew loyalty."
+cannotLose: Wage crew loyalty.
+demand: Quota met without witness deaths.
 export:
-  voyage: false
   bespoke: true
+  voyage: true
+factionId: faction.helix_furnace_combine
+id: npc.brakk_helix_low
+known: true
+locationId: location.furnace_nine
+name: Brakk Helix-Low
+origin: claude_draft
+promoted: '2026-12-25'
+status: ready
 tags:
-  - vantarum/npc
+- vantarum/npc
+tell: Counts exits, gloves burned at fingertips.
+type: npc
 ---
 
 # Brakk Helix-Low

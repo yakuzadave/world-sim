@@ -1,18 +1,19 @@
 ---
-id: trait.hard_to_bill
-type: trait
-name: Hard To Bill
-status: draft
-known: true
-origin: claude_draft
-category: attribute_high
 attributeId: attribute.wounds
-threshold: 5
+category: attribute_high
 export:
-  voyage: false
   bespoke: true
+  voyage: true
+id: trait.hard_to_bill
+known: true
+name: Hard To Bill
+origin: claude_draft
+promoted: '2026-12-25'
+status: ready
 tags:
-  - vantarum/trait
+- vantarum/trait
+threshold: 5
+type: trait
 ---
 
 # Hard To Bill

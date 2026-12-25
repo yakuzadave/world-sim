@@ -1,18 +1,19 @@
 ---
-id: trait.unfollowed
-type: trait
-name: Unfollowed
-status: draft
-known: true
-origin: claude_draft
-category: attribute_low
 attributeId: attribute.leadership
-threshold: 2
+category: attribute_low
 export:
-  voyage: false
   bespoke: true
+  voyage: true
+id: trait.unfollowed
+known: true
+name: Unfollowed
+origin: claude_draft
+promoted: '2026-12-25'
+status: ready
 tags:
-  - vantarum/trait
+- vantarum/trait
+threshold: 2
+type: trait
 ---
 
 # Unfollowed

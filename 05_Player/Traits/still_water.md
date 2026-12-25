@@ -1,18 +1,19 @@
 ---
-id: trait.still_water
-type: trait
-name: Still Water
-status: draft
-known: true
-origin: claude_draft
-category: attribute_high
 attributeId: attribute.cool
-threshold: 5
+category: attribute_high
 export:
-  voyage: false
   bespoke: true
+  voyage: true
+id: trait.still_water
+known: true
+name: Still Water
+origin: claude_draft
+promoted: '2026-12-25'
+status: ready
 tags:
-  - vantarum/trait
+- vantarum/trait
+threshold: 5
+type: trait
 ---
 
 # Still Water

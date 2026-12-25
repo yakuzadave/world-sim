@@ -1,19 +1,20 @@
 ---
-id: table.redmarket_encounter
-type: table
-name: Redmarket Encounter Table
-status: draft
-known: true
-origin: claude_draft
-tableKind: encounter
-rollFormula: 1d6
-regionId: region.redmarket
-factionId: faction.guild_of_stamped_mercy
 export:
-  voyage: false
   bespoke: true
+  voyage: true
+factionId: faction.guild_of_stamped_mercy
+id: table.redmarket_encounter
+known: true
+name: Redmarket Encounter Table
+origin: claude_draft
+promoted: '2026-12-25'
+regionId: region.redmarket
+rollFormula: 1d6
+status: ready
+tableKind: encounter
 tags:
-  - vantarum/table
+- vantarum/table
+type: table
 ---
 
 # Redmarket Encounter Table

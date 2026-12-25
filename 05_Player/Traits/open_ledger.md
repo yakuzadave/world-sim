@@ -1,18 +1,19 @@
 ---
-id: trait.open_ledger
-type: trait
-name: Open Ledger
-status: draft
-known: true
-origin: claude_draft
-category: attribute_low
 attributeId: attribute.willpower
-threshold: 2
+category: attribute_low
 export:
-  voyage: false
   bespoke: true
+  voyage: true
+id: trait.open_ledger
+known: true
+name: Open Ledger
+origin: claude_draft
+promoted: '2026-12-25'
+status: ready
 tags:
-  - vantarum/trait
+- vantarum/trait
+threshold: 2
+type: trait
 ---
 
 # Open Ledger

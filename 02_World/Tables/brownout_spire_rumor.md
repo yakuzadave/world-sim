@@ -1,19 +1,20 @@
 ---
-id: table.brownout_spire_rumor
-type: table
-name: Brownout Spire Rumor Table
-status: draft
-known: true
-origin: claude_draft
-tableKind: rumor
-rollFormula: 1d6
-regionId: region.brownout_spire
-factionId: faction.second_voices
 export:
-  voyage: false
   bespoke: true
+  voyage: true
+factionId: faction.second_voices
+id: table.brownout_spire_rumor
+known: true
+name: Brownout Spire Rumor Table
+origin: claude_draft
+promoted: '2026-12-25'
+regionId: region.brownout_spire
+rollFormula: 1d6
+status: ready
+tableKind: rumor
 tags:
-  - vantarum/table
+- vantarum/table
+type: table
 ---
 
 # Brownout Spire Rumor Table

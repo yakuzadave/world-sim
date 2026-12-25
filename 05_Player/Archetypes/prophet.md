@@ -1,21 +1,22 @@
 ---
+export:
+  bespoke: true
+  voyage: true
 id: archetype.prophet
-type: archetype
-name: Prophet
-status: draft
 known: true
+name: Prophet
 origin: claude_draft
+pointBuy: 8
+promoted: '2026-12-25'
+startingItemIds:
+- item.breath_mask
+- item.scrip
 startingSkillId: skill.lie_low
 startingTraitId: trait.second_voice_raised
-startingItemIds:
-  - item.breath_mask
-  - item.scrip
-pointBuy: 8
-export:
-  voyage: false
-  bespoke: true
+status: ready
 tags:
-  - vantarum/archetype
+- vantarum/archetype
+type: archetype
 ---
 
 # Prophet

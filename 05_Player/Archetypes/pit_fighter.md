@@ -1,21 +1,22 @@
 ---
+export:
+  bespoke: true
+  voyage: true
 id: archetype.pit_fighter
-type: archetype
-name: Pit Fighter
-status: draft
 known: true
+name: Pit Fighter
 origin: claude_draft
+pointBuy: 8
+promoted: '2026-12-25'
+startingItemIds:
+- item.shock_maul
+- item.medicae_patch
 startingSkillId: skill.dodge
 startingTraitId: trait.furnace_born
-startingItemIds:
-  - item.shock_maul
-  - item.medicae_patch
-pointBuy: 8
-export:
-  voyage: false
-  bespoke: true
+status: ready
 tags:
-  - vantarum/archetype
+- vantarum/archetype
+type: archetype
 ---
 
 # Pit Fighter

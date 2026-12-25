@@ -1,20 +1,21 @@
 ---
-id: npc.mire_anka
-type: npc
-name: Mire-Anka
-status: draft
-known: true
-origin: claude_draft
-factionId: faction.gravewater_kin
-locationId: location.gravewater_lock
-demand: "Lock tolls paid in names."
-tell: "Bell rope callus, wet hems."
-cannotLose: "Dead kin registry."
+cannotLose: Dead kin registry.
+demand: Lock tolls paid in names.
 export:
-  voyage: false
   bespoke: true
+  voyage: true
+factionId: faction.gravewater_kin
+id: npc.mire_anka
+known: true
+locationId: location.gravewater_lock
+name: Mire-Anka
+origin: claude_draft
+promoted: '2026-12-25'
+status: ready
 tags:
-  - vantarum/npc
+- vantarum/npc
+tell: Bell rope callus, wet hems.
+type: npc
 ---
 
 # Mire-Anka

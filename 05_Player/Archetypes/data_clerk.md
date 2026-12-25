@@ -1,21 +1,22 @@
 ---
+export:
+  bespoke: true
+  voyage: true
 id: archetype.data_clerk
-type: archetype
-name: Data Clerk
-status: draft
 known: true
+name: Data Clerk
 origin: claude_draft
+pointBuy: 8
+promoted: '2026-12-25'
+startingItemIds:
+- item.punch_card_relay_key
+- item.scrip
 startingSkillId: skill.savvy_trader
 startingTraitId: trait.redmarket_ear
-startingItemIds:
-  - item.punch_card_relay_key
-  - item.scrip
-pointBuy: 8
-export:
-  voyage: false
-  bespoke: true
+status: ready
 tags:
-  - vantarum/archetype
+- vantarum/archetype
+type: archetype
 ---
 
 # Data Clerk

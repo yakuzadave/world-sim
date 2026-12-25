@@ -213,3 +213,5 @@ AGENTS.md and the vault steward prompt, sidecar README and code and tests, Datav
 - Work slice 2026-12-25: empty cleanup, campaign persistence, agent packets, tests run failures addressed, items 56 58 59 done.
 
 - Sidecar merge playtest arcs 2026-12-25: merge map, three quest arcs rubric, Voyage round trip export diff, items 57 60 61 done phase 4 complete.
+
+- Promotions approved 2026-12-25 Dave: 48 promoted, corpus ready 184 draft 9, Voyage export 184.

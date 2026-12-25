@@ -1,20 +1,21 @@
 ---
-id: npc.auditor_sella_vane
-type: npc
-name: Auditor Sella Vane
-status: draft
-known: true
-origin: claude_draft
-factionId: faction.guild_of_stamped_mercy
-locationId: location.red_ledger_countinghouse
-demand: "Forged debts believed or buried."
-tell: "Red ink under nails, stamp worn smooth."
-cannotLose: "Guild seal authority."
+cannotLose: Guild seal authority.
+demand: Forged debts believed or buried.
 export:
-  voyage: false
   bespoke: true
+  voyage: true
+factionId: faction.guild_of_stamped_mercy
+id: npc.auditor_sella_vane
+known: true
+locationId: location.red_ledger_countinghouse
+name: Auditor Sella Vane
+origin: claude_draft
+promoted: '2026-12-25'
+status: ready
 tags:
-  - vantarum/npc
+- vantarum/npc
+tell: Red ink under nails, stamp worn smooth.
+type: npc
 ---
 
 # Auditor Sella Vane
