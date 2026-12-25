@@ -144,3 +144,4 @@ AGENTS.md and the vault steward prompt, sidecar README and code and tests, Datav
 - Promotion executed 2026-12-25 at Dave direction: 23 objects ready, corpus 136 ready 9 draft, voyage export 136, barred 9.
 
 - Attribute traits corpus done 2026-12-25: 24 draft low and high traits, corpus 169 objects zero errors.
+- Python utility plan drafted 2026-12-25: python-utility-plan-35.md, seventeen scripts in four tiers, build order runtime validator first.
