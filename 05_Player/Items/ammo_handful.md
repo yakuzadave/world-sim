@@ -8,8 +8,6 @@ effects:
 export:
   bespoke: true
   voyage: true
-faction: ''
-factionId: ''
 id: item.ammo_handful
 itemType: gear
 known: true

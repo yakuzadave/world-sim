@@ -9,8 +9,6 @@ effects:
 export:
   bespoke: true
   voyage: true
-faction: ''
-factionId: ''
 id: item.stub_revolver
 itemType: weapon
 known: true

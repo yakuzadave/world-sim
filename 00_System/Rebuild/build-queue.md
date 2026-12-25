@@ -113,7 +113,7 @@ If queue runs out of tasks, perform another planning session: review corpus, aud
 62. [x] Promotion execution. Done 2026-12-25 Dave approved, 48 promoted ready 184 draft 9.
 63. [x] Quest branch graphs six quests data files. Done 2026-12-25, six draft branch graphs in corpus/06_Campaigns/QuestBranches, tools/quest_branches.py validator, three tests passing, awaiting Dave promotion.
 64. [x] Functional coverage depth canvas makers export promote templater. Done 2026-12-25, tools/test_functional_depth.py nine tests: eleven canvas makers write valid orphan free canvases to temp paths, export bars draft and bespoke and strips hidden fields, promote dry run and real run against temp corpus with template exclusion, templater dates title prompt user functions and unsupported expression rejection, plus agent_packet and campaign_persistence closing the last untested names. Coverage 58 of 58 tools, lint 100, suite 51 passing, corpus 193 ready zero errors.
-65. [ ] Empty faction fields cleanup.
+65. [x] Empty faction fields cleanup. Done 2026-12-25, empty faction and factionId removed from Ammo Handful and Stub Revolver, generic items with no faction provenance, matching the three authored items that carry neither field. Schema lint now errors on a present but empty paired field or a wiki link without its ID, ID alone stays clean per NPC and table precedent, six tests in tools/test_schema_lint.py, suite 57 passing. Empty census down to requirements 1, the Debt Marked trait with no prerequisites, intentional. Corpus 193 ready, zero errors, zero warnings, 116 references.
 66. [ ] Agent runtime loop prompt chain execution log.
 67. [ ] Campaign save slots and session resume.
 68. [ ] Content expansion regions locations factions rubric scored.

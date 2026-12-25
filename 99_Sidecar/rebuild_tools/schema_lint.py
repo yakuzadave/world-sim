@@ -17,11 +17,15 @@ REQUIRED = {
     "location": ["visualTags", "regionId"],
 }
 PARALLEL = [("conflicts", "conflictIds"), ("factions", "factionIds")]
+# Optional wiki link plus ID pairs. ID alone is fine, NPC and table precedent.
+# A present field must be filled, and a wiki link requires its ID.
+# Empty faction fields cleaned 2026-12-25, item 65.
+PAIRED = [("faction", "factionId")]
 
-def lint():
+def lint(corpus=CORPUS):
     errors, empty = [], Counter()
     count = 0
-    for p in CORPUS.rglob("*.md"):
+    for p in Path(corpus).rglob("*.md"):
         if "08_Templates" in p.parts:
             continue
         post = frontmatter.load(p); count += 1
@@ -32,6 +36,14 @@ def lint():
             if a in post.metadata and b in post.metadata:
                 if len(post[a] or []) != len(post[b] or []):
                     errors.append(f"{post.get('id')} parallel {a} {b} length mismatch")
+        for a, b in PAIRED:
+            present_empty = any(
+                field in post.metadata and not post.metadata.get(field)
+                for field in (a, b)
+            )
+            wiki_without_id = bool(post.metadata.get(a)) and not post.metadata.get(b)
+            if present_empty or wiki_without_id:
+                errors.append(f"{post.get('id')} paired {a} {b} present fields must be filled, wiki requires ID")
         for k, v in post.metadata.items():
             if v in ("", [], {}, None):
                 empty[k] += 1
