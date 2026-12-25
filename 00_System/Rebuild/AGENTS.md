@@ -14,7 +14,8 @@ Start here. Breadcrumbs for LLM agents traversing Vantarum story engine touchsto
 8. codebase-review-36.md, latest codebase gaps phase 3.
 9. promotion-review-two-39.md, draft promotion recommend hold.
 10. RUBRIC.md, acceptance scoring gates.
-11. world-sim-reconciliation-37.md, original sidecar folder 07 indexes merge path.
+11. CONTRACTS.md, data contracts continuity.
+12. world-sim-reconciliation-37.md, original sidecar folder 07 indexes merge path.
 
 World-sim paths: PLAN, SUBAGENT_PROMPTS, index, queue, synthesis under 00_System/Rebuild. Corpus vault folders 01_Rules through 08_Templates, NPCs 04_Characters/NPCs, tools 99_Sidecar/rebuild_tools, original package 99_Sidecar/vantarum_sidecar, indexes 07_Indexes.
 

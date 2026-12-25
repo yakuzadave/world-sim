@@ -85,3 +85,7 @@ story_router.py branch graphs dice outcomes strong success success failure, cond
 ## Acceptance rubric, Dave 2026-12-25
 
 RUBRIC.md scoring scale gates component rubrics generated story alignment. rubric_scorer.py mechanical gates, acceptance average 2.0 promotion 2.5, subagents self score orchestrator gates Dave promotes.
+
+## Data contracts, Dave 2026-12-25
+
+CONTRACTS.md universal type template runtime contracts continuity rules. contract_validator.py mechanical gate zero errors corpus 193. Build at scale rubric plus contracts.

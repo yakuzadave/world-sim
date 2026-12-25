@@ -199,3 +199,5 @@ AGENTS.md and the vault steward prompt, sidecar README and code and tests, Datav
 - Dice story routing 2026-12-25: story_router conditional branches, trigger engine, multi scene runner, items 49 50 done, queue phase 3 complete.
 
 - Acceptance rubric 2026-12-25 at Dave direction: RUBRIC.md universal gates component rubrics story alignment, rubric_scorer.py.
+
+- Data contracts 2026-12-25 at Dave direction: CONTRACTS.md universal type template runtime, contract_validator zero errors.
