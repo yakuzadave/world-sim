@@ -1,5 +1,8 @@
 ---
-areas: {}
+areas:
+- shrine steps
+- prayer slips
+- sluice mouth
 basicInfo: An illegal shrine built into a rusted sluice gate, where sump workers leave
   filter offerings and confess debts to the water.
 complexityType: complex

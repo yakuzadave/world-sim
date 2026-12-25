@@ -1,5 +1,8 @@
 ---
-areas: {}
+areas:
+- choir hall
+- verse board
+- shift bunks
 basicInfo: Ration hall and rehearsal house where shift songs carry farther than orders.
 complexityType: complex
 detailType: detailed

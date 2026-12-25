@@ -83,9 +83,9 @@ If queue runs out of tasks, perform another planning session: review corpus, aud
 37. [x] Shared corpus loader module. Done 2026-12-25, corpus_loader.py verified 193 objects.
 38. [x] Test suite expansion. Done 2026-12-25, delegation tests, batch runner ok.
 39. [x] Tools README and command index. Done 2026-12-25, tools/README.md delegation layer.
-40. [ ] Build corpus guard and retirement packet.
-41. [ ] Promotion review two, draft groups 57.
-42. [ ] Areas completion and empty field cleanup.
+40. [x] Build corpus guard. Done 2026-12-25, guard header, retirement recommended intake successor.
+41. [x] Promotion review two. Done 2026-12-25, recommend 48 hold 9, awaiting Dave.
+42. [x] Areas completion. Done 2026-12-25, twelve locations areas filled, empty areas zero.
 43. [ ] Character sheet script.
 44. [ ] Oracle deck script.
 45. [ ] Balance report script.

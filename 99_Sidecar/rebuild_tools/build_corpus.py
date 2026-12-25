@@ -1,4 +1,6 @@
-"""Assemble received Vantarum rule examples into a clean corpus.
+"""GUARD: rerun overwrites manual corpus edits. Dry run and diff required, orchestrator approval before apply. Retirement recommended, intake_batch.py successor.
+
+Assemble received Vantarum rule examples into a clean corpus.
 
 Reads uploaded example files with python-frontmatter, routes each by its
 type field into corpus/01_Rules/<Folder>/, and names files from the stable

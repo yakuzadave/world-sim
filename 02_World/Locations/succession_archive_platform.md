@@ -1,7 +1,10 @@
 ---
 aliases:
 - location.helix_research_platform
-areas: {}
+areas:
+- archive seal
+- voice booths
+- platform edge
 basicInfo: A suspended laboratory deck where furnace data, bloodline politics, and
   illegal augment trials share the same power feed.
 complexityType: complex

@@ -1,5 +1,8 @@
 ---
-areas: {}
+areas:
+- filter racks
+- ash shore
+- bone tag gate
 basicInfo: Rows of pale filter frames strain ash, teeth, slag flakes, and useful evidence
   from furnace runoff.
 complexityType: complex

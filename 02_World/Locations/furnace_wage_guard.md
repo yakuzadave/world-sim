@@ -1,5 +1,8 @@
 ---
-areas: {}
+areas:
+- wage office
+- guard post
+- chit window
 basicInfo: Guard post and wage office where heat incidents become wage debt.
 complexityType: complex
 detailType: detailed

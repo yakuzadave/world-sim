@@ -1,5 +1,8 @@
 ---
-areas: {}
+areas:
+- sieve frames
+- salvage piles
+- ash shelter
 basicInfo: Sifting yard where ash is sorted into metal, bone, and evidence.
 complexityType: complex
 detailType: detailed

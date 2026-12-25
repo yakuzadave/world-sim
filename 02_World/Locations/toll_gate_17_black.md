@@ -1,5 +1,8 @@
 ---
-areas: {}
+areas:
+- toll queue
+- evidence locker
+- shock maul rack
 basicInfo: Checkpoint where Redmarket traffic learns the price of movement.
 complexityType: complex
 detailType: detailed

@@ -1,5 +1,8 @@
 ---
-areas: {}
+areas:
+- switch stands
+- key cabinet
+- dark platform
 basicInfo: Switch yard where access is routed by hand and nobody signs.
 complexityType: complex
 detailType: detailed

@@ -1,5 +1,8 @@
 ---
-areas: {}
+areas:
+- gatehouse
+- mask check
+- salvage road
 basicInfo: A cracked outer checkpoint where glassy ash cuts exposed skin and the toll
   is paid in filters, water, or names.
 complexityType: complex

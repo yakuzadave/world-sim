@@ -1,7 +1,10 @@
 ---
 aliases:
 - location.falling_spiral_hab
-areas: {}
+areas:
+- hab stairs
+- support columns
+- eviction seals
 basicInfo: A tilted residential spiral where every landing has settled a little farther
   from safety than the one above it.
 complexityType: complex

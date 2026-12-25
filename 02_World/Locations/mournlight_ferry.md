@@ -1,5 +1,8 @@
 ---
-areas: {}
+areas:
+- ferry dock
+- bell rope
+- kin registry
 basicInfo: A lantern lit ferry dock where Gravewater Kin pole black canal barges between
   bone docks, sluice stairs, and drowned transit arteries.
 complexityType: complex

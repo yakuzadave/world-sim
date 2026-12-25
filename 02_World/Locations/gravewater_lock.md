@@ -1,5 +1,8 @@
 ---
-areas: {}
+areas:
+- lock gates
+- toll bell
+- ration ledger
 basicInfo: Lock gates where sump traffic pays in names, filters, or silence.
 complexityType: complex
 detailType: detailed
