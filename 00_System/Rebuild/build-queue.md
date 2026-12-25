@@ -75,3 +75,21 @@ Standing update 2026-12-25: yakuzadave/world-sim main is primary head. Each incr
 ## Standing directive, Dave 2026-12-25
 
 If queue runs out of tasks, perform another planning session: review corpus, audit, empty fields, draft groups, Python tooling, playtest evidence, world-sim reconciliation. Create next assigned tasks with goal of self improvement, append numbered queue items, update index and space, commit and push, then continue first new item. Never idle on complete queue while improvement areas remain. Drafts never self promoted, proposals labeled, Dave decisions asked once.
+
+## Phase 3 queue, codebase review 2026-12-25
+
+32. [x] Python scene director. Done 2026-12-25, scene_director.py deterministic proposals.
+37. [ ] Shared corpus loader module, refactor tools, tests.
+38. [ ] Test suite expansion for new scripts.
+39. [ ] Tools README and command index.
+40. [ ] Build corpus guard and retirement packet.
+41. [ ] Promotion review two, draft groups 57.
+42. [ ] Areas completion and empty field cleanup.
+43. [ ] Character sheet script.
+44. [ ] Oracle deck script.
+45. [ ] Balance report script.
+46. [ ] Name lint script.
+47. [ ] Rename object script.
+48. [ ] Intake batch script.
+49. [ ] Multi scene session runner with transcript.
+50. [ ] Trigger engine script.
