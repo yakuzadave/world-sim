@@ -8,6 +8,8 @@ skillType: utility
 attribute: ""
 attributeId: ""
 startingItems: []
+created: <% tp.date.now("YYYY-MM-DD") %>
+updated: <% tp.date.now("YYYY-MM-DD") %>
 export:
   voyage: true
   bespoke: true
@@ -17,8 +19,14 @@ tags:
 
 # <% tp.file.title %>
 
+## Description
+> [!info] Brief description of the skill.
+
 ## Use When
--
+- 
 
 ## Failure Complications
--
+- 
+
+## Advancement
+- 

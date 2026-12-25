@@ -8,6 +8,8 @@ campaign: "[[Campaign State]]"
 campaignId: campaign.active_campaign
 sessionNumber: 0
 date: "<% tp.date.now("YYYY-MM-DD") %>"
+created: <% tp.date.now("YYYY-MM-DD") %>
+updated: <% tp.date.now("YYYY-MM-DD") %>
 discoveredIds: []
 export:
   voyage: false
@@ -19,6 +21,13 @@ tags:
 # Session <% tp.date.now("YYYY-MM-DD") %>
 
 ## Recap
+- 
+
 ## Active Pressures
+- 
+
 ## Discoveries
+- 
+
 ## GM Notes
+- 

@@ -10,6 +10,8 @@ factionId: ""
 location: ""
 locationId: ""
 hiddenInfo: ""
+created: <% tp.date.now("YYYY-MM-DD") %>
+updated: <% tp.date.now("YYYY-MM-DD") %>
 export:
   voyage: true
   bespoke: true
@@ -19,8 +21,20 @@ tags:
 
 # <% tp.file.title %>
 
-## At The Table
+## Description
+> [!info] Brief description
 
-## Hidden Info
+## Personality
+- 
+
+## Goals
+- 
+
+## At The Table
+- Role: <% tp.frontmatter.role %>
+- Faction: <% tp.frontmatter.faction %>
+- Location: <% tp.frontmatter.location %>
+
+## Secrets
 > [!secret]
 >

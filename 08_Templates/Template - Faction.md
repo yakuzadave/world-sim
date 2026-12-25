@@ -14,6 +14,8 @@ conflicts: []
 conflictIds: []
 signature: ""
 hiddenInfo: ""
+created: <% tp.date.now("YYYY-MM-DD") %>
+updated: <% tp.date.now("YYYY-MM-DD") %>
 export:
   voyage: true
   bespoke: true
@@ -25,11 +27,19 @@ tags:
 
 ## Public Face
 
+> [!info] Description
+> 
+
 ## Wants
+- 
 
 ## Methods
+- 
+
+## Relationships
+- 
 
 ## Hidden Info
-
 > [!secret]
 >
+
