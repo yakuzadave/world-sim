@@ -1,0 +1,120 @@
+---
+id: vantarum.intake.index
+type: intake
+name: Vantarum Intake Index
+status: draft
+known: true
+received: 2026-12-25
+tags:
+  - vantarum/intake
+---
+
+# Vantarum Intake Index
+
+Running ledger for the Voyage worldbuilding side chat. Dave sends documents in batches. Each batch gets an intake file before any expansion writing. Intake files are summaries and questions, not canon.
+
+## Batches
+
+- Batch 1, System folder first ten: system-intake-01.md. Export, agent operating notes, location, attribute, import, multi agent runtime, death, expansion, item, and combat settings.
+- Batch 2, System folder next ten: system-intake-02.md. Other, tip, story starts, schema, skill, story, referee guide, sidecar commands, player quickstart, and name filter settings.
+- Batch 3, four workflow canvases: canvas-intake-03.md. Authoring, import migration, runtime simulation, and heat toxicity expansion workflows, parsed from canvas JSON.
+- Batch 4, Validation Settings and Validation Checklist: system-closeout-04.md. Duplicate and unresolved link policies, the deliberate wounds exception, and the pre session checklist.
+
+Running total: twenty two System notes, all status ready, known true, bespoke export true, Voyage export false, plus four workflow canvases. System section complete.
+
+- Proposal, system gap fill: system-gap-fill-proposal-05.md. Rebuild proposals at Dave's word, approved by Dave on 2026-12-25. Short binding version at adopted-system-defaults-07.md, with a generated canvas, Vantarum Adopted System Defaults.canvas, built and validated with PyJSONCanvas.
+- Canvas tooling: PyJSONCanvas 1.0.2 adopted at Dave's suggestion, in a local venv with tools/canvas_report.py. All four workflow canvases validate, round trip cleanly, match raw JSON counts, and have zero orphan nodes. Report at canvas-report-06.md. Use PyJSONCanvas for canvas reading and writing from here on.
+- Batch 5, nine ability examples: abilities-intake-08.md, plus Vantarum Abilities Examples.canvas built with PyJSONCanvas. Six ready and Voyage export true, three draft and bespoke only. Normalization proposal: split requirements into prerequisites, costs, and conditions, cooldown as scenes, bonus declared by effect kind, Read the Paint body as template.
+- Batch 6, ten attribute examples: attributes-intake-09.md, plus Vantarum Attributes to Resources.canvas. Wounds and leadership notes still missing. Correction flagged: resource contributors are four, four, two, and two, not pairs. Formula amendment approved by Dave on 2026-12-25: maximum equals 4 plus average of contributors rounded down, preserving the approved track of 7, applied to adopted defaults.
+- Batch 7, six resource examples: resources-intake-10.md, plus Vantarum Resources.canvas. Character resources base 4, gain 1 per level, authored recharge and rest multipliers. Pressure clocks heat and toxicity max 10, no passive recharge. Reconciliation approved by Dave on 2026-12-25 and applied to adopted defaults: authored base 4 as first term of adopted formula, clock thresholds rescaled to 3, 6, 10 with reset to 6, authored recovery rates govern, wounds restore only through treatment.
+- Batch 8, nine skill examples: skills-intake-11.md, plus Vantarum Skills Examples.canvas. Two combat, seven utility with domain tags. Every ability skill reference now resolves. Flags: identical Use When boilerplate, startingItems empty everywhere, name and relationship conventions flip per type, Lie Low as the heat relief procedure needing a stated clock effect.
+- Batch 9, seven trigger examples: triggers-intake-12.md, plus Vantarum Triggers Examples.canvas. Six ready, Quota Failure draft bespoke only and the template candidate. Script field is a mini domain language to compile through an allowlist, never eval. Flags: no threshold triggers yet for clock values 3, 6, and 10, recurring triggers need cooldowns, four faction IDs dangle until faction notes arrive.
+- State of build review, 2026-12-25: state-of-build-13.md plus Vantarum Master State.canvas. Corpus assembled at corpus/01_Rules from 41 authored examples verbatim, audited with fmql and python-frontmatter, zero errors. Eight Muse gap fills added and promoted by Dave on 2026-12-25: six threshold triggers and wounds and leadership attributes, origin claude_draft, status ready. Corpus now 49 objects, 2 faction gaps remain.
+- Batch 10, six region examples: regions-intake-14.md, plus Vantarum Regions Map.canvas placed by authored coordinates. Core four ready and known, Sintered Barrens ready unknown, Echo Helix Spire draft bespoke. Corpus now 55 objects, zero errors, 12 gap targets: eleven factions plus realm.vantarum_hive.
+- Batch 11, one realm example: realm-intake-15.md. Vantarum Hive ready and known, minimal container schema. Corpus now 56 objects, zero errors, 11 gap targets, all factions.
+- Batch 12, ten location examples: locations-intake-16.md, plus Vantarum Locations Map.canvas by authored coordinates. Two per region except Gravewater Sump with none. Eight ready, two draft in Echo Helix. Corpus now 66 objects, zero errors.
+- World wiring build, 2026-12-25: world-wiring-17.md plus Vantarum Wired World.canvas. Two Gravewater locations and twelve routes with owner, toll, hazard, and clock, origin claude_draft, promoted by Dave on 2026-12-25. Six hidden fact chains mapped. Corpus now 80 objects, zero errors, eleven faction gaps.
+- Gap register, 2026-12-25: gap-register-18.md. Tier 1 factions, items, traits, campaign state. Tier 2 NPCs, quests, sidecar, steward prompt, dashboards, folders 04 and 07. Tier 3 schema debt. Tier 4 proposals awaiting Dave.
+- Batch 13, ten faction examples: factions-intake-19.md, plus Vantarum Factions Conflict Graph.canvas. Five major, five minor, Bone Dust draft. Nine of eleven referenced factions arrived, Municipal Enclosure and Helix Ascendants still missing, Chain Choir new. Corpus now 90 objects, zero errors, 16 gap targets: two factions, four base locations, ten leader NPCs.
+- Naming audit, 2026-12-25: naming-audit-20.md. Dave direction to avoid generic placeholder words like neon, echo, null. Ban list, rename candidates, full rename with alias map recommended before campaign state exists.
+- Rename applied, 2026-12-25: alias-map-21.md. Seventeen renames including gap targets, fourteen aliases on corpus notes, audit resolves aliases with collision errors, build script skips old IDs. Corpus 90 objects, zero errors, 16 gap targets under new names.
+- Municipal Enclosure received and The Second Voices drafted, 2026-12-25: all twelve factions now present, six major and six minor. Municipal Enclosure major ready, base Toll Gate 17-Black, leader Marshal Drem, conflicts reciprocal with Chain Choir and Gravewater Kin. The Second Voices Muse draft, minor, known false, base Succession Archive Platform, leader Anselm Twice-Heard, promoted by Dave on 2026-12-25 to ready with Voyage and bespoke export true. Corpus 92 objects, zero errors, 17 gap targets: five base locations, twelve leader NPCs.
+- Batch 14, ten NPC examples: npcs-intake-22.md. Folder 04 is NPCs. Nine ready, Grat Husk draft and template. Eight of twelve faction leaders now have notes, Regent Sol, Sable Venn, Toma Bone-Dust, Anselm Twice-Heard missing. Ilyra Helix-White new succession heir. Corpus 102 objects, zero errors, 10 gap targets.
+- Batch 15, ten templates: templates-intake-23.md, stored in corpus/08_Templates, audit excludes templates. Dice model evidenced, 1d20 checks and combat, 1d6 oracle and encounter. Faction template Wants and NPC Personality and Goals dropped in examples. Campaign State thin against adopted design. Fleet template space residue, retire or reskin is Dave call. More templates coming.
+- Batch 16, ten more templates: templates-intake-24.md, twenty templates total. Skill Check lacks difficulty that Saving Throw carries at default 10. Session template strongest runtime template, discoveredIds list. Seven of twenty templates space residue, reskin Shipyard and Species recommended, retire rest unless Dave wants vehicle combat.
+- Templates created, 2026-12-25: templates-created-25.md. Sixteen new templates in authored format, Ability, Attribute, Resource, Trigger, Region, Route, Item, Trait, Quest, Character, Event, Debt, Table, Dockyard, Peoples, Rumor. Thirty six templates total, generator tools/make_templates.py.
+- Hourly building schedule, 2026-12-25: build-queue.md with eighteen queued increments, items first, then traits, campaign state schema, check record, missing leaders and locations, faction wants, ability normalization, fact conversion, boilerplate, tables, quests, archetypes, playtest, validator, export compiler, schema conventions. Cron vantarum-hourly-building every hour, tracked item goal_e0abceb1c675, reports in this side chat, drafts never self promoted.
+
+## Settled so far
+
+- Vault is the source of truth. Voyage JSON is an export target.
+- Frontmatter for structure, Markdown body for lore and GM guidance, hiddenInfo for secrets.
+- Stable IDs for machines, wiki links for humans, relationships stored as a link plus an ID field.
+- Event sourced campaign state. Agents propose, Python validates, only validated events commit.
+- Four player resources: wounds, stamina, morale, focus.
+- Quest recipe: client or pressure, location obstacle, two conflicting interests, a noncombat route, a lasting consequence.
+- Story start construction: concrete place, immediate pressure, visible NPC, witnesses, a route besides fighting.
+- Death returns with a changed cost instead of permadeath.
+- Heat and toxicity stabilize before radiation or power become full resources.
+- Workflows: daily authoring loop with five work modes, scratch first import migration with selective promotion, and a runtime turn loop where the Renderer runs after validation and commit.
+- Context packets split visible facts from hidden facts allowed for GM agents.
+- Heat and toxicity are pressure clocks with skills, abilities, triggers, traits, a faction, a region, and locations wired as one controlled expansion batch.
+- Vault folders seen so far: 00_System, 01_Rules, 02_World, 03_Factions, 05_Player, 06_Campaigns, 08_Templates, 09_Exports, 99_Sidecar. Folders 04 and 07 not yet named.
+- Validation policy: duplicate IDs, duplicate type and name pairs, and unresolved links are errors. Duplicate display names warn, with one recorded exception: wounds as both attribute and resource, deliberately.
+- Dataview dashboards track draft and ready objects. Not yet received.
+
+## Adopted defaults, approved 2026-12-25
+
+Fact level hiddenInfo with discovery in campaign state. Event schema with validator reason codes and one repair attempt. Resource track 7 at starting attributes, severity ladder 1 to 3, NPC wounds as health divided by 12 rounded up. Heat and toxicity as visible ten segment clocks with thresholds at 3, 6, and 10, resetting to 6 after crisis. Damage families with explosive as delivery. Location route graph with distance as pressure. Quest recipe and story start construction as validator gates. Tips as narrator guidance with optional player surfacing. Full list in adopted-system-defaults-07.md.
+
+## Open questions carried forward
+
+1. Folders 04 and 07, to be confirmed by incoming sections.
+2. Sidecar internals: seed, index, and current validation rules in code.
+3. Playtest evidence from the Toll Trouble slice, which can retune adopted numbers.
+
+## Referenced, awaiting batches
+
+AGENTS.md and the vault steward prompt, sidecar README and code and tests, Dataview dashboards, resource notes, Campaign State and event templates, attribute notes, starting item notes, skill notes, region and location notes, faction and NPC notes, and expansion entities.
+
+- Items starting kit drafted 2026-12-25: seven draft items, patchwork flak, stub revolver, filter canister, medicae patch, ammo handful, work lamp, scrip, corpus 109 objects zero errors, awaiting Dave promotion.
+
+- Items intake, 2026-12-25: items-intake-26.md. Three authored items, Breath Mask, Shock Maul, Punch-Card Relay Key, cost band effects itemType rarity schema, seven draft kit items normalized to it, corpus 112 objects zero errors.
+
+- Traits intake, 2026-12-25: traits-intake-27.md. Ten authored traits, six ready four draft, corpus 122 objects zero errors. Helix Cultist rename candidate flagged, queue item 2 reduces to low and high attribute traits.
+
+- Traits improved 2026-12-25 at Dave go ahead: Helix Cultist renamed Second Voice Raised with alias, Quota Runner requirement Overwatch changed to Savvy Trader, Play Texture added to nine traits, corpus 122 objects zero errors, 18 aliases.
+
+- Python dice and oracle tooling, 2026-12-25: tools/vantarum_dice.py on general dice.py, check and save with margin severity, clock advance thresholds, oracle table markdown parsing, event record wrapper, six tests passing. Sample Redmarket Rumor Table draft, corpus 123 objects zero errors.
+
+- Validator extended 2026-12-25: ban list names, parallel array lengths, quest recipe gate, table row count, boilerplate detection, one-way conflicts, empty fields census. Findings: four boilerplate lines, faction methods x11, NPC at table x9, region texture x4. Five one-way conflicts. Empty areas 12, startingItems 9, imageUrl 6. Zero errors, zero warnings.
+
+- Vantarum Build Queue space live 2026-12-25, slug vantarum-build-queue. Actions update_progress, set_queue_item, add_log_entry, add_decision, set_decision, get_state verified by read-back. Hourly cron updates space each run.
+
+- Promotion items worked 2026-12-25 at Dave direction: seven items and four traits promoted ready, six space templates archived under corpus/08_Templates/archive, corpus 123 objects 113 ready 10 draft zero errors, space decisions resolved.
+
+- Attribute traits proposal 2026-12-25: attribute-traits-28.md, twelve low and high traits, point cost rule proposal, awaiting Dave promotion.
+
+- Campaign state schema proposal 2026-12-25: campaign-state-schema-29.md, clocks fact IDs standing debts triggers resources event head, awaiting Dave approval.
+
+- Check Record and Scene Packet templates created 2026-12-25, unified check kind difficulty margin severity consequence clock changes, scene packet visible against hidden fact IDs.
+
+- Missing leaders drafted 2026-12-25: Regent Sol, Sable Venn, Toma Bone-Dust, Anselm Twice-Heard, corpus 127 objects zero errors, six location gaps remain.
+
+- Missing base locations drafted 2026-12-25: Chain Choir House, Gravewater Lock, Ash Sieve Yard, Black Switch Yard, Toll Gate 17-Black, Furnace Wage Guard. Corpus 133 objects, zero errors, zero reference gaps.
+
+- Faction wants and methods done 2026-12-25: wants, sells, escalation fields on twelve factions, Methods boilerplate x11 replaced, boilerplate lines down to two.
+
+- NPC demand tell cannot-lose done 2026-12-25: fields on ten authored NPCs, leaders already carried them, boilerplate lines down to one region texture line.
+
+- Ability normalization done 2026-12-25: prerequisites, costs, conditions split, timing, target, effectKind, cooldownScenes on nine abilities, Heat Dump clock prevention, Seed the Market Lie rumor.
+
+- Python usage improved 2026-12-25: tools/corpus_query.py list show scene search, scene packet hides hiddenInfo as count only, dice tests six passing, fmql template warning noted.
+
+- Warnings acted on 2026-12-25: Templater fields quoted in 38 templates, Session YAML fixed, fmql clean scoped, region texture boilerplate replaced, boilerplate lines zero.
+
+- Headless Obsidian research 2026-12-25: headless-obsidian-30.md, CLI needs running app, obsidian-headless sync only, Electron headless possible, Python Templater subset renderer built and verified.
+
+- Templater Python equivalent 2026-12-25: tools/templater_py.py implements tp.date, tp.file, tp.frontmatter, tp.system.prompt via variables, tp.user registry, execution blocks tR, concatenation. No Obsidian, no arbitrary JavaScript.
+
+- Git repository initialized locally 2026-12-25, commit 21b8770, 240 files. GitHub create_repository returned 403 resource not accessible by integration, Dave to create yakuzadave/vantarum private then select in Muse GitHub App.

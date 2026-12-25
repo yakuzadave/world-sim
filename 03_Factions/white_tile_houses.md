@@ -1,0 +1,60 @@
+---
+aliases:
+- faction.spire_regents
+baseLocation: '[[Altitude Seal Terminus]]'
+baseLocationId: location.altitude_seal_terminus
+conflictIds:
+- faction.the_black_switch
+- faction.free_coil_union
+conflicts:
+- '[[The Black Switch]]'
+- '[[Free Coil Union]]'
+escalation: Heat 3 description taken, heat 6 warrant pattern, heat 10 enclosure sweep.
+export:
+  bespoke: true
+  voyage: true
+factionType: major
+formerName: Spire Regents
+hiddenInfo: Several regent houses are functionally bankrupt but hiding behind ceremonial
+  access rights.
+id: faction.white_tile_houses
+known: true
+leader: '[[Regent Sol]]'
+leaderId: npc.regent_sol
+name: The White Tile Houses
+sells: Altitude permits, clean air access, ceremonial legitimacy.
+signature: White tiles, altitude seals, quiet guards, perfumed air.
+status: ready
+tags:
+- vantarum/faction
+- faction/major
+type: faction
+values:
+- altitude
+- lineage
+- clean air
+wants: Altitude kept, lineage believed, clean air inherited.
+---
+
+# The White Tile Houses
+
+The White Tile Houses operates from [[Altitude Seal Terminus]] and is represented most often by [[Regent Sol]].
+
+## Public Face
+
+Wants: Altitude kept, lineage believed, clean air inherited. Sells: Altitude permits, clean air access, ceremonial legitimacy.
+
+## Values
+
+- altitude
+- lineage
+- clean air
+
+## Methods
+
+White tiles, quiet guards, perfumed air, delay as weapon.
+
+## Hidden Info
+
+> [!secret]
+> Several regent houses are functionally bankrupt but hiding behind ceremonial access rights.

@@ -1,0 +1,27 @@
+---
+attribute: movement
+attributeId: attribute.movement
+export:
+  bespoke: true
+  voyage: true
+id: skill.clamber
+known: true
+name: Clamber
+skillType: utility
+startingItems: []
+status: ready
+tags:
+- vantarum/skill
+- skill/agility
+type: skill
+---
+
+# Clamber
+
+Climb ladders, ducts, scaffold, cable bundles, gantries, and broken industrial walls without losing speed or control.
+
+## Use When
+
+- The obstacle directly matches this skill's procedure.
+- Failure would create pressure, cost, exposure, or harm.
+- The character's training matters more than raw luck.

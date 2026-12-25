@@ -1,0 +1,50 @@
+---
+id: vantarum.synthesis.build_queue
+type: synthesis
+name: Vantarum Build Queue
+status: ready
+known: true
+received: 2026-12-25
+tags:
+  - vantarum/synthesis
+---
+
+# Vantarum Build Queue
+
+Hourly incremental building queue, set up 2026-12-25 at Dave direction. One item per run, in order, unless Dave redirects in chat. Each run: read index.md and this queue, do the next open item, audit corpus, style lint new files, update index and queue, report briefly in Voyage worldbuilding side chat with what changed and what awaits Dave promotion or decision.
+
+Standing rules for every run:
+
+- Drafts stay draft, bespoke only, origin claude_draft, until Dave promotes. Never self promote.
+- Approved defaults in adopted-system-defaults-07.md govern. Proposals stay labeled proposals.
+- Naming ban list in alias-map-21.md applies to every new name.
+- No em dash characters, no double hyphens, in any file or report.
+- Keep Vantarum separate from Kepler-7.
+- One increment per run, finished and audited, rather than several half done.
+- If Dave sent new material since last run, intake that first and requeue.
+- If an item needs Dave decision, draft options, mark blocked, move to next item next run. Ask once in report, do not repeat ask hourly.
+
+## Queue
+
+1. [x] Items starting kit. Done 2026-12-25 ahead of first hourly run at Dave go ahead, seven draft items in corpus/05_Player/Items, corpus 109 objects zero errors. Draft item notes for patchwork flak, stub revolver, filter canister, medicae patch, ammo handful, work lamp, plus scrip. Slots, categories, damage types, cost of ownership. Settle skill startingItems for Medicae and Chem Resilience as proposal.
+2. [x] Traits remainder. Done 2026-12-25, attribute-traits-28.md proposal table twelve low and high traits. Ten authored traits received 2026-12-25, intake traits-intake-27.md. Remaining: low and high attribute traits for twelve attributes as proposal table, trait template alignment to authored schema.
+3. [x] Campaign state schema. Done 2026-12-25, campaign-state-schema-29.md proposal. Draft bespoke structured schema from adopted defaults, clocks, fact IDs, standing, debts, armed triggers, resource currents. Update Campaign State template copy as proposal.
+4. [x] Check record and scene packet templates. Done 2026-12-25, Check Record and Scene Packet templates created, 32 active templates. Unified check schema with difficulty, actor, consequence, clock deltas. Scene packet template from world wiring example.
+5. [x] Missing leaders. Done 2026-12-25, four draft leader NPCs, gap targets down to six locations. Draft Regent Sol, Sable Venn, Toma Bone-Dust, Anselm Twice-Heard NPC notes, Grat Husk as template, demand tell cannot-lose fields.
+6. [x] Missing base locations. Done 2026-12-25, six draft locations, zero reference gaps. Draft Chain Choir House, Gravewater Lock, Ash Sieve Yard, Black Switch Yard, Toll Gate 17-Black, Furnace Wage Guard location notes with visualTags and scene pressures.
+7. [x] Faction wants and methods. Done 2026-12-25, wants sells escalation on twelve factions, Methods boilerplate replaced. Draft wants, sells, escalation moves for twelve factions, replace Methods boilerplate as proposal edits, one faction group per run if needed.
+8. [x] NPC demand tell cannot-lose. Done 2026-12-25, fields on fourteen NPCs, boilerplate down to one line. Draft fields for ten NPCs from hidden facts and roles.
+9. [x] Ability normalization. Done 2026-12-25, prerequisites costs conditions timing target effectKind cooldownScenes on nine abilities. Draft prerequisites costs conditions split for nine abilities, timing target effectKind, event delta mapping.
+10. [ ] Fact level conversion. Convert region and location hiddenInfo strings to fact objects with IDs, audience, reveal conditions, chain links, six chains from world wiring.
+11. [ ] Boilerplate replacement. Skill Use When and Failure Complications specific per skill, region Public Texture, location Scene Pressures core six.
+12. [ ] Tables. Draft encounter, rumor, and toll tables per region, six rows, trigger and faction links.
+13. [ ] Quests. Draft three quests from hidden fact chains, furnace negligence, bribery ledger, forged debts, recipe fields complete.
+14. [ ] Archetypes and character creation. Draft archetype notes, point buy proposal applied, starting kits per archetype.
+15. [ ] Playtest slice. Countinghouse debt scene packet, event log, one rejected proposal repaired, rest scene recovery, success criteria scored.
+16. [x] Validator build. Done 2026-12-25: ban list, boilerplate, parallel arrays, quest recipe gate, table rows, one-way conflicts, empty census in audit_corpus.py.
+17. [ ] Export compiler sketch. Runtime bundle and Voyage shaped export from corpus, report file, draft objects barred.
+18. [ ] Schema convention table. Name field and relationship style per type, empty field cleanup decisions as proposal.
+
+## Done
+
+- 2026-12-25 setup. Queue created, hourly schedule created, tracked item goal_e0abceb1c675.

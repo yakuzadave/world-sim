@@ -1,0 +1,54 @@
+---
+baseLocation: '[[Ash Sieve Yard]]'
+baseLocationId: location.ash_sieve_yard
+conflictIds:
+- faction.helix_furnace_combine
+conflicts:
+- '[[Helix Furnace Combine]]'
+escalation: Heat 3 description taken, heat 6 warrant pattern, heat 10 enclosure sweep.
+export:
+  bespoke: true
+  voyage: false
+factionType: minor
+hiddenInfo: Their best salvage is documentary evidence, not metal.
+id: faction.bone_dust_reclaimers
+known: false
+leader: '[[Toma Bone-Dust]]'
+leaderId: npc.toma_bone_dust
+name: Bone Dust Reclaimers
+sells: Salvage, evidence, remains, silence.
+signature: Gray tarps, bone sieves, ash masks, stamped scrap tags.
+status: draft
+tags:
+- vantarum/faction
+- faction/minor
+type: faction
+values:
+- salvage
+- ash rights
+- proof by residue
+wants: Ash rights held, salvage sold, proof by residue kept.
+---
+
+# Bone Dust Reclaimers
+
+Bone Dust Reclaimers operates from [[Ash Sieve Yard]] and is represented most often by [[Toma Bone-Dust]].
+
+## Public Face
+
+Wants: Ash rights held, salvage sold, proof by residue kept. Sells: Salvage, evidence, remains, silence.
+
+## Values
+
+- salvage
+- ash rights
+- proof by residue
+
+## Methods
+
+Gray tarps, bone sieves, ash masks, stamped scrap tags.
+
+## Hidden Info
+
+> [!secret]
+> Their best salvage is documentary evidence, not metal.

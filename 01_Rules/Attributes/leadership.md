@@ -12,6 +12,8 @@ modifierAmount: 1
 modifiesResource: '[[morale]]'
 modifiesResourceId: resource.morale
 name: leadership
+origin: claude_draft
+promoted: '2026-12-25'
 shortName: Ld
 status: ready
 tags:
@@ -19,6 +21,4 @@ tags:
 type: attribute
 ---
 
-# Leadership
-
-Leadership measures command presence, coordination, and credibility.
+Leadership measures the ability to make other people act: crews, queues, frightened clerks, and armed strangers deciding whose voice counts.
