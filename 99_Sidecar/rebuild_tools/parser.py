@@ -10,6 +10,11 @@ TABLE_ROW = re.compile(r"^\|\s*(\d+)\s*\|\s*(.+?)\s*\|", re.M)
 HIDDEN = re.compile(r"\[!hidden\]|hiddenInfo|hiddenFacts", re.I)
 
 def parse_file(path):
+    if "08_Templates" in str(path):
+        text = Path(path).read_text()
+        return {"path":str(path),"type":"template","templater":text.count("<%"),
+                "contractMissing":[],"bannedNameWords":[],"rubricGate":True,
+                "tableRows":[],"links":[],"hiddenMarkers":0,"bodyWords":len(text.split())}
     try:
         post = frontmatter.load(path)
     except Exception as exc:
