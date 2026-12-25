@@ -92,5 +92,5 @@ If queue runs out of tasks, perform another planning session: review corpus, aud
 46. [x] Name lint script. Done 2026-12-25 verified, orchestrator expanded.
 47. [x] Rename object script. Done 2026-12-25 verified, orchestrator expanded.
 48. [x] Intake batch script. Done 2026-12-25 verified, orchestrator expanded.
-49. [ ] Multi scene session runner with transcript.
-50. [ ] Trigger engine script.
+49. [x] Multi scene session runner. Done 2026-12-25 transcript story router.
+50. [x] Trigger engine script. Done 2026-12-25 arming cooldowns allowlist.

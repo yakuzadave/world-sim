@@ -77,3 +77,7 @@ Python delegates repetitive iterative tasks: batch_runner checks, queue_manager 
 ## Subagent orchestration, Dave 2026-12-25
 
 Prompt library SUBAGENT_PROMPTS.md. Main agent orchestrator, subagents bounded slices fan out bulk actions, Python repetitive checks, cognition planning design promotion final audit commit push. Templates audit, content drafting, Python tool, rename, playtest, research, bulk edit, review. Independent slices parallel, dependent sequential, results evidence not canon.
+
+## Dice and story routing, Dave 2026-12-25
+
+story_router.py branch graphs dice outcomes strong success success failure, conditional branches clock fact standing resource, clock changes events, deterministic seed. vantarum_dice checks saves oracle clocks severity advantage. Trigger engine arming cooldowns allowlist, multi scene runner transcript.

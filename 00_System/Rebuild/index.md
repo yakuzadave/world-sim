@@ -195,3 +195,5 @@ AGENTS.md and the vault steward prompt, sidecar README and code and tests, Datav
 - Bundle 2026-12-25: character sheet, oracle deck body rows, balance report, items 43 44 45 done.
 
 - Orchestration Python 2026-12-25: orchestrator.py bundle and subagent prompts, name lint zero banned, rename dry run, intake batch, items 46 47 48 done.
+
+- Dice story routing 2026-12-25: story_router conditional branches, trigger engine, multi scene runner, items 49 50 done, queue phase 3 complete.
