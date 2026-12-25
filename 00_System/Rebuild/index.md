@@ -154,3 +154,5 @@ AGENTS.md and the vault steward prompt, sidecar README and code and tests, Datav
 - Isolated locations connected 2026-12-25: seven draft routes, route graph isolated zero unreachable zero, corpus 176 objects.
 - Scene director implemented 2026-12-25: tools/scene_director.py deterministic seed, faction move, NPC demand, clock pressure proposals, hidden count only.
 - Session runner implemented 2026-12-25: tools/session_runner.py scene check event rest summary, seed 7 check total 16 margin plus 6, recommended Python build order complete.
+
+- Campaign state template aligned 2026-12-25: clocks, fact IDs, standing, debts, triggers, resources, last event ID, render verified.

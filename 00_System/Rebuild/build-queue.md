@@ -55,7 +55,7 @@ Standing update 2026-12-25: yakuzadave/world-sim main is primary head. Each incr
 
 19. [x] Promotion execution. Done 2026-12-25 at Dave direction, 23 promoted, corpus 136 ready 9 draft, voyage export 136. Promote recommend group 23 after Dave decision, hold group 9 stays draft, export recount.
 20. [x] Attribute traits corpus. Done 2026-12-25, 24 draft traits, corpus 169 objects. Turn attribute-traits-28 proposal into twelve draft trait objects, low and high pairs, character_check integration.
-21. [ ] Campaign state template alignment. Apply campaign-state-schema-29 to Campaign State template, event log template, validator gate.
+21. [x] Campaign state template alignment. Done 2026-12-25, schema fields in template, render verified. Apply campaign-state-schema-29 to Campaign State template, event log template, validator gate.
 22. [ ] Location areas. Populate areas for six core locations, retire or fill remaining twelve, scene packet areas support.
 23. [ ] Skill startingItems decision packet. Grant or retire proposal with kit effects, Medicae and Chem Resilience first.
 24. [ ] Faction conflict reciprocity. Resolve five one-way conflicts, add counter moves, escalation clocks per faction.
