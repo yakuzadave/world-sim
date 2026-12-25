@@ -63,7 +63,7 @@ Standing update 2026-12-25: yakuzadave/world-sim main is primary head. Each incr
 26. [ ] Remaining archetypes. Ganger, failed noble variants, tech heretic, prophet, hired gun, pit fighter, data clerk, underhive nobody.
 27. [ ] Tables per region completion. Sintered Barrens, Brownout Spire, Redmarket encounter tables, toll tables remaining regions.
 28. [ ] Quest expansion. Three more quests, succession voices, managed water, privilege bypass chains.
-29. [ ] Route graph validation. Reachability, toll totals, pressure clock per route, canvas refresh.
+29. [x] Route graph validation. Done 2026-12-25, route_graph.py seven isolated locations found. Reachability, toll totals, pressure clock per route, canvas refresh.
 30. [ ] Trigger cooldowns and arming. Condition kinds, cooldownScenes, armed flags, script allowlist compiler.
 31. [x] Python runtime validator. Done 2026-12-25, runtime_validator.py four tests passing. Event schema, hidden leak check, clock threshold, repair attempt, test suite.
 32. [ ] Python scene director. Scene packet to event proposals, faction moves, NPC demand prompts, deterministic seed mode.
