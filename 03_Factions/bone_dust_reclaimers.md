@@ -10,6 +10,14 @@ export:
   bespoke: true
   voyage: false
 factionType: minor
+hiddenFacts:
+- audience: gm
+  id: fact.bone_dust_reclaimers.hidden
+  revealConditions:
+  - discovered in play
+  - chain partner discovered
+  revealText: Their best salvage is documentary evidence, not metal.
+  truth: Their best salvage is documentary evidence, not metal.
 hiddenInfo: Their best salvage is documentary evidence, not metal.
 id: faction.bone_dust_reclaimers
 known: false

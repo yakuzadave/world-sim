@@ -6,6 +6,14 @@ export:
   voyage: true
 faction: '[[Guild of Stamped Mercy]]'
 factionId: faction.guild_of_stamped_mercy
+hiddenFacts:
+- audience: gm
+  id: fact.auditor_rusk.hidden
+  revealConditions:
+  - discovered in play
+  - chain partner discovered
+  revealText: Rusk knows which debts are forged and which forgeries are load-bearing.
+  truth: Rusk knows which debts are forged and which forgeries are load-bearing.
 hiddenInfo: Rusk knows which debts are forged and which forgeries are load-bearing.
 id: npc.auditor_rusk
 known: true

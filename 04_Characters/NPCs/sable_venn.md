@@ -6,6 +6,16 @@ export:
   voyage: false
 faction: '[[The Black Switch]]'
 factionId: faction.the_black_switch
+hiddenFacts:
+- audience: gm
+  id: fact.sable_venn.hidden
+  revealConditions:
+  - discovered in play
+  - chain partner discovered
+  revealText: Sable routes people the way others route cables, by touch, in the dark,
+    without labels.
+  truth: Sable routes people the way others route cables, by touch, in the dark, without
+    labels.
 hiddenInfo: Sable routes people the way others route cables, by touch, in the dark,
   without labels.
 id: npc.sable_venn

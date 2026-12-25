@@ -6,6 +6,16 @@ export:
   voyage: false
 faction: '[[The White Tile Houses]]'
 factionId: faction.white_tile_houses
+hiddenFacts:
+- audience: gm
+  id: fact.regent_sol.hidden
+  revealConditions:
+  - discovered in play
+  - chain partner discovered
+  revealText: Sol signs altitude permits with a hand that shakes only when nobody
+    important is watching.
+  truth: Sol signs altitude permits with a hand that shakes only when nobody important
+    is watching.
 hiddenInfo: Sol signs altitude permits with a hand that shakes only when nobody important
   is watching.
 id: npc.regent_sol

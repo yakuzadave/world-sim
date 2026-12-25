@@ -16,6 +16,16 @@ factions:
 - '[[Sepulcher of Recovered Hands]]'
 - '[[The White Tile Houses]]'
 formerName: Sepulcher Vault
+hiddenFacts:
+- audience: gm
+  id: fact.implant_reliquary_vault.hidden
+  revealConditions:
+  - discovered in play
+  - chain partner discovered
+  revealText: Some stored implants contain recorded confessions from clients who are
+    still publicly alive.
+  truth: Some stored implants contain recorded confessions from clients who are still
+    publicly alive.
 hiddenInfo: Some stored implants contain recorded confessions from clients who are
   still publicly alive.
 id: location.implant_reliquary_vault

@@ -6,6 +6,14 @@ export:
   voyage: true
 faction: '[[Helix Furnace Combine]]'
 factionId: faction.helix_furnace_combine
+hiddenFacts:
+- audience: gm
+  id: fact.marta_helix.hidden
+  revealConditions:
+  - discovered in play
+  - chain partner discovered
+  revealText: Marta knows the furnace numbers are worse than her public threats imply.
+  truth: Marta knows the furnace numbers are worse than her public threats imply.
 hiddenInfo: Marta knows the furnace numbers are worse than her public threats imply.
 id: npc.marta_helix
 known: true

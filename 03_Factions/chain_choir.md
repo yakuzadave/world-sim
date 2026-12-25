@@ -12,6 +12,14 @@ export:
   bespoke: true
   voyage: true
 factionType: minor
+hiddenFacts:
+- audience: gm
+  id: fact.chain_choir.hidden
+  revealConditions:
+  - discovered in play
+  - chain partner discovered
+  revealText: Their hymns encode routes through sealed maintenance shafts.
+  truth: Their hymns encode routes through sealed maintenance shafts.
 hiddenInfo: Their hymns encode routes through sealed maintenance shafts.
 id: faction.chain_choir
 known: true

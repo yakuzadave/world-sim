@@ -15,6 +15,14 @@ export:
   voyage: true
 factionType: major
 formerName: Null Cartel
+hiddenFacts:
+- audience: gm
+  id: fact.the_unsigned.hidden
+  revealConditions:
+  - discovered in play
+  - chain partner discovered
+  revealText: They keep duplicates of records they are paid to erase.
+  truth: They keep duplicates of records they are paid to erase.
 hiddenInfo: They keep duplicates of records they are paid to erase.
 id: faction.the_unsigned
 known: true

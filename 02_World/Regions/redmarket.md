@@ -12,6 +12,16 @@ factions:
 - '[[Guild of Stamped Mercy]]'
 - '[[Municipal Enclosure]]'
 - '[[The Unsigned]]'
+hiddenFacts:
+- audience: gm
+  id: fact.redmarket.hidden
+  revealConditions:
+  - discovered in play
+  - chain partner discovered
+  revealText: The old drainage tunnels under Redmarket are used to move medicine,
+    fugitives, and bodies.
+  truth: The old drainage tunnels under Redmarket are used to move medicine, fugitives,
+    and bodies.
 hiddenInfo: The old drainage tunnels under Redmarket are used to move medicine, fugitives,
   and bodies.
 id: region.redmarket

@@ -118,3 +118,9 @@ AGENTS.md and the vault steward prompt, sidecar README and code and tests, Datav
 - Templater Python equivalent 2026-12-25: tools/templater_py.py implements tp.date, tp.file, tp.frontmatter, tp.system.prompt via variables, tp.user registry, execution blocks tR, concatenation. No Obsidian, no arbitrary JavaScript.
 
 - Git repository initialized locally 2026-12-25, commit 21b8770, 240 files. GitHub create_repository returned 403 resource not accessible by integration, Dave to create yakuzadave/vantarum private then select in Muse GitHub App.
+
+- Merged into yakuzadave/world-sim main 2026-12-25 at Dave direction, commit 60db71c1b079d50485fdcdd31b9484f72dab6f9f, 239 files mapped into vault folders, NPCs under 04_Characters/NPCs, tools under 99_Sidecar/rebuild_tools, synthesis under 00_System/Rebuild.
+
+- Dave confirmed 2026-12-25 world-sim main is primary head, organize and improve as needed.
+
+- Fact level conversion done 2026-12-25: 51 hiddenFacts objects with stable IDs, seven chains in fact-chains-31.md, corpus zero errors.

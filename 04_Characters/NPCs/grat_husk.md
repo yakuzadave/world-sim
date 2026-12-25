@@ -6,6 +6,16 @@ export:
   voyage: false
 faction: '[[Guild of Stamped Mercy]]'
 factionId: faction.guild_of_stamped_mercy
+hiddenFacts:
+- audience: gm
+  id: fact.grat_husk.hidden
+  revealConditions:
+  - discovered in play
+  - chain partner discovered
+  revealText: Grat has an off-ledger writ letting him convert heat incidents into
+    wage debt when Municipal Enclosure wants a district kept quiet.
+  truth: Grat has an off-ledger writ letting him convert heat incidents into wage
+    debt when Municipal Enclosure wants a district kept quiet.
 hiddenInfo: Grat has an off-ledger writ letting him convert heat incidents into wage
   debt when Municipal Enclosure wants a district kept quiet.
 id: npc.grat_husk

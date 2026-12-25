@@ -11,6 +11,16 @@ factionIds:
 - faction.guild_of_stamped_mercy
 factions:
 - '[[Guild of Stamped Mercy]]'
+hiddenFacts:
+- audience: gm
+  id: fact.red_ledger_countinghouse.hidden
+  revealConditions:
+  - discovered in play
+  - chain partner discovered
+  revealText: The oldest ledger pages are written on ration paper signed by the first
+    municipal wardens.
+  truth: The oldest ledger pages are written on ration paper signed by the first municipal
+    wardens.
 hiddenInfo: The oldest ledger pages are written on ration paper signed by the first
   municipal wardens.
 id: location.red_ledger_countinghouse

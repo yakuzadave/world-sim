@@ -6,6 +6,14 @@ export:
   voyage: true
 faction: '[[Gravewater Kin]]'
 factionId: faction.gravewater_kin
+hiddenFacts:
+- audience: gm
+  id: fact.nessa_gravetide.hidden
+  revealConditions:
+  - discovered in play
+  - chain partner discovered
+  revealText: Nessa knows which bodies came downstream alive.
+  truth: Nessa knows which bodies came downstream alive.
 hiddenInfo: Nessa knows which bodies came downstream alive.
 id: npc.nessa_gravetide
 known: true

@@ -1,36 +1,44 @@
 ---
-id: location.toll_gate_17_black
-type: location
-name: Toll Gate 17-Black
-status: draft
-known: true
-origin: claude_draft
-basicInfo: "Checkpoint where Redmarket traffic learns the price of movement."
-x: 0
-y: -1
-radius: 10
-region: "[[Redmarket]]"
-regionId: region.redmarket
+areas: {}
+basicInfo: Checkpoint where Redmarket traffic learns the price of movement.
 complexityType: complex
 detailType: detailed
-areas: {}
-factions:
-  - "[[Municipal Enclosure]]"
-  - "[[Chain Choir]]"
-factionIds:
-  - faction.municipal_enclosure
-  - faction.chain_choir
-visualTags:
-  - permit seals
-  - shock mauls
-  - bad lamps
-  - numbered gates
-hiddenInfo: "Bribe ledger copies pass through gate evidence locker."
 export:
-  voyage: false
   bespoke: true
+  voyage: false
+factionIds:
+- faction.municipal_enclosure
+- faction.chain_choir
+factions:
+- '[[Municipal Enclosure]]'
+- '[[Chain Choir]]'
+hiddenFacts:
+- audience: gm
+  id: fact.toll_gate_17_black.hidden
+  revealConditions:
+  - discovered in play
+  - chain partner discovered
+  revealText: Bribe ledger copies pass through gate evidence locker.
+  truth: Bribe ledger copies pass through gate evidence locker.
+hiddenInfo: Bribe ledger copies pass through gate evidence locker.
+id: location.toll_gate_17_black
+known: true
+name: Toll Gate 17-Black
+origin: claude_draft
+radius: 10
+region: '[[Redmarket]]'
+regionId: region.redmarket
+status: draft
 tags:
-  - vantarum/location
+- vantarum/location
+type: location
+visualTags:
+- permit seals
+- shock mauls
+- bad lamps
+- numbered gates
+x: 0
+y: -1
 ---
 
 # Toll Gate 17-Black

@@ -6,6 +6,15 @@ export:
   voyage: true
 faction: '[[Chain Choir]]'
 factionId: faction.chain_choir
+hiddenFacts:
+- audience: gm
+  id: fact.cantor_pask.hidden
+  revealConditions:
+  - discovered in play
+  - chain partner discovered
+  revealText: Pask can call a strike with a hymn no enforcer recognizes until too
+    late.
+  truth: Pask can call a strike with a hymn no enforcer recognizes until too late.
 hiddenInfo: Pask can call a strike with a hymn no enforcer recognizes until too late.
 id: npc.cantor_pask
 known: true

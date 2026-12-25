@@ -11,6 +11,16 @@ factions:
 - '[[The White Tile Houses]]'
 - '[[The Black Switch]]'
 - '[[Sepulcher of Recovered Hands]]'
+hiddenFacts:
+- audience: gm
+  id: fact.spireline.hidden
+  revealConditions:
+  - discovered in play
+  - chain partner discovered
+  revealText: A maintenance shaft gives service crews access to private regent lifts
+    during power dips.
+  truth: A maintenance shaft gives service crews access to private regent lifts during
+    power dips.
 hiddenInfo: A maintenance shaft gives service crews access to private regent lifts
   during power dips.
 id: region.spireline

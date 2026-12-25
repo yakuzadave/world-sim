@@ -16,6 +16,16 @@ factions:
 - '[[The Unsigned]]'
 - '[[Guild of Stamped Mercy]]'
 formerName: Null Exchange
+hiddenFacts:
+- audience: gm
+  id: fact.the_cold_safe.hidden
+  revealConditions:
+  - discovered in play
+  - chain partner discovered
+  revealText: The Exchange keeps a duplicate of every erased record in a cold safe
+    behind a fishmonger stall.
+  truth: The Exchange keeps a duplicate of every erased record in a cold safe behind
+    a fishmonger stall.
 hiddenInfo: The Exchange keeps a duplicate of every erased record in a cold safe behind
   a fishmonger stall.
 id: location.the_cold_safe

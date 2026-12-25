@@ -16,6 +16,14 @@ factions:
 - '[[The White Tile Houses]]'
 - '[[The Black Switch]]'
 formerName: Regent Lift Terminus
+hiddenFacts:
+- audience: gm
+  id: fact.altitude_seal_terminus.hidden
+  revealConditions:
+  - discovered in play
+  - chain partner discovered
+  revealText: A service crawl behind the air scrubbers bypasses the public seal reader.
+  truth: A service crawl behind the air scrubbers bypasses the public seal reader.
 hiddenInfo: A service crawl behind the air scrubbers bypasses the public seal reader.
 id: location.altitude_seal_terminus
 known: true

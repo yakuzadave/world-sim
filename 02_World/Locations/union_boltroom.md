@@ -13,6 +13,14 @@ factionIds:
 factions:
 - '[[Free Coil Union]]'
 - '[[Helix Furnace Combine]]'
+hiddenFacts:
+- audience: gm
+  id: fact.union_boltroom.hidden
+  revealConditions:
+  - discovered in play
+  - chain partner discovered
+  revealText: The Boltroom has a working pressure map that proves Helix negligence.
+  truth: The Boltroom has a working pressure map that proves Helix negligence.
 hiddenInfo: The Boltroom has a working pressure map that proves Helix negligence.
 id: location.union_boltroom
 known: true

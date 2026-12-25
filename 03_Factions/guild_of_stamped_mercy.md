@@ -15,6 +15,15 @@ export:
   voyage: true
 factionType: major
 formerName: Ledger Guild
+hiddenFacts:
+- audience: gm
+  id: fact.guild_of_stamped_mercy.hidden
+  revealConditions:
+  - discovered in play
+  - chain partner discovered
+  revealText: Some foundational debts are forged, but the city depends on them being
+    believed.
+  truth: Some foundational debts are forged, but the city depends on them being believed.
 hiddenInfo: Some foundational debts are forged, but the city depends on them being
   believed.
 id: faction.guild_of_stamped_mercy

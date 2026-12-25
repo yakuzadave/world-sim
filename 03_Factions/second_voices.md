@@ -15,6 +15,16 @@ export:
   voyage: true
 factionType: minor
 formerName: Helix Ascendants
+hiddenFacts:
+- audience: gm
+  id: fact.second_voices.hidden
+  revealConditions:
+  - discovered in play
+  - chain partner discovered
+  revealText: The archive does not only play the dead heirs back. During brownouts
+    it answers questions nobody recorded, in voices that know current names.
+  truth: The archive does not only play the dead heirs back. During brownouts it answers
+    questions nobody recorded, in voices that know current names.
 hiddenInfo: The archive does not only play the dead heirs back. During brownouts it
   answers questions nobody recorded, in voices that know current names.
 id: faction.second_voices

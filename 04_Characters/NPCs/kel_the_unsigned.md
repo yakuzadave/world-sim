@@ -9,6 +9,14 @@ export:
 faction: '[[The Unsigned]]'
 factionId: faction.the_unsigned
 formerName: No-Face Kel
+hiddenFacts:
+- audience: gm
+  id: fact.kel_the_unsigned.hidden
+  revealConditions:
+  - discovered in play
+  - chain partner discovered
+  revealText: Kel's blank mask hides a municipal seal tattoo.
+  truth: Kel's blank mask hides a municipal seal tattoo.
 hiddenInfo: Kel's blank mask hides a municipal seal tattoo.
 id: npc.kel_the_unsigned
 known: true

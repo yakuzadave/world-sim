@@ -1,36 +1,44 @@
 ---
-id: location.furnace_wage_guard
-type: location
-name: Furnace Wage Guard
-status: draft
-known: true
-origin: claude_draft
-basicInfo: "Guard post and wage office where heat incidents become wage debt."
-x: -1
-y: -1
-radius: 10
-region: "[[Furnace Belt]]"
-regionId: region.furnace_belt
+areas: {}
+basicInfo: Guard post and wage office where heat incidents become wage debt.
 complexityType: complex
 detailType: detailed
-areas: {}
-factions:
-  - "[[Guild of Stamped Mercy]]"
-  - "[[Helix Furnace Combine]]"
-factionIds:
-  - faction.guild_of_stamped_mercy
-  - faction.helix_furnace_combine
-visualTags:
-  - wage tallies
-  - immaculate gloves
-  - quota boards
-  - sealed writ boxes
-hiddenInfo: "Off ledger writs are stored behind quota boards."
 export:
-  voyage: false
   bespoke: true
+  voyage: false
+factionIds:
+- faction.guild_of_stamped_mercy
+- faction.helix_furnace_combine
+factions:
+- '[[Guild of Stamped Mercy]]'
+- '[[Helix Furnace Combine]]'
+hiddenFacts:
+- audience: gm
+  id: fact.furnace_wage_guard.hidden
+  revealConditions:
+  - discovered in play
+  - chain partner discovered
+  revealText: Off ledger writs are stored behind quota boards.
+  truth: Off ledger writs are stored behind quota boards.
+hiddenInfo: Off ledger writs are stored behind quota boards.
+id: location.furnace_wage_guard
+known: true
+name: Furnace Wage Guard
+origin: claude_draft
+radius: 10
+region: '[[Furnace Belt]]'
+regionId: region.furnace_belt
+status: draft
 tags:
-  - vantarum/location
+- vantarum/location
+type: location
+visualTags:
+- wage tallies
+- immaculate gloves
+- quota boards
+- sealed writ boxes
+x: -1
+y: -1
 ---
 
 # Furnace Wage Guard

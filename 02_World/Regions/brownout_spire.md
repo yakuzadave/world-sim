@@ -15,6 +15,16 @@ factions:
 - '[[Sepulcher of Recovered Hands]]'
 - '[[The Black Switch]]'
 formerName: Echo Helix Spire
+hiddenFacts:
+- audience: gm
+  id: fact.brownout_spire.hidden
+  revealConditions:
+  - discovered in play
+  - chain partner discovered
+  revealText: The spire repeats recorded voices from a failed Helix succession experiment
+    during power brownouts.
+  truth: The spire repeats recorded voices from a failed Helix succession experiment
+    during power brownouts.
 hiddenInfo: The spire repeats recorded voices from a failed Helix succession experiment
   during power brownouts.
 id: region.brownout_spire

@@ -1,36 +1,44 @@
 ---
-id: location.gravewater_lock
-type: location
-name: Gravewater Lock
-status: draft
-known: true
-origin: claude_draft
-basicInfo: "Lock gates where sump traffic pays in names, filters, or silence."
-x: -3
-y: -2
-radius: 10
-region: "[[Gravewater Sump]]"
-regionId: region.gravewater_sump
+areas: {}
+basicInfo: Lock gates where sump traffic pays in names, filters, or silence.
 complexityType: complex
 detailType: detailed
-areas: {}
-factions:
-  - "[[Gravewater Kin]]"
-  - "[[Municipal Enclosure]]"
-factionIds:
-  - faction.gravewater_kin
-  - faction.municipal_enclosure
-visualTags:
-  - fog lamps
-  - bone charms
-  - black boats
-  - hook poles
-hiddenInfo: "Lock level logs are edited before Enclosure inspection."
 export:
-  voyage: false
   bespoke: true
+  voyage: false
+factionIds:
+- faction.gravewater_kin
+- faction.municipal_enclosure
+factions:
+- '[[Gravewater Kin]]'
+- '[[Municipal Enclosure]]'
+hiddenFacts:
+- audience: gm
+  id: fact.gravewater_lock.hidden
+  revealConditions:
+  - discovered in play
+  - chain partner discovered
+  revealText: Lock level logs are edited before Enclosure inspection.
+  truth: Lock level logs are edited before Enclosure inspection.
+hiddenInfo: Lock level logs are edited before Enclosure inspection.
+id: location.gravewater_lock
+known: true
+name: Gravewater Lock
+origin: claude_draft
+radius: 10
+region: '[[Gravewater Sump]]'
+regionId: region.gravewater_sump
+status: draft
 tags:
-  - vantarum/location
+- vantarum/location
+type: location
+visualTags:
+- fog lamps
+- bone charms
+- black boats
+- hook poles
+x: -3
+y: -2
 ---
 
 # Gravewater Lock

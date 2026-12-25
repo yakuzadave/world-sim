@@ -11,6 +11,16 @@ factions:
 - '[[Helix Furnace Combine]]'
 - '[[Free Coil Union]]'
 - '[[Bone Dust Reclaimers]]'
+hiddenFacts:
+- audience: gm
+  id: fact.furnace_belt.hidden
+  revealConditions:
+  - discovered in play
+  - chain partner discovered
+  revealText: Several furnace pressure reports are falsified to hide imminent structural
+    failure.
+  truth: Several furnace pressure reports are falsified to hide imminent structural
+    failure.
 hiddenInfo: Several furnace pressure reports are falsified to hide imminent structural
   failure.
 id: region.furnace_belt

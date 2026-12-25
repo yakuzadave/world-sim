@@ -15,6 +15,16 @@ factions:
 - '[[Helix Furnace Combine]]'
 - '[[Free Coil Union]]'
 - '[[The Second Voices]]'
+hiddenFacts:
+- audience: gm
+  id: fact.furnace_nine.hidden
+  revealConditions:
+  - discovered in play
+  - chain partner discovered
+  revealText: Furnace Nine is running hotter than the safety logs admit, and the emergency
+    bleed valves have been stripped for parts.
+  truth: Furnace Nine is running hotter than the safety logs admit, and the emergency
+    bleed valves have been stripped for parts.
 hiddenInfo: Furnace Nine is running hotter than the safety logs admit, and the emergency
   bleed valves have been stripped for parts.
 id: location.furnace_nine

@@ -12,6 +12,16 @@ export:
   bespoke: true
   voyage: true
 factionType: minor
+hiddenFacts:
+- audience: gm
+  id: fact.gravewater_kin.hidden
+  revealConditions:
+  - discovered in play
+  - chain partner discovered
+  revealText: They know which bodies were delivered to the sump before their official
+    death dates.
+  truth: They know which bodies were delivered to the sump before their official death
+    dates.
 hiddenInfo: They know which bodies were delivered to the sump before their official
   death dates.
 id: faction.gravewater_kin

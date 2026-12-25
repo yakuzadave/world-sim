@@ -12,6 +12,14 @@ export:
   bespoke: true
   voyage: true
 factionType: major
+hiddenFacts:
+- audience: gm
+  id: fact.free_coil_union.hidden
+  revealConditions:
+  - discovered in play
+  - chain partner discovered
+  revealText: They have proof Helix falsified pressure data before three worker deaths.
+  truth: They have proof Helix falsified pressure data before three worker deaths.
 hiddenInfo: They have proof Helix falsified pressure data before three worker deaths.
 id: faction.free_coil_union
 known: true

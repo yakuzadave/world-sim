@@ -16,6 +16,16 @@ factions:
 - '[[The White Tile Houses]]'
 - '[[The Black Switch]]'
 formerName: Falling Spiral Hab
+hiddenFacts:
+- audience: gm
+  id: fact.hollow_support_hab.hidden
+  revealConditions:
+  - discovered in play
+  - chain partner discovered
+  revealText: The hab is sinking because someone is hollowing out its lower supports
+    for a hidden lift route.
+  truth: The hab is sinking because someone is hollowing out its lower supports for
+    a hidden lift route.
 hiddenInfo: The hab is sinking because someone is hollowing out its lower supports
   for a hidden lift route.
 id: location.hollow_support_hab

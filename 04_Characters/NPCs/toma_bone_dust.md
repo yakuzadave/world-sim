@@ -6,6 +6,16 @@ export:
   voyage: false
 faction: '[[Bone Dust Reclaimers]]'
 factionId: faction.bone_dust_reclaimers
+hiddenFacts:
+- audience: gm
+  id: fact.toma_bone_dust.hidden
+  revealConditions:
+  - discovered in play
+  - chain partner discovered
+  revealText: Toma weighs evidence the way others weigh metal, and pays better for
+    the former.
+  truth: Toma weighs evidence the way others weigh metal, and pays better for the
+    former.
 hiddenInfo: Toma weighs evidence the way others weigh metal, and pays better for the
   former.
 id: npc.toma_bone_dust

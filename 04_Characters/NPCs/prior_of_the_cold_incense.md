@@ -9,6 +9,14 @@ export:
 faction: '[[Sepulcher of Recovered Hands]]'
 factionId: faction.sepulcher_of_recovered_hands
 formerName: Prior Chrome
+hiddenFacts:
+- audience: gm
+  id: fact.prior_of_the_cold_incense.hidden
+  revealConditions:
+  - discovered in play
+  - chain partner discovered
+  revealText: The Prior can identify clients by the way their implants pray at idle.
+  truth: The Prior can identify clients by the way their implants pray at idle.
 hiddenInfo: The Prior can identify clients by the way their implants pray at idle.
 id: npc.prior_of_the_cold_incense
 known: true

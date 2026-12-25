@@ -15,6 +15,16 @@ export:
   voyage: true
 factionType: major
 formerName: Spire Regents
+hiddenFacts:
+- audience: gm
+  id: fact.white_tile_houses.hidden
+  revealConditions:
+  - discovered in play
+  - chain partner discovered
+  revealText: Several regent houses are functionally bankrupt but hiding behind ceremonial
+    access rights.
+  truth: Several regent houses are functionally bankrupt but hiding behind ceremonial
+    access rights.
 hiddenInfo: Several regent houses are functionally bankrupt but hiding behind ceremonial
   access rights.
 id: faction.white_tile_houses

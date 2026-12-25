@@ -10,6 +10,16 @@ factionIds:
 factions:
 - '[[Gravewater Kin]]'
 - '[[The Unsigned]]'
+hiddenFacts:
+- audience: gm
+  id: fact.gravewater_sump.hidden
+  revealConditions:
+  - discovered in play
+  - chain partner discovered
+  revealText: The sump level is being managed deliberately to expose something buried
+    below the old lock gates.
+  truth: The sump level is being managed deliberately to expose something buried below
+    the old lock gates.
 hiddenInfo: The sump level is being managed deliberately to expose something buried
   below the old lock gates.
 id: region.gravewater_sump

@@ -11,6 +11,16 @@ export:
   voyage: true
 faction: '[[Guild of Stamped Mercy]]'
 factionId: faction.guild_of_stamped_mercy
+hiddenFacts:
+- audience: gm
+  id: fact.scrip.hidden
+  revealConditions:
+  - discovered in play
+  - chain partner discovered
+  revealText: Some scrip in circulation carries stamps from ledgers that burned. Guild
+    honors it anyway, which tells you what the stamp is worth.
+  truth: Some scrip in circulation carries stamps from ledgers that burned. Guild
+    honors it anyway, which tells you what the stamp is worth.
 hiddenInfo: Some scrip in circulation carries stamps from ledgers that burned. Guild
   honors it anyway, which tells you what the stamp is worth.
 id: item.scrip

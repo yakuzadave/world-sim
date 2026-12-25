@@ -1,36 +1,45 @@
 ---
-id: location.shardwind_gate
-type: location
-name: Shardwind Gate
-status: ready
-known: false
-basicInfo: A cracked outer checkpoint where glassy ash cuts exposed skin and the toll is paid in filters, water, or names.
-x: -3
-y: -1
-radius: 10
-region: "[[Sintered Barrens]]"
-regionId: region.sintered_barrens
+areas: {}
+basicInfo: A cracked outer checkpoint where glassy ash cuts exposed skin and the toll
+  is paid in filters, water, or names.
 complexityType: complex
 detailType: detailed
-areas: {}
-factions:
-  - "[[Municipal Enclosure]]"
-  - "[[Bone Dust Reclaimers]]"
-factionIds:
-  - faction.municipal_enclosure
-  - faction.bone_dust_reclaimers
-visualTags:
-  - cracked checkpoint
-  - glass ash
-  - filter toll
-  - wind siren
-hiddenInfo: The gatehouse has an unregistered crawl into old municipal storm maps.
 export:
-  voyage: true
   bespoke: true
+  voyage: true
+factionIds:
+- faction.municipal_enclosure
+- faction.bone_dust_reclaimers
+factions:
+- '[[Municipal Enclosure]]'
+- '[[Bone Dust Reclaimers]]'
+hiddenFacts:
+- audience: gm
+  id: fact.shardwind_gate.hidden
+  revealConditions:
+  - discovered in play
+  - chain partner discovered
+  revealText: The gatehouse has an unregistered crawl into old municipal storm maps.
+  truth: The gatehouse has an unregistered crawl into old municipal storm maps.
+hiddenInfo: The gatehouse has an unregistered crawl into old municipal storm maps.
+id: location.shardwind_gate
+known: false
+name: Shardwind Gate
+radius: 10
+region: '[[Sintered Barrens]]'
+regionId: region.sintered_barrens
+status: ready
 tags:
-  - vantarum/location
-  - expansion/world
+- vantarum/location
+- expansion/world
+type: location
+visualTags:
+- cracked checkpoint
+- glass ash
+- filter toll
+- wind siren
+x: -3
+y: -1
 ---
 
 # Shardwind Gate

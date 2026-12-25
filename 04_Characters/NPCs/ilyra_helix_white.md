@@ -6,6 +6,14 @@ export:
   voyage: true
 faction: '[[The Second Voices]]'
 factionId: faction.second_voices
+hiddenFacts:
+- audience: gm
+  id: fact.ilyra_helix_white.hidden
+  revealConditions:
+  - discovered in play
+  - chain partner discovered
+  revealText: Ilyra wants Furnace Nine to fail publicly enough to justify a new order.
+  truth: Ilyra wants Furnace Nine to fail publicly enough to justify a new order.
 hiddenInfo: Ilyra wants Furnace Nine to fail publicly enough to justify a new order.
 id: npc.ilyra_helix_white
 known: true

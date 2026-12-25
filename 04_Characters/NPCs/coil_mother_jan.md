@@ -6,6 +6,14 @@ export:
   voyage: true
 faction: '[[Free Coil Union]]'
 factionId: faction.free_coil_union
+hiddenFacts:
+- audience: gm
+  id: fact.coil_mother_jan.hidden
+  revealConditions:
+  - discovered in play
+  - chain partner discovered
+  revealText: Jan is keeping one sabotage plan sealed until Helix crosses a line.
+  truth: Jan is keeping one sabotage plan sealed until Helix crosses a line.
 hiddenInfo: Jan is keeping one sabotage plan sealed until Helix crosses a line.
 id: npc.coil_mother_jan
 known: true

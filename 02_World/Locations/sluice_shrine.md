@@ -13,6 +13,16 @@ factionIds:
 factions:
 - '[[Gravewater Kin]]'
 - '[[Free Coil Union]]'
+hiddenFacts:
+- audience: gm
+  id: fact.sluice_shrine.hidden
+  revealConditions:
+  - discovered in play
+  - chain partner discovered
+  revealText: Confession slips left at the shrine are collected weekly by someone
+    paying Gravewater Kin in clinic credit.
+  truth: Confession slips left at the shrine are collected weekly by someone paying
+    Gravewater Kin in clinic credit.
 hiddenInfo: Confession slips left at the shrine are collected weekly by someone paying
   Gravewater Kin in clinic credit.
 id: location.sluice_shrine

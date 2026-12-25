@@ -35,7 +35,7 @@ Standing rules for every run:
 7. [x] Faction wants and methods. Done 2026-12-25, wants sells escalation on twelve factions, Methods boilerplate replaced. Draft wants, sells, escalation moves for twelve factions, replace Methods boilerplate as proposal edits, one faction group per run if needed.
 8. [x] NPC demand tell cannot-lose. Done 2026-12-25, fields on fourteen NPCs, boilerplate down to one line. Draft fields for ten NPCs from hidden facts and roles.
 9. [x] Ability normalization. Done 2026-12-25, prerequisites costs conditions timing target effectKind cooldownScenes on nine abilities. Draft prerequisites costs conditions split for nine abilities, timing target effectKind, event delta mapping.
-10. [ ] Fact level conversion. Convert region and location hiddenInfo strings to fact objects with IDs, audience, reveal conditions, chain links, six chains from world wiring.
+10. [x] Fact level conversion. Done 2026-12-25, 51 hiddenFacts objects, fact-chains-31.md seven chains. Convert region and location hiddenInfo strings to fact objects with IDs, audience, reveal conditions, chain links, six chains from world wiring.
 11. [ ] Boilerplate replacement. Skill Use When and Failure Complications specific per skill, region Public Texture, location Scene Pressures core six.
 12. [ ] Tables. Draft encounter, rumor, and toll tables per region, six rows, trigger and faction links.
 13. [ ] Quests. Draft three quests from hidden fact chains, furnace negligence, bribery ledger, forged debts, recipe fields complete.
@@ -48,3 +48,5 @@ Standing rules for every run:
 ## Done
 
 - 2026-12-25 setup. Queue created, hourly schedule created, tracked item goal_e0abceb1c675.
+
+Standing update 2026-12-25: yakuzadave/world-sim main is primary head. Each increment pushes snapshot mapped into vault folders, NPCs 04_Characters/NPCs, tools 99_Sidecar/rebuild_tools, synthesis 00_System/Rebuild. Organize and improve as needed per Dave.

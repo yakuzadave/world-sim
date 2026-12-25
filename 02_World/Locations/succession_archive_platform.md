@@ -16,6 +16,16 @@ factions:
 - '[[The Second Voices]]'
 - '[[Sepulcher of Recovered Hands]]'
 formerName: Helix Research Platform
+hiddenFacts:
+- audience: gm
+  id: fact.succession_archive_platform.hidden
+  revealConditions:
+  - discovered in play
+  - chain partner discovered
+  revealText: The platform's backup archive contains the succession experiment that
+    created the brownout voices.
+  truth: The platform's backup archive contains the succession experiment that created
+    the brownout voices.
 hiddenInfo: The platform's backup archive contains the succession experiment that
   created the brownout voices.
 id: location.succession_archive_platform

@@ -6,6 +6,15 @@ export:
   voyage: true
 faction: '[[Municipal Enclosure]]'
 factionId: faction.municipal_enclosure
+hiddenFacts:
+- audience: gm
+  id: fact.marshal_drem.hidden
+  revealConditions:
+  - discovered in play
+  - chain partner discovered
+  revealText: Drem's bribe ledger is hidden in an evidence locker marked as spoiled
+    medicine.
+  truth: Drem's bribe ledger is hidden in an evidence locker marked as spoiled medicine.
 hiddenInfo: Drem's bribe ledger is hidden in an evidence locker marked as spoiled
   medicine.
 id: npc.marshal_drem

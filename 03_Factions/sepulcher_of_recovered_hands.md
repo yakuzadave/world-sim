@@ -15,6 +15,14 @@ export:
   voyage: true
 factionType: minor
 formerName: Chrome Sepulcher
+hiddenFacts:
+- audience: gm
+  id: fact.sepulcher_of_recovered_hands.hidden
+  revealConditions:
+  - discovered in play
+  - chain partner discovered
+  revealText: They archive client confessions inside recovered implants.
+  truth: They archive client confessions inside recovered implants.
 hiddenInfo: They archive client confessions inside recovered implants.
 id: faction.sepulcher_of_recovered_hands
 known: true

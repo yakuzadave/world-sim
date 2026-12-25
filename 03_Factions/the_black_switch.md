@@ -15,6 +15,14 @@ export:
   voyage: true
 factionType: minor
 formerName: Velvet Circuit
+hiddenFacts:
+- audience: gm
+  id: fact.the_black_switch.hidden
+  revealConditions:
+  - discovered in play
+  - chain partner discovered
+  revealText: They maintain a private lift route no regent can audit.
+  truth: They maintain a private lift route no regent can audit.
 hiddenInfo: They maintain a private lift route no regent can audit.
 id: faction.the_black_switch
 known: true

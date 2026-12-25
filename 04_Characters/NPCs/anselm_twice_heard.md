@@ -6,6 +6,16 @@ export:
   voyage: false
 faction: '[[The Second Voices]]'
 factionId: faction.second_voices
+hiddenFacts:
+- audience: gm
+  id: fact.anselm_twice_heard.hidden
+  revealConditions:
+  - discovered in play
+  - chain partner discovered
+  revealText: Anselm answers questions half a breath after the archive does, in a
+    voice not quite his own.
+  truth: Anselm answers questions half a breath after the archive does, in a voice
+    not quite his own.
 hiddenInfo: Anselm answers questions half a breath after the archive does, in a voice
   not quite his own.
 id: npc.anselm_twice_heard

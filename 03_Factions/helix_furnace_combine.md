@@ -12,6 +12,15 @@ export:
   bespoke: true
   voyage: true
 factionType: major
+hiddenFacts:
+- audience: gm
+  id: fact.helix_furnace_combine.hidden
+  revealConditions:
+  - discovered in play
+  - chain partner discovered
+  revealText: Their production ledgers are failing faster than the public records
+    admit.
+  truth: Their production ledgers are failing faster than the public records admit.
 hiddenInfo: Their production ledgers are failing faster than the public records admit.
 id: faction.helix_furnace_combine
 known: true

@@ -12,6 +12,15 @@ export:
   bespoke: true
   voyage: true
 factionType: major
+hiddenFacts:
+- audience: gm
+  id: fact.municipal_enclosure.hidden
+  revealConditions:
+  - discovered in play
+  - chain partner discovered
+  revealText: A bribery ledger could topple three checkpoint captains if it surfaced
+    intact.
+  truth: A bribery ledger could topple three checkpoint captains if it surfaced intact.
 hiddenInfo: A bribery ledger could topple three checkpoint captains if it surfaced
   intact.
 id: faction.municipal_enclosure

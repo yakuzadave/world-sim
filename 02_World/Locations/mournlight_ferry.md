@@ -13,6 +13,16 @@ factionIds:
 factions:
 - '[[Gravewater Kin]]'
 - '[[The Unsigned]]'
+hiddenFacts:
+- audience: gm
+  id: fact.mournlight_ferry.hidden
+  revealConditions:
+  - discovered in play
+  - chain partner discovered
+  revealText: The ferry toll bell rings itself when the managed sump level drops,
+    warning the Kin before any gauge moves.
+  truth: The ferry toll bell rings itself when the managed sump level drops, warning
+    the Kin before any gauge moves.
 hiddenInfo: The ferry toll bell rings itself when the managed sump level drops, warning
   the Kin before any gauge moves.
 id: location.mournlight_ferry
