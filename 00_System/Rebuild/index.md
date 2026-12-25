@@ -130,3 +130,5 @@ AGENTS.md and the vault steward prompt, sidecar README and code and tests, Datav
 - Tables done 2026-12-25: Furnace Belt Encounter, Gravewater Toll, Spireline Rumor draft tables, oracle verified, corpus 136 objects zero errors.
 
 - Quests done 2026-12-25: Furnace Negligence, Bribery Ledger, Forged Debts draft quests, recipe gate passes, corpus 139 objects zero errors.
+
+- Python scripts added 2026-12-25: export_compiler.py, push_world_sim.py, character_check.py. Export runtime 139, voyage 113, barred 26. Character check point buy resources traits verified.

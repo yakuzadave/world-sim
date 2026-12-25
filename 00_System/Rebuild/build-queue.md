@@ -42,7 +42,7 @@ Standing rules for every run:
 14. [ ] Archetypes and character creation. Draft archetype notes, point buy proposal applied, starting kits per archetype.
 15. [ ] Playtest slice. Countinghouse debt scene packet, event log, one rejected proposal repaired, rest scene recovery, success criteria scored.
 16. [x] Validator build. Done 2026-12-25: ban list, boilerplate, parallel arrays, quest recipe gate, table rows, one-way conflicts, empty census in audit_corpus.py.
-17. [ ] Export compiler sketch. Runtime bundle and Voyage shaped export from corpus, report file, draft objects barred.
+17. [x] Export compiler sketch. Done 2026-12-25, tools/export_compiler.py runtime 139 voyage 113 barred 26. Runtime bundle and Voyage shaped export from corpus, report file, draft objects barred.
 18. [ ] Schema convention table. Name field and relationship style per type, empty field cleanup decisions as proposal.
 
 ## Done
