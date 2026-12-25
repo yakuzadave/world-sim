@@ -132,3 +132,5 @@ AGENTS.md and the vault steward prompt, sidecar README and code and tests, Datav
 - Quests done 2026-12-25: Furnace Negligence, Bribery Ledger, Forged Debts draft quests, recipe gate passes, corpus 139 objects zero errors.
 
 - Python scripts added 2026-12-25: export_compiler.py, push_world_sim.py, character_check.py. Export runtime 139, voyage 113, barred 26. Character check point buy resources traits verified.
+
+- Archetypes done 2026-12-25: Ash Runner, Rogue Medic, Guild Apprentice, Municipal Enforcer, Scavenger, Failed Noble draft archetypes with kits, corpus 145 objects zero errors.
