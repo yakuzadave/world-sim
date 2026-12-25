@@ -149,3 +149,4 @@ AGENTS.md and the vault steward prompt, sidecar README and code and tests, Datav
 - Campaign state implemented 2026-12-25: tools/campaign_state.py, validated events only, crisis reset 6, fact promotion clears suspected, four tests passing.
 - Promote script implemented 2026-12-25: tools/promote.py dry run verified, missing IDs reported, already ready detected.
 - New object script implemented 2026-12-25: tools/new_object.py, template render dry run verified faction.test_faction, duplicate guard.
+- Schema lint implemented 2026-12-25: tools/schema_lint.py, 169 objects zero errors, empty census areas leading.
