@@ -8,7 +8,8 @@ id: skill.medicae
 known: true
 name: Medicae
 skillType: utility
-startingItems: []
+startingItems:
+- item.medicae_patch
 status: ready
 tags:
 - vantarum/skill

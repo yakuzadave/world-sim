@@ -8,7 +8,8 @@ id: skill.heat_sink
 known: true
 name: Heat Sink
 skillType: utility
-startingItems: []
+startingItems:
+- item.filter_canister
 status: ready
 tags:
 - vantarum/skill

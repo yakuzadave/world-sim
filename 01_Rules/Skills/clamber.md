@@ -8,7 +8,8 @@ id: skill.clamber
 known: true
 name: Clamber
 skillType: utility
-startingItems: []
+startingItems:
+- item.work_lamp
 status: ready
 tags:
 - vantarum/skill

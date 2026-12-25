@@ -8,7 +8,8 @@ id: skill.hazard_scan
 known: true
 name: Hazard Scan
 skillType: utility
-startingItems: []
+startingItems:
+- item.work_lamp
 status: ready
 tags:
 - vantarum/skill

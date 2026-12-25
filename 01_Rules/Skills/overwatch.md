@@ -8,7 +8,8 @@ id: skill.overwatch
 known: true
 name: Overwatch
 skillType: combat
-startingItems: []
+startingItems:
+- item.stub_revolver
 status: ready
 tags:
 - vantarum/skill

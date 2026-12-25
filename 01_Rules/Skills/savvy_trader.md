@@ -8,7 +8,8 @@ id: skill.savvy_trader
 known: true
 name: Savvy Trader
 skillType: utility
-startingItems: []
+startingItems:
+- item.scrip
 status: ready
 tags:
 - vantarum/skill

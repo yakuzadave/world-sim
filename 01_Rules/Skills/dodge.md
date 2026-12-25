@@ -8,7 +8,8 @@ id: skill.dodge
 known: true
 name: Dodge
 skillType: combat
-startingItems: []
+startingItems:
+- item.patchwork_flak
 status: ready
 tags:
 - vantarum/skill

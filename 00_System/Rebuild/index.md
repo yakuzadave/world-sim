@@ -158,3 +158,5 @@ AGENTS.md and the vault steward prompt, sidecar README and code and tests, Datav
 - Campaign state template aligned 2026-12-25: clocks, fact IDs, standing, debts, triggers, resources, last event ID, render verified.
 
 - Location areas done 2026-12-25: six core locations three areas each, empty areas census 18 to 12.
+
+- Skill startingItems done 2026-12-25: grant applied nine skills, Medicae patch, Chem Resilience filter, census cleared.

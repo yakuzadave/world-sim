@@ -8,7 +8,8 @@ id: skill.lie_low
 known: true
 name: Lie Low
 skillType: utility
-startingItems: []
+startingItems:
+- item.scrip
 status: ready
 tags:
 - vantarum/skill

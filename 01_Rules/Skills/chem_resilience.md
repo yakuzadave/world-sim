@@ -8,7 +8,8 @@ id: skill.chem_resilience
 known: true
 name: Chem Resilience
 skillType: utility
-startingItems: []
+startingItems:
+- item.filter_canister
 status: ready
 tags:
 - vantarum/skill
