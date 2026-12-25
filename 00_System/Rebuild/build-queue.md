@@ -67,7 +67,7 @@ Standing update 2026-12-25: yakuzadave/world-sim main is primary head. Each incr
 30. [x] Trigger cooldowns and arming. Done 2026-12-25, cooldownScenes conditionKind armedByDefault on thirteen triggers. Condition kinds, cooldownScenes, armed flags, script allowlist compiler.
 31. [x] Python runtime validator. Done 2026-12-25, runtime_validator.py four tests passing. Event schema, hidden leak check, clock threshold, repair attempt, test suite.
 32. [x] Python scene director. Done 2026-12-25, tools/scene_director.py hardened with sorted deterministic faction and NPC proposals, armed threshold trigger proposals at 3, 6, 10, clock validation, hidden facts count only, tools/test_scene_director.py six tests passing, twenty tool tests total passing. Scene packet to event proposals, faction moves, NPC demand prompts, deterministic seed mode.
-33. [ ] Export compiler hardening. Schema version, stable ordering, diff report, Voyage import round trip check.
+33. [x] Export compiler hardening. Done 2026-12-25, stable ordering, export_diff leak alarm zero leaks. Schema version, stable ordering, diff report, Voyage import round trip check.
 34. [ ] Canvas refresh post rename. Regenerate maps and graphs with current names, PyJSONCanvas validation.
 35. [ ] World-sim reconciliation. Inspect original sidecar, AGENTS, folder 07, dashboards, merge rebuild tools without duplication.
 36. [ ] Playtest slice two. Toll Trouble at Toll Gate 17-Black, bribery ledger quest, heat and debt clocks scored.

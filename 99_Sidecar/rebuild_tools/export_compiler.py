@@ -42,7 +42,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out-dir", default=str(ROOT / "exports"))
     args = ap.parse_args()
-    objs = load()
+    objs = sorted(load(), key=lambda x: x[1]["id"])
     out = Path(args.out_dir); out.mkdir(parents=True, exist_ok=True)
     runtime = compile_runtime(objs)
     voyage, barred = compile_voyage(objs)
