@@ -1,5 +1,7 @@
 ---
 bonus: 2
+conditions:
+- scene pressure
 cooldown: 3
 cooldownScenes: 3
 costs:
