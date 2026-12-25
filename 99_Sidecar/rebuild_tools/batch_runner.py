@@ -18,6 +18,8 @@ def batch():
     steps = [
         run([PY, "tools/audit_corpus.py"]),
         run([PY, "tools/schema_lint.py"]),
+        run([PY, "tools/contract_validator.py"]),
+        run([PY, "tools/rubric_scorer.py"]),
         run([PY, "tools/route_graph.py"]),
         run([PY, "tools/export_compiler.py"]),
         run([PY, "tools/export_diff.py"]),

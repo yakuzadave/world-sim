@@ -97,8 +97,8 @@ If queue runs out of tasks, perform another planning session: review corpus, aud
 
 ## Phase 4 queue, planning session 2026-12-25
 
-52. [ ] Missing templates Realm Story Start Archetype Clock Encounter.
-53. [ ] Contract validator in batch runner and rubric scorer integration.
+52. [x] Missing templates. Done 2026-12-25 five templates contract fields.
+53. [x] Contract batch integration. Done 2026-12-25 batch includes contract and rubric.
 54. [ ] Story branch graphs for six quests.
 55. [ ] Index generation folder 07 from corpus.
 56. [ ] Empty field cleanup hiddenInfo imageUrl damage conditions.
