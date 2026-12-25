@@ -89,3 +89,7 @@ RUBRIC.md scoring scale gates component rubrics generated story alignment. rubri
 ## Data contracts, Dave 2026-12-25
 
 CONTRACTS.md universal type template runtime contracts continuity rules. contract_validator.py mechanical gate zero errors corpus 193. Build at scale rubric plus contracts.
+
+## Prompt chains, Dave 2026-12-25
+
+PROMPT_CHAINS.md LangChain style templates graph chain actions contracts rubric. prompt_chain.py ten templates graph intake contract director mechanics faction npc validator repair renderer summarizer rubric commit.

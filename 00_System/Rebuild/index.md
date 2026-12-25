@@ -201,3 +201,5 @@ AGENTS.md and the vault steward prompt, sidecar README and code and tests, Datav
 - Acceptance rubric 2026-12-25 at Dave direction: RUBRIC.md universal gates component rubrics story alignment, rubric_scorer.py.
 
 - Data contracts 2026-12-25 at Dave direction: CONTRACTS.md universal type template runtime, contract_validator zero errors.
+
+- Prompt chains 2026-12-25 at Dave direction: PROMPT_CHAINS.md ten templates graph actions, prompt_chain.py verified director render.
