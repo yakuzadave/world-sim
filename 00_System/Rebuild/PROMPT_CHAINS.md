@@ -48,4 +48,4 @@ Subagent task: Given template assignment constraints, bounded slice report numbe
 
 ## Python implementation
 
-tools/prompt_chain.py template registry render variables graph nodes edges conditional routing rubric gate contract check deterministic execution log. Tools story_router dice branches, orchestrator subagent prompts, rubric_scorer, contract_validator.
+tools/prompt_chain.py template registry render variables graph nodes edges conditional routing rubric gate contract check. tools/agent_runtime.py runs the graph as a deterministic loop with injectable node handlers, one repair attempt after validator rejection, one revise loop after rubric revise, and a JSONL execution log carrying prompt hashes and hidden fact counts only, never hidden text. Tools story_router dice branches, orchestrator subagent prompts, rubric_scorer, contract_validator.
