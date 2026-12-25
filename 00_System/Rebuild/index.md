@@ -204,3 +204,4 @@ AGENTS.md and the vault steward prompt, sidecar README and code and tests, Datav
 
 - Prompt chains 2026-12-25 at Dave direction: PROMPT_CHAINS.md ten templates graph actions, prompt_chain.py verified director render.
 - Parser expansion 2026-12-25 at Dave direction: parser.py contracts rubric table links hidden, corpus files 236 gate pass 224 templates included.
+- Engine tests 2026-12-25: test_engine.py corpus contracts rubric parser prompt chain router trigger indexes orchestrator, 32 tests OK, template parser gate failures are Templater syntax expected.
