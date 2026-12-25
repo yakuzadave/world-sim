@@ -180,3 +180,7 @@ AGENTS.md and the vault steward prompt, sidecar README and code and tests, Datav
 - Export hardening done 2026-12-25: stable ID ordering, export_diff.py draft hidden leak alarm zero, voyage 136 runtime 193.
 
 - Canvas refresh done 2026-12-25: renamed labels across seven canvases, validation passed, zero orphans.
+- World-sim push 2026-12-25: main a6102912246a776efafdae940612ec32ed34e3d1, 321 files staged, item 32 scene director snapshot.
+- Turn strategy adjusted 2026-12-25 at Dave direction: planning step each turn plus larger execution bundle, recorded in PLAN.md.
+
+- Bundle 2026-12-25: turn strategy in PLAN.md, world-sim reconciliation, Toll Trouble playtest two, shared corpus loader, items 35 36 37 done.

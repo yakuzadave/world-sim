@@ -65,3 +65,7 @@ Milestone 5, story engine live: Director, Mechanics, Faction, NPC, Validator, Re
 ## Decision log pointers
 
 Adopted defaults adopted-system-defaults-07.md. Alias map alias-map-21.md. Fact chains fact-chains-31.md. Playtest playtest-slice-32.md. Schema conventions schema-conventions-33.md. Promotion review promotion-review-34.md. Python plan python-utility-plan-35.md. Codebase review codebase-review-36.md. Index index.md. Queue build-queue.md.
+
+## Turn strategy, Dave 2026-12-25
+
+Each turn combines planning step with larger execution slice. Review PLAN, queue, audit state, choose coherent bundle of related items, implement bundle, audit, update queue index space, commit push, report numbers and next bundle. Planning each turn, execution multiple items when safe, one increment rule superseded for chat turns, hourly runs keep one finished increment.
