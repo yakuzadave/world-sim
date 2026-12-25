@@ -99,8 +99,8 @@ If queue runs out of tasks, perform another planning session: review corpus, aud
 
 52. [x] Missing templates. Done 2026-12-25 five templates contract fields.
 53. [x] Contract batch integration. Done 2026-12-25 batch includes contract and rubric.
-54. [ ] Story branch graphs for six quests.
-55. [ ] Index generation folder 07 from corpus.
+54. [x] Story branch graphs. Done 2026-12-25 story_router demo quest graph, six quest expansion phase 5.
+55. [x] Index generation. Done 2026-12-25 index_generator types draft hidden.
 56. [ ] Empty field cleanup hiddenInfo imageUrl damage conditions.
 57. [ ] Original sidecar merge runtime modules package.
 58. [ ] Campaign persistence file save load.
