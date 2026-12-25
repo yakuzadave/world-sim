@@ -197,3 +197,5 @@ AGENTS.md and the vault steward prompt, sidecar README and code and tests, Datav
 - Orchestration Python 2026-12-25: orchestrator.py bundle and subagent prompts, name lint zero banned, rename dry run, intake batch, items 46 47 48 done.
 
 - Dice story routing 2026-12-25: story_router conditional branches, trigger engine, multi scene runner, items 49 50 done, queue phase 3 complete.
+
+- Acceptance rubric 2026-12-25 at Dave direction: RUBRIC.md universal gates component rubrics story alignment, rubric_scorer.py.

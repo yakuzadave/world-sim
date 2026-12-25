@@ -81,3 +81,7 @@ Prompt library SUBAGENT_PROMPTS.md. Main agent orchestrator, subagents bounded s
 ## Dice and story routing, Dave 2026-12-25
 
 story_router.py branch graphs dice outcomes strong success success failure, conditional branches clock fact standing resource, clock changes events, deterministic seed. vantarum_dice checks saves oracle clocks severity advantage. Trigger engine arming cooldowns allowlist, multi scene runner transcript.
+
+## Acceptance rubric, Dave 2026-12-25
+
+RUBRIC.md scoring scale gates component rubrics generated story alignment. rubric_scorer.py mechanical gates, acceptance average 2.0 promotion 2.5, subagents self score orchestrator gates Dave promotes.
