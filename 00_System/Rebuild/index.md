@@ -142,3 +142,5 @@ AGENTS.md and the vault steward prompt, sidecar README and code and tests, Datav
 - Phase 2 queue added 2026-12-25 at Dave direction: items 19 to 36, promotion, attribute traits, campaign state, areas, factions, story people, archetypes, tables, quests, routes, triggers, Python runtime, export, canvases, world-sim reconciliation, playtest two.
 
 - Promotion executed 2026-12-25 at Dave direction: 23 objects ready, corpus 136 ready 9 draft, voyage export 136, barred 9.
+
+- Attribute traits corpus done 2026-12-25: 24 draft low and high traits, corpus 169 objects zero errors.
