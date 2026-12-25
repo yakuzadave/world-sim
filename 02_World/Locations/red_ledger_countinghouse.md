@@ -48,11 +48,7 @@ A fortified accounting house where debt is recorded with ritual care and enforce
 
 ## Scene Pressures
 
-- Witnesses
-- Bad air
-- Faction demand
-- Time pressure
-- Something expensive breaking at the worst possible moment
+- Armed clerks, receipt shrines, debt queue, stamp waiting.
 
 ## Hidden Info
 

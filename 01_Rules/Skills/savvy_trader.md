@@ -22,6 +22,6 @@ Read prices, spot desperation, judge counterfeit goods, and make a deal hurt som
 
 ## Use When
 
-- The obstacle directly matches this skill's procedure.
+- Tolls, bribes, wage scrip, clinic bills. Failure complication: price rises, creditor named.
 - Failure would create pressure, cost, exposure, or harm.
 - The character's training matters more than raw luck.

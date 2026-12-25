@@ -53,11 +53,7 @@ A polished reliquary clinic where flesh, debt, memory, and implant steel are arr
 
 ## Scene Pressures
 
-- Witnesses
-- Bad air
-- Faction demand
-- Time pressure
-- Something expensive breaking at the worst possible moment
+- Polished reliquaries, cold incense, confession implants humming.
 
 ## Hidden Info
 

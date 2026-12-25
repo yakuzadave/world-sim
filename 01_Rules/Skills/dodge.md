@@ -22,6 +22,6 @@ Move before the harm lands: ducking shock mauls, diving through steam, or readin
 
 ## Use When
 
-- The obstacle directly matches this skill's procedure.
+- Shock maul, falling load, checkpoint grab. Failure complication: stamina spent, exit closed.
 - Failure would create pressure, cost, exposure, or harm.
 - The character's training matters more than raw luck.

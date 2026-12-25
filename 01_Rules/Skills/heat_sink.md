@@ -22,6 +22,6 @@ Vent body heat, pace exertion, and survive furnace districts without losing capa
 
 ## Use When
 
-- The obstacle directly matches this skill's procedure.
+- Furnace heat, thermal venting, armor cooling. Failure complication: burns, filter damage.
 - Failure would create pressure, cost, exposure, or harm.
 - The character's training matters more than raw luck.

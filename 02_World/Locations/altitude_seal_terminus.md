@@ -50,11 +50,7 @@ A guarded lift terminus where class privilege is checked by seal, bloodline, and
 
 ## Scene Pressures
 
-- Witnesses
-- Bad air
-- Faction demand
-- Time pressure
-- Something expensive breaking at the worst possible moment
+- Seal reader, perfumed air, quiet guards, service crawl hidden.
 
 ## Hidden Info
 

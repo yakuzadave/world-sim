@@ -36,7 +36,7 @@ Standing rules for every run:
 8. [x] NPC demand tell cannot-lose. Done 2026-12-25, fields on fourteen NPCs, boilerplate down to one line. Draft fields for ten NPCs from hidden facts and roles.
 9. [x] Ability normalization. Done 2026-12-25, prerequisites costs conditions timing target effectKind cooldownScenes on nine abilities. Draft prerequisites costs conditions split for nine abilities, timing target effectKind, event delta mapping.
 10. [x] Fact level conversion. Done 2026-12-25, 51 hiddenFacts objects, fact-chains-31.md seven chains. Convert region and location hiddenInfo strings to fact objects with IDs, audience, reveal conditions, chain links, six chains from world wiring.
-11. [ ] Boilerplate replacement. Skill Use When and Failure Complications specific per skill, region Public Texture, location Scene Pressures core six.
+11. [x] Boilerplate replacement. Done 2026-12-25, skill Use When specific nine skills, location Scene Pressures core six specific. Skill Use When and Failure Complications specific per skill, region Public Texture, location Scene Pressures core six.
 12. [ ] Tables. Draft encounter, rumor, and toll tables per region, six rows, trigger and faction links.
 13. [ ] Quests. Draft three quests from hidden fact chains, furnace negligence, bribery ledger, forged debts, recipe fields complete.
 14. [ ] Archetypes and character creation. Draft archetype notes, point buy proposal applied, starting kits per archetype.

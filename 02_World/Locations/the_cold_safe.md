@@ -53,11 +53,7 @@ A market-within-a-market where names, records, access phrases, and inconvenient 
 
 ## Scene Pressures
 
-- Witnesses
-- Bad air
-- Faction demand
-- Time pressure
-- Something expensive breaking at the worst possible moment
+- Fish stall front, blank masks, unsigned receipts, cold safe behind.
 
 ## Hidden Info
 

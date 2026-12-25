@@ -22,6 +22,6 @@ Read warning signs, pressure gauges, cable hum, chemical color, and unsafe short
 
 ## Use When
 
-- The obstacle directly matches this skill's procedure.
+- Paint, seals, fresh welds, pressure gauges. Failure complication: hazard found by triggering it.
 - Failure would create pressure, cost, exposure, or harm.
 - The character's training matters more than raw luck.

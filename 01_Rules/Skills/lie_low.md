@@ -22,6 +22,6 @@ Disappear into work crowds, ration queues, duct shadow, and bureaucratic noise u
 
 ## Use When
 
-- The obstacle directly matches this skill's procedure.
+- Crowds, checkpoint queues, market stalls after public scene. Success in crowd reduces heat by 1. Failure complication: lookout notices.
 - Failure would create pressure, cost, exposure, or harm.
 - The character's training matters more than raw luck.

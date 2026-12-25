@@ -22,6 +22,6 @@ Hold a firing line, cover an ally, and punish exposed movement through a watched
 
 ## Use When
 
-- The obstacle directly matches this skill's procedure.
+- Covering a corridor, gate, or toll queue while crew moves. Failure complication: position given away, heat rises.
 - Failure would create pressure, cost, exposure, or harm.
 - The character's training matters more than raw luck.

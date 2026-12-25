@@ -47,11 +47,7 @@ A hidden union room inside an abandoned bolt store where workers plan stoppages,
 
 ## Scene Pressures
 
-- Witnesses
-- Bad air
-- Faction demand
-- Time pressure
-- Something expensive breaking at the worst possible moment
+- Strike map, welded door, witness network, pressure map locked away.
 
 ## Hidden Info
 

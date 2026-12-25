@@ -52,11 +52,7 @@ A roaring furnace complex where heat contracts, worker discipline, and failing p
 
 ## Scene Pressures
 
-- Witnesses
-- Bad air
-- Faction demand
-- Time pressure
-- Something expensive breaking at the worst possible moment
+- Quota board, heat shimmer, wage tally, bleed valve missing.
 
 ## Hidden Info
 

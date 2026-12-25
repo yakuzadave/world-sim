@@ -124,3 +124,5 @@ AGENTS.md and the vault steward prompt, sidecar README and code and tests, Datav
 - Dave confirmed 2026-12-25 world-sim main is primary head, organize and improve as needed.
 
 - Fact level conversion done 2026-12-25: 51 hiddenFacts objects with stable IDs, seven chains in fact-chains-31.md, corpus zero errors.
+
+- Boilerplate replacement done 2026-12-25: nine skill Use When lines specific with failure complications, six core location Scene Pressures specific, boilerplate zero.

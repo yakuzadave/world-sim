@@ -22,6 +22,6 @@ Climb ladders, ducts, scaffold, cable bundles, gantries, and broken industrial w
 
 ## Use When
 
-- The obstacle directly matches this skill's procedure.
+- Maintenance shafts, hab stairs, broken lifts. Failure complication: noise, dropped gear, witness.
 - Failure would create pressure, cost, exposure, or harm.
 - The character's training matters more than raw luck.

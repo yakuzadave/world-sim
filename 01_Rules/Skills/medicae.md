@@ -22,6 +22,6 @@ Patch bleeding, identify bad chems, stabilize broken bodies, and bargain with bl
 
 ## Use When
 
-- The obstacle directly matches this skill's procedure.
+- Wound treatment, bleeding, implant rejection. Failure complication: debt to clinic, infection risk.
 - Failure would create pressure, cost, exposure, or harm.
 - The character's training matters more than raw luck.
