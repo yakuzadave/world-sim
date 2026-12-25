@@ -65,7 +65,7 @@ Standing update 2026-12-25: yakuzadave/world-sim main is primary head. Each incr
 28. [ ] Quest expansion. Three more quests, succession voices, managed water, privilege bypass chains.
 29. [ ] Route graph validation. Reachability, toll totals, pressure clock per route, canvas refresh.
 30. [ ] Trigger cooldowns and arming. Condition kinds, cooldownScenes, armed flags, script allowlist compiler.
-31. [ ] Python runtime validator. Event schema, hidden leak check, clock threshold, repair attempt, test suite.
+31. [x] Python runtime validator. Done 2026-12-25, runtime_validator.py four tests passing. Event schema, hidden leak check, clock threshold, repair attempt, test suite.
 32. [ ] Python scene director. Scene packet to event proposals, faction moves, NPC demand prompts, deterministic seed mode.
 33. [ ] Export compiler hardening. Schema version, stable ordering, diff report, Voyage import round trip check.
 34. [ ] Canvas refresh post rename. Regenerate maps and graphs with current names, PyJSONCanvas validation.
