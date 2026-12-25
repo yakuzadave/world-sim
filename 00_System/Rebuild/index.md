@@ -168,3 +168,5 @@ AGENTS.md and the vault steward prompt, sidecar README and code and tests, Datav
 - Remaining archetypes done 2026-12-25: Ganger, Tech Heretic, Prophet, Hired Gun, Pit Fighter, Data Clerk, Underhive Nobody.
 
 - Tables completion done 2026-12-25: Sintered Barrens Encounter, Brownout Spire Rumor, Redmarket Encounter draft tables.
+
+- Quest expansion done 2026-12-25: Succession Voices, Managed Water, Privilege Bypass draft quests.
