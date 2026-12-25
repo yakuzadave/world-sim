@@ -9,7 +9,8 @@ conflicts:
 - '[[Helix Furnace Combine]]'
 - '[[Guild of Stamped Mercy]]'
 - '[[The White Tile Houses]]'
-escalation: Heat 3 description taken, heat 6 warrant pattern, heat 10 enclosure sweep.
+escalation: Heat 3 shift song verse changed, heat 6 boltroom doors welded, heat 10
+  strike declared.
 export:
   bespoke: true
   voyage: true

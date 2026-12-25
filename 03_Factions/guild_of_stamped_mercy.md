@@ -9,7 +9,8 @@ conflictIds:
 conflicts:
 - '[[The Unsigned]]'
 - '[[Free Coil Union]]'
-escalation: Heat 3 description taken, heat 6 warrant pattern, heat 10 enclosure sweep.
+escalation: Heat 3 receipt shrine watch, heat 6 debt called publicly, heat 10 stamp
+  withheld citywide.
 export:
   bespoke: true
   voyage: true

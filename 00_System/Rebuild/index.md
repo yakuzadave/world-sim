@@ -184,3 +184,5 @@ AGENTS.md and the vault steward prompt, sidecar README and code and tests, Datav
 - Turn strategy adjusted 2026-12-25 at Dave direction: planning step each turn plus larger execution bundle, recorded in PLAN.md.
 
 - Bundle 2026-12-25: turn strategy in PLAN.md, world-sim reconciliation, Toll Trouble playtest two, shared corpus loader, items 35 36 37 done.
+
+- Delegation layer 2026-12-25: batch_runner, queue_manager, report_generator, faction escalation specific, tests and tools README, items 38 39 51 done.

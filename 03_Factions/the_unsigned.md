@@ -9,7 +9,7 @@ conflictIds:
 conflicts:
 - '[[Guild of Stamped Mercy]]'
 - '[[The Black Switch]]'
-escalation: Heat 3 description taken, heat 6 warrant pattern, heat 10 enclosure sweep.
+escalation: Heat 3 blank mask tail, heat 6 safe moved, heat 10 name erased from ledgers.
 export:
   bespoke: true
   voyage: true

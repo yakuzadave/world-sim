@@ -9,7 +9,8 @@ conflictIds:
 conflicts:
 - '[[The White Tile Houses]]'
 - '[[The Unsigned]]'
-escalation: Heat 3 description taken, heat 6 warrant pattern, heat 10 enclosure sweep.
+escalation: Heat 3 soft glove token revoked, heat 6 service crawl closed, heat 10
+  switch yard dark.
 export:
   bespoke: true
   voyage: true

@@ -7,7 +7,8 @@ conflictIds:
 conflicts:
 - '[[Municipal Enclosure]]'
 - '[[Sepulcher of Recovered Hands]]'
-escalation: Heat 3 description taken, heat 6 warrant pattern, heat 10 enclosure sweep.
+escalation: Heat 3 lock toll raised, heat 6 ferry refused, heat 10 dead kin names
+  struck.
 export:
   bespoke: true
   voyage: true

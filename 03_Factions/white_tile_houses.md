@@ -13,7 +13,8 @@ conflicts:
 - '[[Free Coil Union]]'
 - '[[The Second Voices]]'
 - '[[Sepulcher of Recovered Hands]]'
-escalation: Heat 3 description taken, heat 6 warrant pattern, heat 10 enclosure sweep.
+escalation: Heat 3 altitude permit review, heat 6 lift access revoked, heat 10 house
+  default notice.
 export:
   bespoke: true
   voyage: true

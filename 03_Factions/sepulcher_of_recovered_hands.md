@@ -9,7 +9,8 @@ conflictIds:
 conflicts:
 - '[[The White Tile Houses]]'
 - '[[Gravewater Kin]]'
-escalation: Heat 3 description taken, heat 6 warrant pattern, heat 10 enclosure sweep.
+escalation: Heat 3 confession implant flagged, heat 6 reliquary sealed, heat 10 hands
+  reclaimed.
 export:
   bespoke: true
   voyage: true

@@ -5,7 +5,8 @@ conflictIds:
 - faction.helix_furnace_combine
 conflicts:
 - '[[Helix Furnace Combine]]'
-escalation: Heat 3 description taken, heat 6 warrant pattern, heat 10 enclosure sweep.
+escalation: Heat 3 salvage share doubled, heat 6 ash road closed, heat 10 bone tags
+  confiscated.
 export:
   bespoke: true
   voyage: false

@@ -9,7 +9,8 @@ conflictIds:
 conflicts:
 - '[[Helix Furnace Combine]]'
 - '[[The White Tile Houses]]'
-escalation: Heat 3 description taken, heat 6 warrant pattern, heat 10 enclosure sweep.
+escalation: Heat 3 voice recording seized, heat 6 archive seal changed, heat 10 heir
+  claim denied.
 export:
   bespoke: true
   voyage: true

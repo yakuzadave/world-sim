@@ -69,3 +69,7 @@ Adopted defaults adopted-system-defaults-07.md. Alias map alias-map-21.md. Fact 
 ## Turn strategy, Dave 2026-12-25
 
 Each turn combines planning step with larger execution slice. Review PLAN, queue, audit state, choose coherent bundle of related items, implement bundle, audit, update queue index space, commit push, report numbers and next bundle. Planning each turn, execution multiple items when safe, one increment rule superseded for chat turns, hourly runs keep one finished increment.
+
+## Delegation layer, Dave 2026-12-25
+
+Python delegates repetitive iterative tasks: batch_runner checks, queue_manager tracking, report_generator numbers, corpus_loader shared loading, audit and lint gates, export and diff, route graph, tests. Cognition reserved for design, naming, promotion, story judgment, planning bundles.

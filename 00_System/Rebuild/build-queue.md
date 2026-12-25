@@ -71,7 +71,7 @@ Standing update 2026-12-25: yakuzadave/world-sim main is primary head. Each incr
 34. [x] Canvas refresh post rename. Done 2026-12-25, seven canvases renamed labels, PyJSONCanvas validation passed zero orphans. Regenerate maps and graphs with current names, PyJSONCanvas validation.
 35. [x] World-sim reconciliation. Done 2026-12-25, folder 07 Indexes, original sidecar package mapped. Inspect original sidecar, AGENTS, folder 07, dashboards, merge rebuild tools without duplication.
 36. [x] Playtest slice two. Done 2026-12-25, Toll Trouble criteria pass. Toll Trouble at Toll Gate 17-Black, bribery ledger quest, heat and debt clocks scored.
-51. [ ] Faction escalation boilerplate. Found 2026-12-25 during item 32, renumbered from 37 to avoid the Phase 3 queue collision: all twelve factions share one identical escalation line, and the audit boilerplate detector misses repeated frontmatter values. Write faction specific escalation moves tied to wants and conflicts, extend audit_corpus.py to census repeated frontmatter string values, keep draft status unchanged where a faction is draft.
+51. [x] Faction escalation boilerplate. Done 2026-12-25, twelve faction specific escalation moves. Found 2026-12-25 during item 32, renumbered from 37 to avoid the Phase 3 queue collision: all twelve factions share one identical escalation line, and the audit boilerplate detector misses repeated frontmatter values. Write faction specific escalation moves tied to wants and conflicts, extend audit_corpus.py to census repeated frontmatter string values, keep draft status unchanged where a faction is draft.
 
 ## Standing directive, Dave 2026-12-25
 
@@ -81,8 +81,8 @@ If queue runs out of tasks, perform another planning session: review corpus, aud
 
 32. [x] Python scene director. Done 2026-12-25, scene_director.py deterministic proposals.
 37. [x] Shared corpus loader module. Done 2026-12-25, corpus_loader.py verified 193 objects.
-38. [ ] Test suite expansion for new scripts.
-39. [ ] Tools README and command index.
+38. [x] Test suite expansion. Done 2026-12-25, delegation tests, batch runner ok.
+39. [x] Tools README and command index. Done 2026-12-25, tools/README.md delegation layer.
 40. [ ] Build corpus guard and retirement packet.
 41. [ ] Promotion review two, draft groups 57.
 42. [ ] Areas completion and empty field cleanup.

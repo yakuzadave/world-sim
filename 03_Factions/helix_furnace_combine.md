@@ -11,7 +11,7 @@ conflicts:
 - '[[The Second Voices]]'
 - '[[Bone Dust Reclaimers]]'
 - '[[Chain Choir]]'
-escalation: Heat 3 description taken, heat 6 warrant pattern, heat 10 enclosure sweep.
+escalation: Heat 3 quota audit, heat 6 wage scrip frozen, heat 10 furnace lockout.
 export:
   bespoke: true
   voyage: true

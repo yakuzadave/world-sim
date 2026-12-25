@@ -7,7 +7,8 @@ conflictIds:
 conflicts:
 - '[[Municipal Enclosure]]'
 - '[[Helix Furnace Combine]]'
-escalation: Heat 3 description taken, heat 6 warrant pattern, heat 10 enclosure sweep.
+escalation: Heat 3 verse order corrected, heat 6 choir house watched, heat 10 shift
+  song silenced.
 export:
   bespoke: true
   voyage: true
