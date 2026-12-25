@@ -191,3 +191,5 @@ AGENTS.md and the vault steward prompt, sidecar README and code and tests, Datav
 - Bundle 2026-12-25: build guard, promotion review two recommend 48 hold 9, areas completion, items 40 41 42 done.
 
 - Agent entry point 2026-12-25 at Dave direction: AGENTS.md breadcrumbs read order PLAN SUBAGENT_PROMPTS index queue defaults alias tools, staged root world-sim.
+
+- Bundle 2026-12-25: character sheet, oracle deck body rows, balance report, items 43 44 45 done.

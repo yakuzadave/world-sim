@@ -86,9 +86,9 @@ If queue runs out of tasks, perform another planning session: review corpus, aud
 40. [x] Build corpus guard. Done 2026-12-25, guard header, retirement recommended intake successor.
 41. [x] Promotion review two. Done 2026-12-25, recommend 48 hold 9, awaiting Dave.
 42. [x] Areas completion. Done 2026-12-25, twelve locations areas filled, empty areas zero.
-43. [ ] Character sheet script.
-44. [ ] Oracle deck script.
-45. [ ] Balance report script.
+43. [x] Character sheet script. Done 2026-12-25 verified.
+44. [x] Oracle deck script. Done 2026-12-25 verified.
+45. [x] Balance report script. Done 2026-12-25 verified.
 46. [ ] Name lint script.
 47. [ ] Rename object script.
 48. [ ] Intake batch script.
