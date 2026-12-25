@@ -107,3 +107,15 @@ If queue runs out of tasks, perform another planning session: review corpus, aud
 59. [x] Agent packet generator. Done 2026-12-25 seven roles prompt chain.
 60. [x] Playtest three quest arcs. Done 2026-12-25 rubric accept criteria pass.
 61. [x] Voyage round trip. Done 2026-12-25 export diff zero leaks stable ordering.
+
+## Phase 5 queue, planning session 2026-12-25
+
+62. [ ] Promotion execution awaiting Dave recommend 48.
+63. [ ] Quest branch graphs six quests data files.
+64. [ ] Functional coverage depth canvas makers export promote templater.
+65. [ ] Empty faction fields cleanup.
+66. [ ] Agent runtime loop prompt chain execution log.
+67. [ ] Campaign save slots and session resume.
+68. [ ] Content expansion regions locations factions rubric scored.
+69. [ ] Voyage import realistic legacy test.
+70. [ ] Release bundle story engine version 0.1.
