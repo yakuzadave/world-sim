@@ -101,9 +101,9 @@ If queue runs out of tasks, perform another planning session: review corpus, aud
 53. [x] Contract batch integration. Done 2026-12-25 batch includes contract and rubric.
 54. [x] Story branch graphs. Done 2026-12-25 story_router demo quest graph, six quest expansion phase 5.
 55. [x] Index generation. Done 2026-12-25 index_generator types draft hidden.
-56. [ ] Empty field cleanup hiddenInfo imageUrl damage conditions.
+56. [x] Empty field cleanup. Done 2026-12-25 twenty nine empty fields removed.
 57. [ ] Original sidecar merge runtime modules package.
-58. [ ] Campaign persistence file save load.
-59. [ ] Agent packet generator Director Mechanics Faction NPC Validator Renderer Summarizer.
+58. [x] Campaign persistence. Done 2026-12-25 Pydantic save load.
+59. [x] Agent packet generator. Done 2026-12-25 seven roles prompt chain.
 60. [ ] Playtest three quest arcs simulated rubric scored.
 61. [ ] Voyage round trip import check original sidecar.

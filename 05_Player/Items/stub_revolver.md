@@ -11,7 +11,6 @@ export:
   voyage: true
 faction: ''
 factionId: ''
-hiddenInfo: ''
 id: item.stub_revolver
 itemType: weapon
 known: true

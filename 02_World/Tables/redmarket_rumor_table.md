@@ -4,7 +4,6 @@ export:
   voyage: true
 faction: '[[Guild of Stamped Mercy]]'
 factionId: faction.guild_of_stamped_mercy
-hiddenInfo: ''
 id: table.redmarket_rumor
 known: true
 location: '[[Redmarket]]'

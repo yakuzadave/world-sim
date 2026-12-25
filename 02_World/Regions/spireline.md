@@ -24,7 +24,6 @@ hiddenFacts:
 hiddenInfo: A maintenance shaft gives service crews access to private regent lifts
   during power dips.
 id: region.spireline
-imageUrl: ''
 known: true
 name: Spireline
 realm: '[[Vantarum Hive]]'

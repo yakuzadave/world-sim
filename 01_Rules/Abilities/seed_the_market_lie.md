@@ -2,7 +2,6 @@
 aliases:
 - ability.rumor_weave
 bonus: 1
-conditions: []
 cooldown: 2
 cooldownScenes: 2
 costs:

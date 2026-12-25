@@ -24,7 +24,6 @@ hiddenFacts:
 hiddenInfo: Several furnace pressure reports are falsified to hide imminent structural
   failure.
 id: region.furnace_belt
-imageUrl: ''
 known: true
 name: Furnace Belt
 realm: '[[Vantarum Hive]]'

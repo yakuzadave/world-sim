@@ -2,8 +2,6 @@
 armor: 0
 category: Currency
 cost: 1
-damage: ''
-damageType: ''
 effects:
 - Pays tolls, bribes, clinic bills, and debts.
 export:

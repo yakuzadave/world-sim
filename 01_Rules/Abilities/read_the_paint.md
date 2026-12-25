@@ -1,6 +1,5 @@
 ---
 bonus: 1
-conditions: []
 cooldown: 1
 cooldownScenes: 1
 costs:

@@ -2,7 +2,6 @@
 armor: 0
 category: Consumable
 cost: 1
-damage: ''
 damageType: ballistic
 effects:
 - Reloads stub revolver once.
@@ -11,7 +10,6 @@ export:
   voyage: true
 faction: ''
 factionId: ''
-hiddenInfo: ''
 id: item.ammo_handful
 itemType: gear
 known: true

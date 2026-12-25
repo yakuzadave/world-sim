@@ -28,7 +28,6 @@ hiddenFacts:
 hiddenInfo: The spire repeats recorded voices from a failed Helix succession experiment
   during power brownouts.
 id: region.brownout_spire
-imageUrl: ''
 known: false
 name: Brownout Spire
 realm: '[[Vantarum Hive]]'

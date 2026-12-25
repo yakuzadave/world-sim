@@ -23,7 +23,6 @@ hiddenFacts:
 hiddenInfo: The sump level is being managed deliberately to expose something buried
   below the old lock gates.
 id: region.gravewater_sump
-imageUrl: ''
 known: true
 name: Gravewater Sump
 realm: '[[Vantarum Hive]]'

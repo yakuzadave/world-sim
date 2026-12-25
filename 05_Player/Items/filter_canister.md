@@ -2,8 +2,6 @@
 armor: 0
 category: Consumable
 cost: 1
-damage: ''
-damageType: ''
 effects:
 - Spend to breathe through one bad-air scene without toxicity gain.
 export:
@@ -11,7 +9,6 @@ export:
   voyage: true
 faction: '[[Gravewater Kin]]'
 factionId: faction.gravewater_kin
-hiddenInfo: ''
 id: item.filter_canister
 itemType: gear
 known: true

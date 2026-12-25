@@ -2,8 +2,6 @@
 armor: 0
 category: Tool
 cost: 2
-damage: ''
-damageType: ''
 effects:
 - Light in maintenance dark. Hazard Scan reads paint and seals.
 export:
@@ -11,7 +9,6 @@ export:
   voyage: true
 faction: '[[Free Coil Union]]'
 factionId: faction.free_coil_union
-hiddenInfo: ''
 id: item.work_lamp
 itemType: tool
 known: true

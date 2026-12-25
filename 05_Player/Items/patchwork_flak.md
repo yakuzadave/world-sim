@@ -2,8 +2,6 @@
 armor: 1
 category: Armor
 cost: 3
-damage: ''
-damageType: ''
 effects:
 - Reduce physical severity by 1 step, never below 0.
 export:
@@ -11,7 +9,6 @@ export:
   voyage: true
 faction: '[[Free Coil Union]]'
 factionId: faction.free_coil_union
-hiddenInfo: ''
 id: item.patchwork_flak
 itemType: gear
 known: true

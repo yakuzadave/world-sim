@@ -2,8 +2,6 @@
 armor: 0
 category: Consumable
 cost: 2
-damage: ''
-damageType: ''
 effects:
 - Treatment supply. Restores 1 wound in rest scene with Medicae.
 export:
@@ -11,7 +9,6 @@ export:
   voyage: true
 faction: '[[Sepulcher of Recovered Hands]]'
 factionId: faction.sepulcher_of_recovered_hands
-hiddenInfo: ''
 id: item.medicae_patch
 itemType: gear
 known: true

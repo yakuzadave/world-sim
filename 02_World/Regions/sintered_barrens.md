@@ -22,7 +22,6 @@ hiddenFacts:
 hiddenInfo: The ash storms expose sealed purge sites whenever the wind shifts hard
   enough.
 id: region.sintered_barrens
-imageUrl: ''
 known: false
 name: Sintered Barrens
 realm: '[[Vantarum Hive]]'

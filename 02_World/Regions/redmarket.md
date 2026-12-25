@@ -25,7 +25,6 @@ hiddenFacts:
 hiddenInfo: The old drainage tunnels under Redmarket are used to move medicine, fugitives,
   and bodies.
 id: region.redmarket
-imageUrl: ''
 known: true
 name: Redmarket
 realm: '[[Vantarum Hive]]'
