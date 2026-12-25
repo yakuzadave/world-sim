@@ -138,3 +138,4 @@ AGENTS.md and the vault steward prompt, sidecar README and code and tests, Datav
 - Playtest slice done 2026-12-25: Countinghouse debt simulated, hidden leak rejected repaired, heat threshold fired, rest recovery applied, criteria pass.
 
 - Schema conventions done 2026-12-25: schema-conventions-33.md, all eighteen queue items done, corpus 145 objects zero errors.
+- Promotion review drafted 2026-12-25: promotion-review-34.md, recommend group 23 objects, hold group 9 objects, awaiting Dave decision.
