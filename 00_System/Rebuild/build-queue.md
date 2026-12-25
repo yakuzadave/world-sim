@@ -94,3 +94,16 @@ If queue runs out of tasks, perform another planning session: review corpus, aud
 48. [x] Intake batch script. Done 2026-12-25 verified, orchestrator expanded.
 49. [x] Multi scene session runner. Done 2026-12-25 transcript story router.
 50. [x] Trigger engine script. Done 2026-12-25 arming cooldowns allowlist.
+
+## Phase 4 queue, planning session 2026-12-25
+
+52. [ ] Missing templates Realm Story Start Archetype Clock Encounter.
+53. [ ] Contract validator in batch runner and rubric scorer integration.
+54. [ ] Story branch graphs for six quests.
+55. [ ] Index generation folder 07 from corpus.
+56. [ ] Empty field cleanup hiddenInfo imageUrl damage conditions.
+57. [ ] Original sidecar merge runtime modules package.
+58. [ ] Campaign persistence file save load.
+59. [ ] Agent packet generator Director Mechanics Faction NPC Validator Renderer Summarizer.
+60. [ ] Playtest three quest arcs simulated rubric scored.
+61. [ ] Voyage round trip import check original sidecar.
