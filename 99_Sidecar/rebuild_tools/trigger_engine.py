@@ -17,7 +17,7 @@ def evaluate(state, scene=1):
         kind = trigger.get("conditionKind")
         if kind == "clock_threshold":
             clock = "heat" if "heat" in trigger["id"] else "toxicity"
-            threshold = trigger.get("threshold", 3)
+            threshold = trigger.get("thresholdAt", 3)
             if state.get("clocks", {}).get(clock, 0) >= threshold:
                 fired.append({"id": trigger["id"], "name": trigger.get("name"),
                               "function": trigger.get("scriptFunction"),
