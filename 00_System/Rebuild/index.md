@@ -151,3 +151,4 @@ AGENTS.md and the vault steward prompt, sidecar README and code and tests, Datav
 - New object script implemented 2026-12-25: tools/new_object.py, template render dry run verified faction.test_faction, duplicate guard.
 - Schema lint implemented 2026-12-25: tools/schema_lint.py, 169 objects zero errors, empty census areas leading.
 - Route graph implemented 2026-12-25: tools/route_graph.py, 18 locations 12 routes total distance 29, seven isolated locations including six base locations and Sluice Shrine, routes needed.
+- Isolated locations connected 2026-12-25: seven draft routes, route graph isolated zero unreachable zero, corpus 176 objects.
