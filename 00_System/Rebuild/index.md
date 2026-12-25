@@ -140,3 +140,5 @@ AGENTS.md and the vault steward prompt, sidecar README and code and tests, Datav
 - Schema conventions done 2026-12-25: schema-conventions-33.md, all eighteen queue items done, corpus 145 objects zero errors.
 - Promotion review drafted 2026-12-25: promotion-review-34.md, recommend group 23 objects, hold group 9 objects, awaiting Dave decision.
 - Phase 2 queue added 2026-12-25 at Dave direction: items 19 to 36, promotion, attribute traits, campaign state, areas, factions, story people, archetypes, tables, quests, routes, triggers, Python runtime, export, canvases, world-sim reconciliation, playtest two.
+
+- Promotion executed 2026-12-25 at Dave direction: 23 objects ready, corpus 136 ready 9 draft, voyage export 136, barred 9.

@@ -5,7 +5,7 @@ complexityType: complex
 detailType: detailed
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 factionIds:
 - faction.the_black_switch
 - faction.white_tile_houses
@@ -25,10 +25,11 @@ id: location.black_switch_yard
 known: true
 name: Black Switch Yard
 origin: claude_draft
+promoted: '2026-12-25'
 radius: 10
 region: '[[Spireline]]'
 regionId: region.spireline
-status: draft
+status: ready
 tags:
 - vantarum/location
 type: location

@@ -1,19 +1,20 @@
 ---
-id: table.furnace_belt_encounter
-type: table
-name: Furnace Belt Encounter Table
-status: draft
-known: true
-origin: claude_draft
-tableKind: encounter
-rollFormula: 1d6
-regionId: region.furnace_belt
-factionId: faction.helix_furnace_combine
 export:
-  voyage: false
   bespoke: true
+  voyage: true
+factionId: faction.helix_furnace_combine
+id: table.furnace_belt_encounter
+known: true
+name: Furnace Belt Encounter Table
+origin: claude_draft
+promoted: '2026-12-25'
+regionId: region.furnace_belt
+rollFormula: 1d6
+status: ready
+tableKind: encounter
 tags:
-  - vantarum/table
+- vantarum/table
+type: table
 ---
 
 # Furnace Belt Encounter Table

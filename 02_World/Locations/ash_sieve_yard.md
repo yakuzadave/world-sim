@@ -5,7 +5,7 @@ complexityType: complex
 detailType: detailed
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 factionIds:
 - faction.bone_dust_reclaimers
 - faction.helix_furnace_combine
@@ -25,10 +25,11 @@ id: location.ash_sieve_yard
 known: true
 name: Ash Sieve Yard
 origin: claude_draft
+promoted: '2026-12-25'
 radius: 10
 region: '[[Sintered Barrens]]'
 regionId: region.sintered_barrens
-status: draft
+status: ready
 tags:
 - vantarum/location
 type: location

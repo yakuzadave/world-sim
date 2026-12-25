@@ -5,7 +5,7 @@ complexityType: complex
 detailType: detailed
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 factionIds:
 - faction.municipal_enclosure
 - faction.chain_choir
@@ -25,10 +25,11 @@ id: location.toll_gate_17_black
 known: true
 name: Toll Gate 17-Black
 origin: claude_draft
+promoted: '2026-12-25'
 radius: 10
 region: '[[Redmarket]]'
 regionId: region.redmarket
-status: draft
+status: ready
 tags:
 - vantarum/location
 type: location

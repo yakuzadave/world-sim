@@ -3,7 +3,7 @@ cannotLose: A purge site opened by Helix crews before reclaimers reach it.
 demand: Ash rights respected, purge evidence bought before Helix crews arrive.
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 faction: '[[Bone Dust Reclaimers]]'
 factionId: faction.bone_dust_reclaimers
 hiddenFacts:
@@ -24,8 +24,9 @@ location: '[[Ash Sieve Yard]]'
 locationId: location.ash_sieve_yard
 name: Toma Bone-Dust
 origin: claude_draft
+promoted: '2026-12-25'
 role: ash sieve elder
-status: draft
+status: ready
 tags:
 - vantarum/npc
 tell: Gray tarps, bone sieves, counts stamped tags aloud.

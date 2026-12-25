@@ -3,7 +3,7 @@ cannotLose: A public default notice reaching the terminus board.
 demand: Altitude permits renewed without audit of house accounts.
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 faction: '[[The White Tile Houses]]'
 factionId: faction.white_tile_houses
 hiddenFacts:
@@ -24,8 +24,9 @@ location: '[[Altitude Seal Terminus]]'
 locationId: location.altitude_seal_terminus
 name: Regent Sol
 origin: claude_draft
+promoted: '2026-12-25'
 role: white tile regent
-status: draft
+status: ready
 tags:
 - vantarum/npc
 tell: Ceremony performed perfectly while creditors wait below the seal.

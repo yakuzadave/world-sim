@@ -3,7 +3,7 @@ cannotLose: The private lift route map existing anywhere on paper.
 demand: Routes paid in secrets, never in names on paper.
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 faction: '[[The Black Switch]]'
 factionId: faction.the_black_switch
 hiddenFacts:
@@ -24,8 +24,9 @@ location: '[[Black Switch Yard]]'
 locationId: location.black_switch_yard
 name: Sable Venn
 origin: claude_draft
+promoted: '2026-12-25'
 role: switch broker
-status: draft
+status: ready
 tags:
 - vantarum/npc
 tell: Soft gloves, black switch keys, never uses a name twice in one room.

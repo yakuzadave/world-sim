@@ -5,7 +5,7 @@ complexityType: complex
 detailType: detailed
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 factionIds:
 - faction.chain_choir
 - faction.free_coil_union
@@ -25,10 +25,11 @@ id: location.chain_choir_house
 known: true
 name: Chain Choir House
 origin: claude_draft
+promoted: '2026-12-25'
 radius: 10
 region: '[[Furnace Belt]]'
 regionId: region.furnace_belt
-status: draft
+status: ready
 tags:
 - vantarum/location
 type: location

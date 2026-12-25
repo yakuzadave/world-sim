@@ -1,22 +1,23 @@
 ---
+export:
+  bespoke: true
+  voyage: true
 id: archetype.guild_apprentice
-type: archetype
-name: Guild Apprentice
-status: draft
 known: true
+name: Guild Apprentice
 origin: claude_draft
+pointBuy: 8
+promoted: '2026-12-25'
+startingItemIds:
+- item.punch_card_relay_key
+- item.scrip
+- item.work_lamp
 startingSkillId: skill.savvy_trader
 startingTraitId: trait.debt_marked
-startingItemIds:
-  - item.punch_card_relay_key
-  - item.scrip
-  - item.work_lamp
-pointBuy: 8
-export:
-  voyage: false
-  bespoke: true
+status: ready
 tags:
-  - vantarum/archetype
+- vantarum/archetype
+type: archetype
 ---
 
 # Guild Apprentice

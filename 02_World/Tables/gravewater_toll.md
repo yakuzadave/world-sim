@@ -1,19 +1,20 @@
 ---
-id: table.gravewater_toll
-type: table
-name: Gravewater Toll Table
-status: draft
-known: true
-origin: claude_draft
-tableKind: toll
-rollFormula: 1d6
-regionId: region.gravewater_sump
-factionId: faction.gravewater_kin
 export:
-  voyage: false
   bespoke: true
+  voyage: true
+factionId: faction.gravewater_kin
+id: table.gravewater_toll
+known: true
+name: Gravewater Toll Table
+origin: claude_draft
+promoted: '2026-12-25'
+regionId: region.gravewater_sump
+rollFormula: 1d6
+status: ready
+tableKind: toll
 tags:
-  - vantarum/table
+- vantarum/table
+type: table
 ---
 
 # Gravewater Toll Table

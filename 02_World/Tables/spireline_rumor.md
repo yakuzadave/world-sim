@@ -1,19 +1,20 @@
 ---
-id: table.spireline_rumor
-type: table
-name: Spireline Rumor Table
-status: draft
-known: true
-origin: claude_draft
-tableKind: rumor
-rollFormula: 1d6
-regionId: region.spireline
-factionId: faction.white_tile_houses
 export:
-  voyage: false
   bespoke: true
+  voyage: true
+factionId: faction.white_tile_houses
+id: table.spireline_rumor
+known: true
+name: Spireline Rumor Table
+origin: claude_draft
+promoted: '2026-12-25'
+regionId: region.spireline
+rollFormula: 1d6
+status: ready
+tableKind: rumor
 tags:
-  - vantarum/table
+- vantarum/table
+type: table
 ---
 
 # Spireline Rumor Table

@@ -1,22 +1,23 @@
 ---
+export:
+  bespoke: true
+  voyage: true
 id: archetype.failed_noble
-type: archetype
-name: Failed Noble
-status: draft
 known: true
+name: Failed Noble
 origin: claude_draft
+pointBuy: 8
+promoted: '2026-12-25'
+startingItemIds:
+- item.scrip
+- item.breath_mask
+- item.punch_card_relay_key
 startingSkillId: skill.savvy_trader
 startingTraitId: trait.second_voice_raised
-startingItemIds:
-  - item.scrip
-  - item.breath_mask
-  - item.punch_card_relay_key
-pointBuy: 8
-export:
-  voyage: false
-  bespoke: true
+status: ready
 tags:
-  - vantarum/archetype
+- vantarum/archetype
+type: archetype
 ---
 
 # Failed Noble

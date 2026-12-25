@@ -1,24 +1,25 @@
 ---
-id: quest.forged_debts
-type: quest
-name: Forged Debts
-status: draft
-known: true
-origin: claude_draft
 clientId: npc.auditor_rusk
-pressure: "Foundational debts forged, city depends on belief, oldest pages ration paper."
-locationId: location.red_ledger_countinghouse
-obstacle: "Armed clerks, receipt shrines, debt queue witnesses."
-factionIds:
-  - faction.guild_of_stamped_mercy
-  - faction.the_unsigned
-noncombatRoute: "Audit one load bearing forgery, choose stamp, erase, or sell duplicate."
-consequence: "Debt status changes, Guild standing moves, rumor spreads."
+consequence: Debt status changes, Guild standing moves, rumor spreads.
 export:
-  voyage: false
   bespoke: true
+  voyage: true
+factionIds:
+- faction.guild_of_stamped_mercy
+- faction.the_unsigned
+id: quest.forged_debts
+known: true
+locationId: location.red_ledger_countinghouse
+name: Forged Debts
+noncombatRoute: Audit one load bearing forgery, choose stamp, erase, or sell duplicate.
+obstacle: Armed clerks, receipt shrines, debt queue witnesses.
+origin: claude_draft
+pressure: Foundational debts forged, city depends on belief, oldest pages ration paper.
+promoted: '2026-12-25'
+status: ready
 tags:
-  - vantarum/quest
+- vantarum/quest
+type: quest
 ---
 
 # Forged Debts

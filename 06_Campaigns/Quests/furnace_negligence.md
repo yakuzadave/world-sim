@@ -1,24 +1,26 @@
 ---
-id: quest.furnace_negligence
-type: quest
-name: Furnace Negligence
-status: draft
-known: true
-origin: claude_draft
 clientId: npc.coil_mother_jan
-pressure: "Pressure reports falsified, bleed valves stripped, quota failure imminent."
-locationId: location.union_boltroom
-obstacle: "Pressure map locked, Helix witnesses watching boltroom door."
-factionIds:
-  - faction.free_coil_union
-  - faction.helix_furnace_combine
-noncombatRoute: "Copy pressure map during shift song, trade witness protection for access."
-consequence: "Standing shifts, furnace heat clock moves, wage claims exposed."
+consequence: Standing shifts, furnace heat clock moves, wage claims exposed.
 export:
-  voyage: false
   bespoke: true
+  voyage: true
+factionIds:
+- faction.free_coil_union
+- faction.helix_furnace_combine
+id: quest.furnace_negligence
+known: true
+locationId: location.union_boltroom
+name: Furnace Negligence
+noncombatRoute: Copy pressure map during shift song, trade witness protection for
+  access.
+obstacle: Pressure map locked, Helix witnesses watching boltroom door.
+origin: claude_draft
+pressure: Pressure reports falsified, bleed valves stripped, quota failure imminent.
+promoted: '2026-12-25'
+status: ready
 tags:
-  - vantarum/quest
+- vantarum/quest
+type: quest
 ---
 
 # Furnace Negligence

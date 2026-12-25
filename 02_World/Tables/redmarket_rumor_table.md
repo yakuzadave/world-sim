@@ -1,22 +1,23 @@
 ---
-id: table.redmarket_rumor
-type: table
-name: Redmarket Rumor Table
-status: draft
-known: true
-origin: claude_draft
-tableKind: rumor
-rollFormula: "1d6"
-location: "[[Redmarket]]"
-locationId: region.redmarket
-faction: "[[Guild of Stamped Mercy]]"
-factionId: faction.guild_of_stamped_mercy
-hiddenInfo: ""
 export:
-  voyage: false
   bespoke: true
+  voyage: true
+faction: '[[Guild of Stamped Mercy]]'
+factionId: faction.guild_of_stamped_mercy
+hiddenInfo: ''
+id: table.redmarket_rumor
+known: true
+location: '[[Redmarket]]'
+locationId: region.redmarket
+name: Redmarket Rumor Table
+origin: claude_draft
+promoted: '2026-12-25'
+rollFormula: 1d6
+status: ready
+tableKind: rumor
 tags:
-  - vantarum/table
+- vantarum/table
+type: table
 ---
 
 # Redmarket Rumor Table

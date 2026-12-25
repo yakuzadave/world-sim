@@ -5,7 +5,7 @@ complexityType: complex
 detailType: detailed
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 factionIds:
 - faction.guild_of_stamped_mercy
 - faction.helix_furnace_combine
@@ -25,10 +25,11 @@ id: location.furnace_wage_guard
 known: true
 name: Furnace Wage Guard
 origin: claude_draft
+promoted: '2026-12-25'
 radius: 10
 region: '[[Furnace Belt]]'
 regionId: region.furnace_belt
-status: draft
+status: ready
 tags:
 - vantarum/location
 type: location

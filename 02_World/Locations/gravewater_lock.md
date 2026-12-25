@@ -5,7 +5,7 @@ complexityType: complex
 detailType: detailed
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 factionIds:
 - faction.gravewater_kin
 - faction.municipal_enclosure
@@ -25,10 +25,11 @@ id: location.gravewater_lock
 known: true
 name: Gravewater Lock
 origin: claude_draft
+promoted: '2026-12-25'
 radius: 10
 region: '[[Gravewater Sump]]'
 regionId: region.gravewater_sump
-status: draft
+status: ready
 tags:
 - vantarum/location
 type: location

@@ -53,7 +53,7 @@ Standing update 2026-12-25: yakuzadave/world-sim main is primary head. Each incr
 
 ## Phase 2 queue, added 2026-12-25 at Dave direction
 
-19. [ ] Promotion execution. Promote recommend group 23 after Dave decision, hold group 9 stays draft, export recount.
+19. [x] Promotion execution. Done 2026-12-25 at Dave direction, 23 promoted, corpus 136 ready 9 draft, voyage export 136. Promote recommend group 23 after Dave decision, hold group 9 stays draft, export recount.
 20. [ ] Attribute traits corpus. Turn attribute-traits-28 proposal into twelve draft trait objects, low and high pairs, character_check integration.
 21. [ ] Campaign state template alignment. Apply campaign-state-schema-29 to Campaign State template, event log template, validator gate.
 22. [ ] Location areas. Populate areas for six core locations, retire or fill remaining twelve, scene packet areas support.

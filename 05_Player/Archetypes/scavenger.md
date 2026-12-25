@@ -1,22 +1,23 @@
 ---
+export:
+  bespoke: true
+  voyage: true
 id: archetype.scavenger
-type: archetype
-name: Scavenger
-status: draft
 known: true
+name: Scavenger
 origin: claude_draft
+pointBuy: 8
+promoted: '2026-12-25'
+startingItemIds:
+- item.patchwork_flak
+- item.stub_revolver
+- item.ammo_handful
 startingSkillId: skill.clamber
 startingTraitId: trait.bone_dust_ties
-startingItemIds:
-  - item.patchwork_flak
-  - item.stub_revolver
-  - item.ammo_handful
-pointBuy: 8
-export:
-  voyage: false
-  bespoke: true
+status: ready
 tags:
-  - vantarum/archetype
+- vantarum/archetype
+type: archetype
 ---
 
 # Scavenger

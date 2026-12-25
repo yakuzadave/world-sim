@@ -3,7 +3,7 @@ cannotLose: A brownout where the archive says his name first.
 demand: Archive questions asked during brownouts only, answers never recorded twice.
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 faction: '[[The Second Voices]]'
 factionId: faction.second_voices
 hiddenFacts:
@@ -24,8 +24,9 @@ location: '[[Succession Archive Platform]]'
 locationId: location.succession_archive_platform
 name: Anselm Twice-Heard
 origin: claude_draft
+promoted: '2026-12-25'
 role: archive keeper
-status: draft
+status: ready
 tags:
 - vantarum/npc
 tell: Wax cylinders in padded cases, brownout candles, inherited coat cut for other
