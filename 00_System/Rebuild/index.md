@@ -152,3 +152,4 @@ AGENTS.md and the vault steward prompt, sidecar README and code and tests, Datav
 - Schema lint implemented 2026-12-25: tools/schema_lint.py, 169 objects zero errors, empty census areas leading.
 - Route graph implemented 2026-12-25: tools/route_graph.py, 18 locations 12 routes total distance 29, seven isolated locations including six base locations and Sluice Shrine, routes needed.
 - Isolated locations connected 2026-12-25: seven draft routes, route graph isolated zero unreachable zero, corpus 176 objects.
+- Scene director implemented 2026-12-25: tools/scene_director.py deterministic seed, faction move, NPC demand, clock pressure proposals, hidden count only.
