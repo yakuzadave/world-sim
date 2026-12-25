@@ -1,7 +1,10 @@
 ---
 aliases:
 - location.sepulcher_vault
-areas: {}
+areas:
+- reliquary rows
+- confession booths
+- cold incense store
 basicInfo: A polished reliquary clinic where flesh, debt, memory, and implant steel
   are arranged into devotional accounting.
 complexityType: complex

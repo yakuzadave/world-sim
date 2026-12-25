@@ -1,5 +1,8 @@
 ---
-areas: {}
+areas:
+- strike map table
+- welded door
+- pressure map locker
 basicInfo: A hidden union room inside an abandoned bolt store where workers plan stoppages,
   escapes, and repairs no one approved.
 complexityType: complex

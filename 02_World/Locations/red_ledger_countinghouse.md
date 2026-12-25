@@ -1,5 +1,8 @@
 ---
-areas: {}
+areas:
+- debt queue
+- receipt shrines
+- stamp chamber
 basicInfo: A fortified accounting house where debt is recorded with ritual care and
   enforced with practical cruelty.
 complexityType: complex

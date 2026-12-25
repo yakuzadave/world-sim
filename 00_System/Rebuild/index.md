@@ -156,3 +156,5 @@ AGENTS.md and the vault steward prompt, sidecar README and code and tests, Datav
 - Session runner implemented 2026-12-25: tools/session_runner.py scene check event rest summary, seed 7 check total 16 margin plus 6, recommended Python build order complete.
 
 - Campaign state template aligned 2026-12-25: clocks, fact IDs, standing, debts, triggers, resources, last event ID, render verified.
+
+- Location areas done 2026-12-25: six core locations three areas each, empty areas census 18 to 12.

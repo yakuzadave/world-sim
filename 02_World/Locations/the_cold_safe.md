@@ -1,7 +1,10 @@
 ---
 aliases:
 - location.null_exchange
-areas: {}
+areas:
+- fish stall front
+- blank mask rack
+- cold safe vault
 basicInfo: A market-within-a-market where names, records, access phrases, and inconvenient
   memories disappear for a price.
 complexityType: complex

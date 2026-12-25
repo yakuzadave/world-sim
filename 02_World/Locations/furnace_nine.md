@@ -1,5 +1,8 @@
 ---
-areas: {}
+areas:
+- quota board
+- bleed valve gallery
+- wage tally cage
 basicInfo: A roaring furnace complex where heat contracts, worker discipline, and
   failing pressure systems keep the district alive.
 complexityType: complex

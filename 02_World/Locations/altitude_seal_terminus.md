@@ -1,7 +1,10 @@
 ---
 aliases:
 - location.regent_lift_terminus
-areas: {}
+areas:
+- seal reader
+- perfumed waiting hall
+- service crawl
 basicInfo: A guarded lift terminus where class privilege is checked by seal, bloodline,
   and breath allowance.
 complexityType: complex
