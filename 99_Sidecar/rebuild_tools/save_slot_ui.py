@@ -64,16 +64,52 @@ def space_payload(root=None):
     return {"slots": slots, "slotCount": len(slots), "errors": errors}
 
 
+def lifecycle_payload(action, *names, root=None):
+    """Run one lifecycle action and return the refreshed UI payload.
+
+    Actions are rename, copy, and delete. The payload is the same
+    space_payload shape the build queue space consumes, so a caller
+    can refresh the slot list in one step. No space write happens
+    here, the caller decides whether to sync the payload.
+    """
+    if action == "rename" and len(names) == 2:
+        save_slots.rename_slot(names[0], names[1], root=root)
+    elif action == "copy" and len(names) == 2:
+        save_slots.copy_slot(names[0], names[1], root=root)
+    elif action == "delete" and len(names) == 1:
+        save_slots.delete_slot(names[0], root=root)
+    else:
+        raise ValueError(f"unknown lifecycle action: {action!r}")
+    payload = space_payload(root=root)
+    payload["action"] = action
+    payload["names"] = list(names)
+    return payload
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     command = argv[0] if argv else "list"
-    if command == "list":
-        print(json.dumps(space_payload(), indent=2))
-        return 0
-    if command == "show" and len(argv) == 2:
-        print(json.dumps(slot_summary(argv[1]), indent=2))
-        return 0
-    print("usage: save_slot_ui.py [list | show NAME]", file=sys.stderr)
+    try:
+        if command == "list" and len(argv) == 1:
+            print(json.dumps(space_payload(), indent=2))
+            return 0
+        if command == "show" and len(argv) == 2:
+            print(json.dumps(slot_summary(argv[1]), indent=2))
+            return 0
+        if command in ("rename", "copy") and len(argv) == 3:
+            print(json.dumps(
+                lifecycle_payload(command, argv[1], argv[2]), indent=2))
+            return 0
+        if command == "delete" and len(argv) == 2:
+            print(json.dumps(
+                lifecycle_payload(command, argv[1]), indent=2))
+            return 0
+    except (ValueError, FileNotFoundError, FileExistsError) as exc:
+        print(json.dumps({"error": str(exc)}), file=sys.stderr)
+        return 1
+    print("usage: save_slot_ui.py [list | show NAME | "
+          "rename OLD NEW | copy OLD NEW | delete NAME]",
+          file=sys.stderr)
     return 2
 
 
