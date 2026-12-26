@@ -22,7 +22,7 @@ Obsidian vault authoring source of truth, world-sim main primary head, Voyage JS
 
 ## Current state, 2026-12-26
 
-Corpus 198 objects, 193 ready, 5 draft, zero errors, zero warnings, zero gaps, zero boilerplate, zero one-way conflicts, 116 references resolved, 18 aliases, empty census one intentional requirements field. Tools 62 non test Python modules, 16 test files, suite 81 passing, coverage 62 of 62, quality lint 100, parser gate 241 of 241, improvement areas empty and derived live. Release 0.2, RELEASE.md and release-0-2-41.md. Hourly building cron active, push to yakuzadave/world-sim main each increment, last verified head 4170e41edd638cd1504db6ccd14be2274e62c845. Build Queue space slug vantarum-build-queue, with save slot summaries synced; its queue rows still cap at item 18, item 78 fixes that.
+Corpus 198 objects, 193 ready, 5 draft, zero errors, zero warnings, zero gaps, zero boilerplate, zero one-way conflicts, 116 references resolved, 18 aliases, empty census one intentional requirements field. Tools 63 non test Python modules, 17 test files, suite 85 passing, coverage 63 of 63, quality lint 100, parser gate 241 of 241, improvement areas empty and derived live. Release 0.2, RELEASE.md and release-0-2-41.md. Hourly building cron active, push to yakuzadave/world-sim main each increment, last verified head 4170e41edd638cd1504db6ccd14be2274e62c845. Build Queue space slug vantarum-build-queue, with save slot summaries synced and queue rows 1 to 83 backfilled, set_queue_item upserts past the original seed.
 
 Types: abilities 11, attributes 12, resources 6, skills 9, triggers 13, locations 18, regions 6, routes 19, tables 7, realm 1, factions 12, NPCs 18, archetypes 13, items 13, traits 34, quests 6.
 
@@ -48,7 +48,7 @@ Queue exhaustion directive: planning session, review corpus audit empty fields d
 
 ## Open tasks
 
-Phases 1 to 6 complete except item 71, quest branch promotion, blocked on Dave call. Phase 7, planning session 2026-12-26: 77 PLAN current state refresh, this update; 78 Build Queue space queue sync past item 18; 79 live loop playtest transcript; 80 export schema version stamp; 81 save slot lifecycle actions; 82 draft promotion packet refresh; 83 release 0.3 readiness review. Item 76, quality improvement areas derived live, done 2026-12-26.
+Phases 1 to 6 complete except item 71, quest branch promotion, blocked on Dave call. Phase 7, planning session 2026-12-26: 77 PLAN current state refresh; 78 Build Queue space queue sync past item 18, done 2026-12-26; 79 live loop playtest transcript; 80 export schema version stamp; 81 save slot lifecycle actions; 82 draft promotion packet refresh; 83 release 0.3 readiness review. Item 76, quality improvement areas derived live, done 2026-12-26.
 
 ## Roadmap to complete engine, rescored 2026-12-26
 
