@@ -17,7 +17,7 @@ class QualityTests(unittest.TestCase):
         r = report(); self.assertGreater(r["lint"]["score"], 50)
         self.assertGreater(r["coverage"]["coveragePercent"], 20)
     def test_tools(self):
-        self.assertEqual(balance()["abilities"], 9)
+        self.assertEqual(balance()["abilities"], 11)
         self.assertEqual(sheet("archetype.scavenger")["resources"]["stamina"], 7)
         self.assertEqual(len(draw(7, 3)), 3)
         self.assertEqual(export_check()["draftOrHiddenLeaks"], [])

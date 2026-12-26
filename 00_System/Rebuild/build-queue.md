@@ -119,3 +119,11 @@ If queue runs out of tasks, perform another planning session: review corpus, aud
 68. [x] Content expansion. Done 2026-12-25 bundle release 0.1.
 69. [x] Voyage import. Done 2026-12-25 bundle release 0.1.
 70. [x] Release bundle. Done 2026-12-25 bundle release 0.1.
+
+## Phase 6 queue, planning session 2026-12-25
+
+71. [ ] Quest branch promotion decision six graphs. Blocked on Dave call, asked 2026-12-25 with item 63, not re-asked hourly.
+72. [x] Content expansion batch two rubric scored. Done 2026-12-25 hourly run: three draft items Toll Receipt Book, Ash Sieve Gloves, Canal Hook and two draft abilities Count the Tolls, Work the Sluice, bespoke only, origin claude_draft, rubric 2.8 each accept and promotionReady, corpus 198 objects 193 ready 5 draft zero errors zero warnings 116 references, awaiting Dave promotion.
+73. [x] Agent runtime live loop with validator repair. Done 2026-12-25 hourly run: tools/live_loop.py chains scene specs through agent_runtime on committed state only, derived seed per scene, stops on first non commit with last committed state returned, combined JSONL log with scene numbers, state file save and resume, handler injection passed through for a live model caller. Validator repair proven inside the loop, hidden truth absent from result and log. Eight tests in tools/test_live_loop.py, save_slots round trip included, coverage 61 of 61 tools 100 percent, lint 100. Four stale count assertions from item 72 content expansion updated in test_engine.py and test_quality.py, corpus 198, draft 5, abilities 11. Suite 72 passing, corpus 198 objects 193 ready 5 draft zero errors zero warnings 116 references.
+74. [x] Save slot UI space integration. Done 2026-12-26 hourly run: tools/save_slot_ui.py emits UI safe slot summaries, clocks, discovered fact IDs, suspected count only, standing, debt and event counts, modified time, bad slots reported without blanking the list. Slot name guard added to save_slots.py, traversal names rejected. Build Queue space gained a Save slots section and set_save_slots action, get_state includes slots, real slot1 payload synced and read back, heat 2 toxicity 0. Six tests in tools/test_save_slot_ui.py, suite 78 passing, coverage 62 of 62, lint 100, corpus 198 objects 193 ready 5 draft zero errors zero warnings 116 references.
+75. [ ] Release 0.2 changelog and migration notes.

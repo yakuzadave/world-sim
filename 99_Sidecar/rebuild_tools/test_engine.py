@@ -15,11 +15,11 @@ ROOT = Path(__file__).resolve().parent.parent
 
 class EngineTests(unittest.TestCase):
     def test_corpus(self):
-        self.assertEqual(len(load_objects()), 193)
+        self.assertEqual(len(load_objects()), 198)
         self.assertEqual(len(by_type("quest")), 6)
     def test_contracts_rubric(self):
         self.assertEqual(validate()["errorCount"], 0)
-        score = score_corpus(); self.assertEqual(score["accept"], 193)
+        score = score_corpus(); self.assertEqual(score["accept"], 198)
         self.assertEqual(name_lint()["bannedNames"], [])
     def test_parser(self):
         row = parse_file(ROOT / "corpus/02_World/Tables/gravewater_toll.md")
@@ -34,7 +34,7 @@ class EngineTests(unittest.TestCase):
         fired = evaluate({"clocks": {"heat": 6, "toxicity": 3}})
         self.assertEqual(len(fired), 3)
     def test_indexes_orchestrator(self):
-        self.assertEqual(indexes()["draft"], 0)
+        self.assertEqual(indexes()["draft"], 5)
         self.assertIn("bundle", plan(3))
         self.assertIn("AGENTS.md", prompt("audit", "locations"))
 
