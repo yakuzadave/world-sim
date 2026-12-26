@@ -4,7 +4,7 @@ type: plan
 name: Vantarum Story Engine Plan and Tasks
 status: ready
 known: true
-updated: 2026-12-25
+updated: 2026-12-26
 tags:
   - vantarum/plan
   - vantarum/story-engine
@@ -20,23 +20,25 @@ Complete robust story engine for Vantarum Hive. Street level survival, clean air
 
 Obsidian vault authoring source of truth, world-sim main primary head, Voyage JSON export target, bespoke runtime stable IDs hidden facts typed metadata Markdown bodies campaign state. LLM agents propose events, Python validates, only validated events commit, Renderer visible facts only.
 
-## Current state, 2026-12-25
+## Current state, 2026-12-26
 
-Corpus 193 objects, 136 ready, 57 draft, zero errors, zero warnings, zero gaps, zero boilerplate, zero one-way conflicts, 116 references, 18 aliases. Tools 36 Python files, 2873 lines. Hourly building cron active, push to yakuzadave/world-sim main each increment. Build Queue space slug vantarum-build-queue.
+Corpus 198 objects, 193 ready, 5 draft, zero errors, zero warnings, zero gaps, zero boilerplate, zero one-way conflicts, 116 references resolved, 18 aliases, empty census one intentional requirements field. Tools 62 non test Python modules, 16 test files, suite 81 passing, coverage 62 of 62, quality lint 100, parser gate 241 of 241, improvement areas empty and derived live. Release 0.2, RELEASE.md and release-0-2-41.md. Hourly building cron active, push to yakuzadave/world-sim main each increment, last verified head 4170e41edd638cd1504db6ccd14be2274e62c845. Build Queue space slug vantarum-build-queue, with save slot summaries synced; its queue rows still cap at item 18, item 78 fixes that.
 
-Types: abilities 9, attributes 12, resources 6, skills 9, triggers 13, locations 18, regions 6, routes 19, tables 7, realm 1, factions 12, NPCs 18, archetypes 13, items 10, traits 34, quests 6.
+Types: abilities 11, attributes 12, resources 6, skills 9, triggers 13, locations 18, regions 6, routes 19, tables 7, realm 1, factions 12, NPCs 18, archetypes 13, items 13, traits 34, quests 6.
+
+Awaiting Dave, asked once and not re-asked hourly: item 71, six quest branch graphs promotion; five item 72 draft objects, three items and two abilities, promotion. Drafts stay draft, bespoke only, origin claude_draft.
 
 ## Architecture
 
-Authoring layer: Markdown YAML front matter, one file per object, templates 32 active, Templater Python renderer, fmql queries, PyJSONCanvas maps.
+Authoring layer: Markdown YAML front matter, one file per object, templates 37 active plus 6 archived space templates, Templater Python renderer, fmql queries, PyJSONCanvas maps, 11 canvases validated orphan free.
 
-Validation layer: audit_corpus, schema_lint, route_graph, name ban list, quest recipe gate, table rows, parallel arrays, hidden fact IDs.
+Validation layer: audit_corpus, schema_lint, contract_validator, parser gate, rubric_scorer, quality_score with live improvement areas, route_graph, name ban list, quest recipe gate, table rows, parallel arrays, hidden fact IDs, repeated frontmatter boilerplate census.
 
-Runtime layer: runtime_validator event schema hidden leak clock thresholds repair attempt, campaign_state validated application crisis reset, scene_director deterministic proposals, session_runner scene check event rest summary, vantarum_dice checks oracle clocks, corpus_query scene packets hidden count only.
+Runtime layer: runtime_validator event schema hidden leak clock thresholds repair attempt, campaign_state validated application crisis reset, campaign persistence and save slots with name guard, scene_director deterministic proposals, trigger_engine arming cooldowns allowlist, story_router branch graphs, quest_branches six quest graphs, session_runner and multi scene runner, agent_runtime prompt chain loop with one repair and one revise, live_loop chaining scenes on committed state only with injectable handlers, vantarum_dice checks oracle clocks, corpus_query scene packets hidden count only, agent_packet role packets, save_slot_ui summaries suspected count only.
 
-Export layer: export_compiler runtime bundle, Voyage export ready only, draft barred, hidden stripped.
+Export layer: export_compiler runtime bundle 198, Voyage export 193 ready only, 5 draft barred, hidden stripped, export_diff leak alarm zero, stable ID ordering, Voyage round trip verified. Schema version stamp is item 80.
 
-Operations layer: push_world_sim vault mapped snapshot, promote group promotion, new_object template creation, character_check point buy.
+Operations layer: push_world_sim vault mapped snapshot, promote group promotion, new_object template creation, character_check point buy, character sheet, oracle deck, balance report, name lint, rename object, intake batch, batch_runner, queue_manager, report_generator, orchestrator bundle and subagent prompts.
 
 ## Standing rules
 
@@ -46,21 +48,19 @@ Queue exhaustion directive: planning session, review corpus audit empty fields d
 
 ## Open tasks
 
-Phase 2 remaining: 33 export hardening, 34 canvas refresh, 35 world-sim reconciliation, 36 playtest slice two Toll Trouble.
+Phases 1 to 6 complete except item 71, quest branch promotion, blocked on Dave call. Phase 7, planning session 2026-12-26: 77 PLAN current state refresh, this update; 78 Build Queue space queue sync past item 18; 79 live loop playtest transcript; 80 export schema version stamp; 81 save slot lifecycle actions; 82 draft promotion packet refresh; 83 release 0.3 readiness review. Item 76, quality improvement areas derived live, done 2026-12-26.
 
-Phase 3 assigned: 37 shared corpus loader, 38 test expansion, 39 tools README, 40 build corpus guard, 41 promotion review two, 42 areas completion, 43 character sheet, 44 oracle deck, 45 balance report, 46 name lint, 47 rename object, 48 intake batch, 49 multi scene runner, 50 trigger engine.
+## Roadmap to complete engine, rescored 2026-12-26
 
-## Roadmap to complete engine
+Milestone 1, authoring complete: met except promotion. Areas filled, empty areas zero, canvases current names and orphan free, world-sim sidecar reconciled, templates aligned. Five draft objects and six quest branch graphs held with reasons, awaiting Dave.
 
-Milestone 1, authoring complete: areas filled, drafts promoted or held with reasons, canvases current names, world-sim sidecar reconciled, templates aligned.
+Milestone 2, runtime complete: met for deterministic handlers. Shared loader, trigger engine, multi scene runner, character sheet, oracle deck, balance and name lint gates, agent runtime and live loop, suite 81 passing, coverage 62 of 62. Live model handlers are injectable and unproven, item 79 records the transcript evidence.
 
-Milestone 2, runtime complete: shared loader, trigger engine, multi scene runner transcript, character sheet, oracle deck, balance and name lint gates, test suite covering every script.
+Milestone 3, export complete: nearly met. Diff report, Voyage round trip, stable ordering, draft leak alarm zero. Schema version stamp remains, item 80.
 
-Milestone 3, export complete: diff report, Voyage round trip, schema versioning, stable ordering, draft leak alarm.
+Milestone 4, play proven: met on simulated evidence. Toll Trouble playtest, Countinghouse slice, three quest arcs simulated, hidden facts, heat, debt, rest, faction standing scored against rubric. No human play session yet, numbers stay tunable.
 
-Milestone 4, play proven: Toll Trouble playtest, Countinghouse replay through session runner, three quest arcs simulated, hidden facts, heat, debt, rest, faction standing scored.
-
-Milestone 5, story engine live: Director, Mechanics, Faction, NPC, Validator, Renderer, Summarizer agents on validated events, campaign state persistence, scene packets, session summaries.
+Milestone 5, story engine live: partly met. Prompt chain agents Director, Mechanics, Faction, NPC, Validator, Renderer, Summarizer run on validated events with deterministic handlers, campaign persistence, save slots, scene packets, session summaries, execution logs with hidden counts only. A live model caller through the same handlers is the remaining proof.
 
 ## Decision log pointers
 
@@ -88,7 +88,7 @@ RUBRIC.md scoring scale gates component rubrics generated story alignment. rubri
 
 ## Data contracts, Dave 2026-12-25
 
-CONTRACTS.md universal type template runtime contracts continuity rules. contract_validator.py mechanical gate zero errors corpus 193. Build at scale rubric plus contracts.
+CONTRACTS.md universal type template runtime contracts continuity rules. contract_validator.py mechanical gate zero errors corpus 198. Build at scale rubric plus contracts.
 
 ## Prompt chains, Dave 2026-12-25
 
@@ -100,4 +100,4 @@ parser.py frontmatter body wiki links table rows hidden markers contract missing
 
 ## Pydantic dataclasses, Dave 2026-12-25
 
-models.py CorpusObject ExportFlags Event CampaignState Pydantic validation, RubricScore Branch dataclasses. Corpus 193 models validate tests.
+models.py CorpusObject ExportFlags Event CampaignState Pydantic validation, RubricScore Branch dataclasses. Corpus 198 models validate tests.
