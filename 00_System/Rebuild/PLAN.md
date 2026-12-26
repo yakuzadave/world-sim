@@ -36,7 +36,7 @@ Validation layer: audit_corpus, schema_lint, contract_validator, parser gate, ru
 
 Runtime layer: runtime_validator event schema hidden leak clock thresholds repair attempt, campaign_state validated application crisis reset, campaign persistence and save slots with name guard, scene_director deterministic proposals, trigger_engine arming cooldowns allowlist, story_router branch graphs, quest_branches six quest graphs, session_runner and multi scene runner, agent_runtime prompt chain loop with one repair and one revise, live_loop chaining scenes on committed state only with injectable handlers, vantarum_dice checks oracle clocks, corpus_query scene packets hidden count only, agent_packet role packets, save_slot_ui summaries suspected count only.
 
-Export layer: export_compiler runtime bundle 198, Voyage export 193 ready only, 5 draft barred, hidden stripped, export_diff leak alarm zero, stable ID ordering, Voyage round trip verified. Schema version stamp is item 80.
+Export layer: export_compiler runtime bundle 198, Voyage export 193 ready only, 5 draft barred, hidden stripped, export_diff leak alarm zero, stable ID ordering, Voyage round trip verified. Schema version stamp 1 with generated counts and drift alarm done item 80.
 
 Operations layer: push_world_sim vault mapped snapshot, promote group promotion, new_object template creation, character_check point buy, character sheet, oracle deck, balance report, name lint, rename object, intake batch, batch_runner, queue_manager, report_generator, orchestrator bundle and subagent prompts.
 
