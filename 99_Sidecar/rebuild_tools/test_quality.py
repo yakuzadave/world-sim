@@ -1,5 +1,5 @@
 import unittest
-from quality_score import report, coverage, lint_score
+from quality_score import report, coverage, lint_score, improvement_areas
 from balance_report import report as balance
 from character_sheet import sheet
 from oracle_deck import draw
@@ -16,6 +16,32 @@ class QualityTests(unittest.TestCase):
     def test_quality(self):
         r = report(); self.assertGreater(r["lint"]["score"], 50)
         self.assertGreater(r["coverage"]["coveragePercent"], 20)
+    def test_improvement_areas_clean(self):
+        # Every live check passing yields no areas. The one intentional
+        # empty requirements field stays off the list.
+        self.assertEqual(improvement_areas(parser_gate_pass=241, parser_files=241,
+                                           empty_fields={"requirements": 1}), [])
+        self.assertEqual(improvement_areas(), [])
+    def test_improvement_areas_branches(self):
+        cases = [
+            ({"contract_errors": 2}, "contract errors: 2"),
+            ({"schema_errors": ["a missing wants"]}, "schema lint errors: 1"),
+            ({"below_accept": ["item.x"]}, "objects below rubric accept: item.x"),
+            ({"parser_missing": 3, "parser_gate_pass": 10, "parser_files": 12},
+             "parser gate failures: 2 of 12 files, 3 missing contract fields"),
+            ({"untested": ["foo_tool"]}, "untested tools coverage: foo_tool"),
+            ({"empty_fields": {"areas": 4}}, "empty fields census: areas 4"),
+            ({"empty_fields": {"requirements": 3}}, "empty fields census: requirements 2"),
+        ]
+        for kwargs, expected in cases:
+            self.assertEqual(improvement_areas(**kwargs), [expected], kwargs)
+    def test_improvement_areas_live(self):
+        # Live report areas match live checks, resolved areas absent.
+        r = report()
+        self.assertNotIn("template Templater syntax parser gate", r["lint"]["improvementAreas"])
+        if not r["coverage"]["untested"]:
+            self.assertFalse(any(a.startswith("untested") for a in r["lint"]["improvementAreas"]))
+        self.assertEqual(r["lint"]["emptyFields"], {"requirements": 1})
     def test_tools(self):
         self.assertEqual(balance()["abilities"], 11)
         self.assertEqual(sheet("archetype.scavenger")["resources"]["stamina"], 7)

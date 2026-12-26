@@ -132,7 +132,7 @@ If queue runs out of tasks, perform another planning session: review corpus, aud
 
 Queue review at item 75 completion: corpus clean, empty census one intentional field, five drafts and six quest branch graphs awaiting Dave, quality improvement areas list stale, PLAN current state stale, space queue capped at item 18, live loop proven only with deterministic handlers. Self improvement items assigned, drafts never self promoted.
 
-76. [ ] Quality score stale improvement areas. Derive improvement areas from live checks instead of the static list, template parser and coverage and empty census now resolved, tests for each branch.
+76. [x] Quality score stale improvement areas. Done 2026-12-26 hourly run: tools/quality_score.py improvement_areas derives one area per failing live check, contract errors, schema lint errors, below rubric accept, parser gate failures, untested tools, empty fields census past the one intentional requirements field. Resolved areas drop off on their own, live list now empty. Three tests in tools/test_quality.py, clean case, every branch, live report. Suite 81 passing, coverage 62 of 62, lint 100, corpus 198 objects 193 ready 5 draft zero errors zero warnings 116 references.
 77. [ ] PLAN current state refresh. Corpus 198, tools 62, suite 78, release 0.2, phase 7 queue, milestones rescored against evidence.
 78. [ ] Build Queue space queue sync past item 18. Extend space queue data or actions so items 19 onward can be set, backfill current phase, verify read back.
 79. [ ] Live loop playtest transcript. Run three scenes through live_loop with deterministic handlers, score against rubric, record hidden leak and repair evidence.
