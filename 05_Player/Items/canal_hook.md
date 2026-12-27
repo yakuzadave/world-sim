@@ -6,7 +6,7 @@ effects:
 - Reach, snag, or lever one object at canal edge or grate distance.
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 faction: '[[Gravewater Kin]]'
 factionId: faction.gravewater_kin
 id: item.canal_hook
@@ -14,9 +14,10 @@ itemType: tool
 known: true
 name: Canal Hook
 origin: claude_draft
+promoted: '2026-12-27'
 rarity: common
 slot: back
-status: draft
+status: ready
 tags:
 - vantarum/item
 type: item

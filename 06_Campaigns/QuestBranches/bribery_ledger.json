@@ -1,11 +1,11 @@
 {
   "questId": "quest.bribery_ledger",
   "id": "quest_branch.bribery_ledger",
-  "status": "draft",
+  "status": "ready",
   "origin": "claude_draft",
   "export": {
     "bespoke": true,
-    "voyage": false
+    "voyage": true
   },
   "start": "locker_swap",
   "nodes": {
@@ -56,5 +56,6 @@
       "text": "Kel the Unsigned already knows your face, so the broker collects early and names the favour in public."
     }
   },
-  "setbackNote": "Queue surge breaks the swap timing."
+  "setbackNote": "Queue surge breaks the swap timing.",
+  "promoted": "2026-12-27"
 }

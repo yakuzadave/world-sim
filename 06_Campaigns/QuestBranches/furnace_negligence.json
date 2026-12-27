@@ -1,11 +1,11 @@
 {
   "questId": "quest.furnace_negligence",
   "id": "quest_branch.furnace_negligence",
-  "status": "draft",
+  "status": "ready",
   "origin": "claude_draft",
   "export": {
     "bespoke": true,
-    "voyage": false
+    "voyage": true
   },
   "start": "copy_pressure_map",
   "nodes": {
@@ -57,5 +57,6 @@
       "text": "Toxicity already high, so the bleed exposure sends the crew to the wash trough and the shift stops."
     }
   },
-  "setbackNote": "Bleed valve strips while the map is open."
+  "setbackNote": "Bleed valve strips while the map is open.",
+  "promoted": "2026-12-27"
 }

@@ -6,7 +6,7 @@ effects:
 - Handle hot ash and sharp slag for one scene without a wound or toxicity gain.
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 faction: '[[Helix Furnace Combine]]'
 factionId: faction.helix_furnace_combine
 id: item.ash_sieve_gloves
@@ -14,9 +14,10 @@ itemType: tool
 known: true
 name: Ash Sieve Gloves
 origin: claude_draft
+promoted: '2026-12-27'
 rarity: common
 slot: hands
-status: draft
+status: ready
 tags:
 - vantarum/item
 type: item

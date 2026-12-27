@@ -6,21 +6,22 @@ cooldown: 2
 cooldownScenes: 2
 costs:
 - hands and clothes carry canal smell until washed, and the water remembers
-description: Time a sluice cycle by ear, ride the outflow past a grate, and
-  leave the gate looking untouched.
+description: Time a sluice cycle by ear, ride the outflow past a grate, and leave
+  the gate looking untouched.
 effectKind: traversal
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 id: ability.work_the_sluice
 known: true
 name: Work the Sluice
 origin: claude_draft
 prerequisites:
 - skill.clamber
+promoted: '2026-12-27'
 requirements:
 - skill.clamber
-status: draft
+status: ready
 tags:
 - vantarum/ability
 target: self

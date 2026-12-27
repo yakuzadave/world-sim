@@ -6,21 +6,22 @@ cooldown: 2
 cooldownScenes: 2
 costs:
 - the negotiation takes the scene and witnesses remember the haggling
-description: Read a gate ledger upside down, know which stamp is current, and
-  name the exact fee before the collector names a larger one.
+description: Read a gate ledger upside down, know which stamp is current, and name
+  the exact fee before the collector names a larger one.
 effectKind: negotiation
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 id: ability.count_the_tolls
 known: true
 name: Count the Tolls
 origin: claude_draft
 prerequisites:
 - skill.savvy_trader
+promoted: '2026-12-27'
 requirements:
 - skill.savvy_trader
-status: draft
+status: ready
 tags:
 - vantarum/ability
 target: other

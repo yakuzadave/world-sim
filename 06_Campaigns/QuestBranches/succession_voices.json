@@ -1,11 +1,11 @@
 {
   "questId": "quest.succession_voices",
   "id": "quest_branch.succession_voices",
-  "status": "draft",
+  "status": "ready",
   "origin": "claude_draft",
   "export": {
     "bespoke": true,
-    "voyage": false
+    "voyage": true
   },
   "start": "compare_voice_seal",
   "nodes": {
@@ -56,5 +56,6 @@
       "text": "Anselm Twice-Heard is already known to the archive, so a second hearing is granted on the spot."
     }
   },
-  "setbackNote": "Brownout ends early and the archive lamps come back."
+  "setbackNote": "Brownout ends early and the archive lamps come back.",
+  "promoted": "2026-12-27"
 }

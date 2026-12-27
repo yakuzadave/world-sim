@@ -6,7 +6,7 @@ effects:
 - Prove one paid toll or fee when the stamp matches the gate ledger.
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 faction: '[[Guild of Stamped Mercy]]'
 factionId: faction.guild_of_stamped_mercy
 id: item.toll_receipt_book
@@ -14,9 +14,10 @@ itemType: tool
 known: true
 name: Toll Receipt Book
 origin: claude_draft
+promoted: '2026-12-27'
 rarity: common
 slot: belt
-status: draft
+status: ready
 tags:
 - vantarum/item
 type: item

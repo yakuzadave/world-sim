@@ -1,11 +1,11 @@
 {
   "questId": "quest.forged_debts",
   "id": "quest_branch.forged_debts",
-  "status": "draft",
+  "status": "ready",
   "origin": "claude_draft",
   "export": {
     "bespoke": true,
-    "voyage": false
+    "voyage": true
   },
   "start": "audit_forgery",
   "nodes": {
@@ -57,5 +57,6 @@
       "text": "Guild standing shields you from the clerks, and the Guild writes that shield into your debt column."
     }
   },
-  "setbackNote": "Armed clerks close the receipt shrine early."
+  "setbackNote": "Armed clerks close the receipt shrine early.",
+  "promoted": "2026-12-27"
 }

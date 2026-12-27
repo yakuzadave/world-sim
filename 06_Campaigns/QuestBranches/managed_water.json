@@ -1,11 +1,11 @@
 {
   "questId": "quest.managed_water",
   "id": "quest_branch.managed_water",
-  "status": "draft",
+  "status": "ready",
   "origin": "claude_draft",
   "export": {
     "bespoke": true,
-    "voyage": false
+    "voyage": true
   },
   "start": "trade_kin_names",
   "nodes": {
@@ -57,5 +57,6 @@
       "text": "Focus held through the registry reading, so the copy is complete and the managed ration shows its pattern."
     }
   },
-  "setbackNote": "Lock level drops and the registry guard changes early."
+  "setbackNote": "Lock level drops and the registry guard changes early.",
+  "promoted": "2026-12-27"
 }
