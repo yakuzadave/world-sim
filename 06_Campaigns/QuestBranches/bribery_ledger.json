@@ -1,5 +1,6 @@
 {
   "questId": "quest.bribery_ledger",
+  "id": "quest_branch.bribery_ledger",
   "status": "draft",
   "origin": "claude_draft",
   "export": {

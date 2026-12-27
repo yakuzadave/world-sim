@@ -1,10 +1,13 @@
 """Load and validate quest branch graph data files.
 
-Graphs live in corpus/06_Campaigns/QuestBranches as JSON, one per quest.
+Graphs live in corpus/06_Campaigns/QuestBranches as JSON, one per quest,
+each with its own quest_branch ID distinct from the parent quest ID.
 Each graph is draft, bespoke only, origin claude_draft, until Dave
-promotes it. Validation checks structure only: start node, branch
-outcomes, conditional kinds, reachable nodes, terminal text. Routing
-itself stays in story_router.route.
+promotes it. A promoted graph is ready with a promoted date and export
+voyage and bespoke both true, naming it for the export bundle work in
+queue item 89. Validation checks lifecycle consistency plus structure:
+start node, branch outcomes, conditional kinds, reachable nodes,
+terminal text. Routing itself stays in story_router.route.
 """
 import argparse, json
 from pathlib import Path
@@ -25,8 +28,23 @@ def validate_graph(name, graph):
     errors = []
     if graph.get("questId") != f"quest.{name}":
         errors.append(f"{name}: questId does not match file name")
-    if graph.get("status") != "draft" or graph.get("origin") != "claude_draft":
-        errors.append(f"{name}: branch graphs stay draft claude_draft until promoted")
+    if graph.get("id") != f"quest_branch.{name}":
+        errors.append(f"{name}: id does not match file name")
+    if graph.get("origin") != "claude_draft":
+        errors.append(f"{name}: origin stays claude_draft as provenance")
+    export = graph.get("export") or {}
+    if graph.get("status") == "draft":
+        if export.get("voyage") or not export.get("bespoke"):
+            errors.append(f"{name}: draft graphs are bespoke only")
+        if graph.get("promoted"):
+            errors.append(f"{name}: draft graphs carry no promoted date")
+    elif graph.get("status") == "ready":
+        if not graph.get("promoted"):
+            errors.append(f"{name}: ready graphs need a promoted date")
+        if not export.get("voyage") or not export.get("bespoke"):
+            errors.append(f"{name}: ready graphs export voyage and bespoke")
+    else:
+        errors.append(f"{name}: status must be draft or ready")
     nodes = graph.get("nodes", {})
     start = graph.get("start")
     if start not in nodes:

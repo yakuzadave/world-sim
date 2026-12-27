@@ -1,5 +1,6 @@
-import unittest
-from quest_branches import load_graphs, validate_all
+import copy, json, tempfile, unittest
+from pathlib import Path
+from quest_branches import load_graphs, validate_all, validate_graph
 from story_router import route
 
 class QuestBranchesTest(unittest.TestCase):
@@ -13,6 +14,69 @@ class QuestBranchesTest(unittest.TestCase):
             result = route(graph["nodes"], graph["start"], seed=7)
             self.assertIn(result["finalNode"], graph["nodes"], name)
             self.assertIn("text", graph["nodes"][result["finalNode"]], name)
+
+    def test_ready_graph_validates(self):
+        graph = copy.deepcopy(load_graphs()["bribery_ledger"])
+        graph["status"] = "ready"
+        graph["promoted"] = "2026-12-27"
+        graph["export"] = {"bespoke": True, "voyage": True}
+        self.assertEqual(validate_graph("bribery_ledger", graph), [])
+
+    def test_lifecycle_inconsistencies_error(self):
+        base = load_graphs()["bribery_ledger"]
+        cases = []
+        graph = copy.deepcopy(base)
+        graph["export"]["voyage"] = True
+        cases.append(graph)
+        graph = copy.deepcopy(base)
+        graph["status"] = "ready"
+        graph["export"] = {"bespoke": True, "voyage": True}
+        cases.append(graph)
+        graph = copy.deepcopy(base)
+        graph["status"] = "archived"
+        cases.append(graph)
+        graph = copy.deepcopy(base)
+        graph["id"] = "quest.bribery_ledger"
+        cases.append(graph)
+        for graph in cases:
+            self.assertTrue(validate_graph("bribery_ledger", graph))
+
+    def test_promote_graph_dry_then_real_temp_corpus(self):
+        import promote as promote_module
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            branch = root / "06_Campaigns" / "QuestBranches"
+            branch.mkdir(parents=True)
+            graph = copy.deepcopy(load_graphs()["bribery_ledger"])
+            path = branch / "bribery_ledger.json"
+            path.write_text(json.dumps(graph, indent=2) + "\n")
+            original = promote_module.CORPUS
+            promote_module.CORPUS = root
+            try:
+                dry = promote_module.promote(
+                    ["quest_branch.bribery_ledger", "quest_branch.absent"],
+                    date="2026-12-27", dry_run=True)
+                self.assertEqual(dry["missing"], ["quest_branch.absent"])
+                self.assertEqual(dry["promoted"][0]["kind"], "quest_branch")
+                self.assertFalse(dry["promoted"][0]["promoted"])
+                self.assertEqual(
+                    json.loads(path.read_text())["status"], "draft")
+                real = promote_module.promote(
+                    ["quest_branch.bribery_ledger"], date="2026-12-27")
+                self.assertTrue(real["promoted"][0]["promoted"])
+                promoted = json.loads(path.read_text())
+                self.assertEqual(promoted["status"], "ready")
+                self.assertEqual(promoted["promoted"], "2026-12-27")
+                self.assertEqual(promoted["origin"], "claude_draft")
+                self.assertTrue(promoted["export"]["voyage"])
+                self.assertTrue(promoted["export"]["bespoke"])
+                self.assertEqual(
+                    validate_graph("bribery_ledger", promoted), [])
+                again = promote_module.promote(
+                    ["quest_branch.bribery_ledger"], date="2026-12-27")
+                self.assertTrue(again["promoted"][0]["alreadyReady"])
+            finally:
+                promote_module.CORPUS = original
 
     def test_conditional_escalation(self):
         graph = load_graphs()["privilege_bypass"]

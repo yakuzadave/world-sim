@@ -1,5 +1,6 @@
 {
   "questId": "quest.succession_voices",
+  "id": "quest_branch.succession_voices",
   "status": "draft",
   "origin": "claude_draft",
   "export": {

@@ -1,5 +1,6 @@
 {
   "questId": "quest.furnace_negligence",
+  "id": "quest_branch.furnace_negligence",
   "status": "draft",
   "origin": "claude_draft",
   "export": {

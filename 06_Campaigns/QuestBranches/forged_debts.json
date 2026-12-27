@@ -1,5 +1,6 @@
 {
   "questId": "quest.forged_debts",
+  "id": "quest_branch.forged_debts",
   "status": "draft",
   "origin": "claude_draft",
   "export": {

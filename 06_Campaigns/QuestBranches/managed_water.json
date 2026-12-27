@@ -1,5 +1,6 @@
 {
   "questId": "quest.managed_water",
+  "id": "quest_branch.managed_water",
   "status": "draft",
   "origin": "claude_draft",
   "export": {
