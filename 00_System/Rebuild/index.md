@@ -267,3 +267,6 @@ AGENTS.md and the vault steward prompt, sidecar README and code and tests, Datav
 
 - Promotions 2026-12-27 Dave promoted batch three five, corpus 203 ready.
 - Quest branch graphs in export bundle done 2026-12-27 hourly run: item 89, runtime bundle carries six graphs with status, Voyage ready voyage graphs only origin and promoted stripped, draft graphs barred and named, SCHEMA_VERSION 2, export_diff graph count and draft leak drift alarm, eleven tests suite 137 passing coverage 66 of 66 lint 100 parser 246 of 246, corpus 203 ready zero errors zero warnings 118 references, export runtime 203 voyage 203 questBranches 6 and 6 barred 0 zero leaks zero drift. Next item 90 playtest transcript two quest branch path.
+- World-sim push 2026-12-27: main 9dc04f0d92e8d598e02f343426df830dcf2d2a5e, 409 files, items 83 to 89 plus eleven and batch three promotions snapshot, batched push per Dave 2026-12-27.
+
+- Release 0.3 cut 2026-12-27 Dave approved, corpus 203 ready schema version 2 graphs 6.

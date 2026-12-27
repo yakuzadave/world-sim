@@ -1,18 +1,20 @@
 ---
-id: vantarum.release_0_2
+id: vantarum.release_0_3
 type: plan
-name: Vantarum Story Engine Release 0.2
+name: Vantarum Story Engine Release 0.3
 status: ready
 known: true
-updated: 2026-12-26
+updated: 2026-12-27
 tags:
   - vantarum/release
 ---
 
-# Vantarum Story Engine 0.2
+# Vantarum Story Engine 0.3
 
-Corpus 198 objects, 193 ready, 5 draft, zero errors, zero warnings, 116 references resolved. Runtime bundle 198, Voyage export 193, barred 5, zero leaks. Suite 78 passing, coverage 62 of 62 tools, lint 100.
+Cut 2026-12-27 on Dave approval. Corpus 203 ready, zero draft, audit zero errors, 118 references. Export schema version 2, runtime 203, Voyage 203, quest branches 6 and 6, barred 0, zero leaks, zero drift. Suite 137 passing, coverage 66 of 66, lint 100, parser 246 of 246.
 
-Since 0.1: content expansion batch two draft items and abilities, agent runtime live loop on committed state, save slot UI summaries with a slot name guard, Build Queue space save slots section. No schema changes, no dependency changes, slot name guard is the only behavior break.
+Since 0.2: quality areas live derived, PLAN refresh, Build Queue space queue sync, live loop transcript, export schema stamp and drift alarm, save slot lifecycle and space actions, promotion packet, quest graph promotion tooling, model caller adapter, content batch three, quest graphs in export bundle, all held drafts promoted by Dave.
 
-Full changelog and migration notes: release-0-2-41.md. World-sim main is the primary head.
+Migration: pull world-sim main, audit, test suite, regenerate exports, export_diff zero drift. Schema version 2 adds questBranches. Rollback return to 0.2 snapshot regenerate exports.
+
+Full readiness and changelog draft: release-0-3-44.md. World-sim main primary head.
