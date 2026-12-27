@@ -23,13 +23,17 @@ class QuestBranchesTest(unittest.TestCase):
         self.assertEqual(validate_graph("bribery_ledger", graph), [])
 
     def test_lifecycle_inconsistencies_error(self):
-        base = load_graphs()["bribery_ledger"]
+        base = copy.deepcopy(load_graphs()["bribery_ledger"])
+        base["status"] = "draft"
+        base.pop("promoted", None)
+        base["export"] = {"bespoke": True, "voyage": False}
         cases = []
         graph = copy.deepcopy(base)
         graph["export"]["voyage"] = True
         cases.append(graph)
         graph = copy.deepcopy(base)
         graph["status"] = "ready"
+        graph.pop("promoted", None)
         graph["export"] = {"bespoke": True, "voyage": True}
         cases.append(graph)
         graph = copy.deepcopy(base)
@@ -48,6 +52,9 @@ class QuestBranchesTest(unittest.TestCase):
             branch = root / "06_Campaigns" / "QuestBranches"
             branch.mkdir(parents=True)
             graph = copy.deepcopy(load_graphs()["bribery_ledger"])
+            graph["status"] = "draft"
+            graph.pop("promoted", None)
+            graph["export"] = {"bespoke": True, "voyage": False}
             path = branch / "bribery_ledger.json"
             path.write_text(json.dumps(graph, indent=2) + "\n")
             original = promote_module.CORPUS

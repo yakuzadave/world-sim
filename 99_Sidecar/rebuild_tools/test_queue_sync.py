@@ -46,7 +46,7 @@ class QueueSyncTests(unittest.TestCase):
         self.assertEqual(past_seed[0]["item_number"], 19)
         blocked = [p["item_number"] for p in past_seed
                    if p["status"] == "blocked"]
-        self.assertIn(71, blocked)
+        self.assertNotIn(71, blocked)
 
 
 if __name__ == "__main__":

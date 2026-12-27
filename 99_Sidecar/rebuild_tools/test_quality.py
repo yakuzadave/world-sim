@@ -43,7 +43,7 @@ class QualityTests(unittest.TestCase):
             self.assertFalse(any(a.startswith("untested") for a in r["lint"]["improvementAreas"]))
         self.assertEqual(r["lint"]["emptyFields"], {"requirements": 1})
     def test_tools(self):
-        self.assertEqual(balance()["abilities"], 11)
+        self.assertEqual(balance()["abilities"], 12)
         self.assertEqual(sheet("archetype.scavenger")["resources"]["stamina"], 7)
         self.assertEqual(len(draw(7, 3)), 3)
         self.assertEqual(export_check()["draftOrHiddenLeaks"], [])

@@ -93,6 +93,16 @@ def _variables(node, ctx):
     }
 
 
+def prompt_variables(node, ctx):
+    """Public seam for model callers, item 86.
+
+    Same variables the loop renders its own prompts from, so a
+    model handler and the execution log hash one identical prompt.
+    Hidden facts appear as a count only.
+    """
+    return _variables(node, ctx)
+
+
 def _render_prompt(node, ctx):
     if node not in TEMPLATES:
         return None, []
