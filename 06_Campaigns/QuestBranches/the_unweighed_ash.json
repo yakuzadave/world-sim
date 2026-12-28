@@ -1,0 +1,61 @@
+{
+  "export": {
+    "bespoke": true,
+    "voyage": false
+  },
+  "id": "quest_branch.the_unweighed_ash",
+  "nodes": {
+    "clean_win": {
+      "text": "The recount holds in front of both clerks. The missing weight has a name, and Toma enters that name in the ash ledger before the Combine audit lands."
+    },
+    "costly_win": {
+      "text": "The row reweighs true, paid for with sieve gloves and a shift of labor. Sieve row prices shift, and one clerk keeps the first light tally as insurance."
+    },
+    "escalation": {
+      "text": "Bone Dust standing buys a second recount under shelter witnesses. The row was sold twice on paper, so Toma collects the difference in public and the Combine auditors arrive to a settled yard with an unsettled ledger."
+    },
+    "reweigh_row": {
+      "branches": {
+        "failure": {
+          "clock": {
+            "add": 1,
+            "name": "toxicity"
+          },
+          "next": "setback"
+        },
+        "strong_success": {
+          "next": "clean_win"
+        },
+        "success": {
+          "next": "costly_win"
+        }
+      },
+      "check": {
+        "difficulty": 12,
+        "label": "Reweigh one sieve row before both weigh clerks",
+        "modifier": 2
+      }
+    },
+    "setback": {
+      "conditionalBranches": [
+        {
+          "condition": {
+            "factionId": "faction.bone_dust_reclaimers",
+            "kind": "standing_at_least",
+            "value": 1
+          },
+          "next": "escalation"
+        },
+        {
+          "condition": null,
+          "next": "costly_win"
+        }
+      ]
+    }
+  },
+  "origin": "claude_draft",
+  "questId": "quest.the_unweighed_ash",
+  "setbackNote": "Ash shelter witnesses crowd the scale and the row tally will not settle.",
+  "start": "reweigh_row",
+  "status": "draft"
+}

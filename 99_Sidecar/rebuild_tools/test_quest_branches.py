@@ -4,10 +4,25 @@ from quest_branches import load_graphs, validate_all, validate_graph
 from story_router import route
 
 class QuestBranchesTest(unittest.TestCase):
-    def test_six_graphs_validate(self):
+    def test_seven_graphs_validate(self):
         graphs, errors = validate_all()
-        self.assertEqual(len(graphs), 6)
+        self.assertEqual(len(graphs), 7)
         self.assertEqual(errors, [])
+
+    def test_unweighed_ash_draft_bespoke_only(self):
+        graph = load_graphs()["the_unweighed_ash"]
+        self.assertEqual(graph["status"], "draft")
+        self.assertEqual(graph["origin"], "claude_draft")
+        self.assertEqual(graph["export"], {"bespoke": True, "voyage": False})
+        self.assertNotIn("promoted", graph)
+
+    def test_unweighed_ash_standing_escalation(self):
+        graph = load_graphs()["the_unweighed_ash"]
+        state = {"clocks": {"heat": 0, "toxicity": 0}, "discoveredIds": [],
+                 "standing": {"faction.bone_dust_reclaimers": 1},
+                 "resources": {}}
+        result = route(graph["nodes"], "setback", state, seed=7)
+        self.assertEqual(result["finalNode"], "escalation")
 
     def test_each_graph_routes_to_terminal(self):
         for name, graph in load_graphs().items():

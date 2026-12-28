@@ -100,12 +100,13 @@ class BundleGraphTests(unittest.TestCase):
         self.assertEqual(voyage["questBranches"], [])
         self.assertEqual(count_graphs([]), {"total": 0, "byStatus": {}})
 
-    def test_real_graphs_all_ready_and_exported(self):
+    def test_real_graphs_draft_barred_from_voyage(self):
         graphs = load_graphs()
-        self.assertEqual(len(graphs), 6)
+        self.assertEqual(len(graphs), 7)
         voyage, _ = compile_voyage([], graphs)
         self.assertEqual(len(voyage["questBranches"]), 6)
-        self.assertEqual(voyage["barredQuestBranches"], [])
+        self.assertEqual(voyage["barredQuestBranches"],
+                         ["quest_branch.the_unweighed_ash"])
 
 
 class GraphDriftTests(unittest.TestCase):
