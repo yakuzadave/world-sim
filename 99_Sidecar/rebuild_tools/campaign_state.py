@@ -7,7 +7,8 @@ def new_state(campaign_id="campaign.vantarum"):
     return {"id": campaign_id, "clocks": {"heat": 0, "toxicity": 0},
             "discoveredFactIds": [], "suspectedFactIds": [],
             "factionStanding": {}, "debts": [], "armedTriggerIds": [],
-            "cooldowns": {}, "resources": {}, "lastEventId": None,
+            "cooldowns": {}, "resources": {}, "activeQuest": None,
+            "lastEventId": None,
             "eventLog": []}
 
 def apply_event(state, event):
@@ -33,6 +34,8 @@ def apply_event(state, event):
         elif kind == "debt":
             state["debts"].append({"creditorId": delta.get("creditorId"),
                                     "amount": delta.get("amount"), "reason": delta.get("reason")})
+        elif kind == "quest":
+            state["activeQuest"] = delta.get("position")
         elif kind == "resource":
             r = delta["resource"]
             state["resources"][r] = state["resources"].get(r, 0) + delta.get("amount", 0)

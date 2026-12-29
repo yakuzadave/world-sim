@@ -43,6 +43,7 @@ def slot_summary(name, root=None):
         "resources": dict(sorted((data.get("resources") or {}).items())),
         "triggerCooldowns": dict(
             sorted((data.get("triggerCooldowns") or {}).items())),
+        "activeQuest": data.get("activeQuest"),
         "eventCount": len(events),
         "lastEventId": last_event,
         "modifiedAt": datetime.fromtimestamp(

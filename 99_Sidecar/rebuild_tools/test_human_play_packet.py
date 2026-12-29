@@ -1,0 +1,55 @@
+"""Tests for the human play packet, queue item 105."""
+import unittest
+
+from corpus_loader import by_id
+from human_play_packet import branch_lines, build_packet, hidden_truths, table_rows
+from quest_branches import load_graphs
+
+
+class HumanPlayPacketTest(unittest.TestCase):
+    def test_packet_sections_present(self):
+        text = build_packet()
+        for heading in ("## How to run it", "## Scene packet, visible only",
+                        "## Check record, fill by hand", "## Oracle table:",
+                        "## Branch graph printout, GM only",
+                        "## Event log, fill by hand", "## Feedback"):
+            self.assertIn(heading, text)
+
+    def test_draft_bespoke_frontmatter(self):
+        text = build_packet()
+        self.assertIn("status: draft", text)
+        self.assertIn("origin: claude_draft", text)
+        self.assertIn("voyage: false", text)
+
+    def test_no_hidden_truth_leaks(self):
+        objects = by_id()
+        quest = objects["quest.bribery_ledger"]
+        held = [objects[quest["locationId"]], objects[quest["clientId"]]]
+        text = build_packet()
+        for truth in hidden_truths(held):
+            self.assertNotIn(truth, text)
+        self.assertIn("count only, truth not printed", text)
+
+    def test_branch_printout_covers_all_nodes(self):
+        graph = {g["questId"]: g for g in load_graphs().values()}["quest.bribery_ledger"]
+        text = "\n".join(branch_lines(graph))
+        for node_id in graph["nodes"]:
+            self.assertIn(node_id, text)
+        self.assertIn("clock heat plus 1", text)
+
+    def test_oracle_rows_six(self):
+        rows = table_rows(by_id()["table.redmarket_rumor"])
+        self.assertEqual([r[0] for r in rows], ["1", "2", "3", "4", "5", "6"])
+
+    def test_unknown_quest_rejected(self):
+        with self.assertRaises(ValueError):
+            build_packet("quest.no_such_quest")
+
+    def test_other_quest_packet_builds(self):
+        text = build_packet("quest.forged_debts")
+        self.assertIn("quest.forged_debts", text)
+        self.assertIn("## Branch graph printout, GM only", text)
+
+
+if __name__ == "__main__":
+    unittest.main()

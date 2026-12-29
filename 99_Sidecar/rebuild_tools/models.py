@@ -36,6 +36,28 @@ class Event(BaseModel):
     repairAttempts: int = 0
     roll: dict[str, Any] | None = None
 
+class ActiveQuest(BaseModel):
+    questId: str
+    graphId: str
+    nodeId: str
+    seed: int
+    step: int = 0
+    path: list[str] = Field(default_factory=list)
+
+    @field_validator("questId")
+    @classmethod
+    def quest_prefix(cls, value):
+        if not value.startswith("quest."):
+            raise ValueError("questId needs quest prefix")
+        return value
+
+    @field_validator("graphId")
+    @classmethod
+    def graph_prefix(cls, value):
+        if not value.startswith("quest_branch."):
+            raise ValueError("graphId needs quest_branch prefix")
+        return value
+
 class CampaignState(BaseModel):
     clocks: dict[str, int] = Field(default_factory=lambda: {"heat": 0, "toxicity": 0})
     discoveredIds: list[str] = Field(default_factory=list)
@@ -44,6 +66,7 @@ class CampaignState(BaseModel):
     debts: list[dict[str, Any]] = Field(default_factory=list)
     resources: dict[str, int] = Field(default_factory=dict)
     triggerCooldowns: dict[str, int] = Field(default_factory=dict)
+    activeQuest: ActiveQuest | None = None
     eventLog: list[Event] = Field(default_factory=list)
 
 @dataclass

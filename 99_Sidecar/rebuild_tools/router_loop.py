@@ -47,7 +47,7 @@ def _slug(text):
     return "".join(ch if ch.isalnum() else "_" for ch in text).strip("_")
 
 
-def scenes_from_route(graph, routed, seed=7):
+def scenes_from_route(graph, routed, seed=7, event_suffix=None):
     """Loop scene specs from a routed branch graph.
 
     One scene per routed check, clock changes folded into that
@@ -55,6 +55,7 @@ def scenes_from_route(graph, routed, seed=7):
     router event shape this adapter does not know.
     """
     quest = _slug(graph.get("questId", "quest.unknown"))
+    suffix = f".{_slug(event_suffix)}" if event_suffix else ""
     specs = []
     pending = None
     for event in routed.get("events", []):
@@ -74,7 +75,7 @@ def scenes_from_route(graph, routed, seed=7):
                 "routerRoll": roll["roll"],
                 "routerOutcome": roll["outcome"],
                 "eventOverride": {
-                    "id": f"event.router.{quest}.{node_id}.{seed}",
+                    "id": f"event.router.{quest}.{node_id}.{seed}{suffix}",
                     "kind": "check",
                     "deltas": [],
                     "narration": f"{spec.get('label', node_id)}: "
@@ -114,7 +115,7 @@ def scenes_from_route(graph, routed, seed=7):
             "routerNode": terminal["node"],
             "routerOutcome": "terminal",
             "eventOverride": {
-                "id": f"event.router.{quest}.{terminal['node']}.{seed}",
+                "id": f"event.router.{quest}.{terminal['node']}.{seed}{suffix}",
                 "kind": "story_route_terminal",
                 "deltas": [],
                 "narration": terminal.get("text") or terminal["node"],
@@ -125,7 +126,8 @@ def scenes_from_route(graph, routed, seed=7):
 
 
 def run_router_loop(graph, seed=7, state=None, handlers=None,
-                    location_id="location.red_ledger_countinghouse"):
+                    location_id="location.red_ledger_countinghouse",
+                    event_suffix=None):
     """Route one branch graph and commit it through the live loop.
 
     Returns the route, the scene specs, and the loop result.
@@ -136,7 +138,8 @@ def run_router_loop(graph, seed=7, state=None, handlers=None,
     current = copy.deepcopy(state) if state else new_state()
     routed = route(graph["nodes"], graph["start"],
                    router_state(current), seed=seed)
-    specs = scenes_from_route(graph, routed, seed=seed)
+    specs = scenes_from_route(graph, routed, seed=seed,
+                              event_suffix=event_suffix)
     result = run_loop(scenes=specs, seed=seed, state=current,
                       handlers=handlers, location_id=location_id)
     event_ids = [spec["eventOverride"]["id"] for spec in specs]
