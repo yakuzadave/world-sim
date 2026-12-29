@@ -197,7 +197,7 @@ Queue review at item 106 completion plus Dave promotions 2026-12-28: phase 10 ex
 
 Queue review at item 115 completion: phase 11 exhausted except item 107 release 0.4 cut blocked on Dave approval, asked once, not re-asked. Corpus 213 objects 208 ready 5 draft, suite 261, coverage 77 of 77, eight branch graphs for nine quests, terminal effects preview proven but proposal unapproved, clean_win fix priced but unapproved, no human play yet. Self improvement items assigned, drafts never self promoted, blocked work waits for Dave answers.
 
-116. [ ] Content expansion batch six rubric scored. Five drafts from census gaps, bespoke only origin claude_draft, rubric scored, awaiting Dave promotion.
+116. [x] Content expansion batch six rubric scored. Done 2026-12-29 hourly run: five drafts from census gaps, skill.walk_it_off filling wounds, ability.finish_the_shift, table.brownout_spire_encounter, item.tarred_sump_boots filling feet slot, quest.the_short_ration_verse, bespoke only origin claude_draft, rubric 2.8 each accept and promotionReady, corpus 218 objects 208 ready 10 draft zero errors zero warnings 124 references, suite 261 passing, awaiting Dave promotion. Next item 117 quest chain canvas.
 117. [ ] Quest chain canvas. Chain plan steps, terminal advance, save resume points, PyJSONCanvas validated orphan free, proposal state labeled where it applies.
 118. [ ] Save slot chain summary. chainPlan and chainIndex in save slot UI summary and space payload, suspected facts count only, read back verified.
 119. [ ] Three quest chain route diversity. Terminal combinations across a three quest chain over seeds, clock and standing carry effects on later conditionals, draft report.
