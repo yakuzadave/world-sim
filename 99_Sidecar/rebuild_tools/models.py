@@ -36,6 +36,11 @@ class Event(BaseModel):
     repairAttempts: int = 0
     roll: dict[str, Any] | None = None
 
+class ChainStep(BaseModel):
+    questId: str
+    graphId: str
+    seed: int
+
 class ActiveQuest(BaseModel):
     questId: str
     graphId: str
@@ -43,6 +48,8 @@ class ActiveQuest(BaseModel):
     seed: int
     step: int = 0
     path: list[str] = Field(default_factory=list)
+    chainPlan: list[ChainStep] | None = None
+    chainIndex: int | None = None
 
     @field_validator("questId")
     @classmethod

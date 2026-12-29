@@ -1,9 +1,11 @@
 import unittest
 
 from branch_sweep import (armed_state, clock_start_state, describe_condition,
-                          face_counts, render_clock_report, render_report,
-                          sweep_all, sweep_all_clock_starts, sweep_clock_starts,
-                          sweep_graph)
+                          face_counts, face_counts_for, render_clock_report,
+                          render_report, render_sensitivity_report,
+                          sensitivity_graph, sweep_all,
+                          sweep_all_clock_starts, sweep_all_sensitivity,
+                          sweep_clock_starts, sweep_graph)
 from quest_branches import load_graphs
 
 
@@ -163,6 +165,83 @@ class ClockStartSweepTests(unittest.TestCase):
         self.assertIn("status: draft", report)
         self.assertIn("origin: claude_draft", report)
         self.assertIn("Crisis reset share is 0 in all 72 cells", report)
+        self.assertNotIn("\u2014", report)
+
+
+class SensitivitySweepTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.sweep = sweep_all_sensitivity(range(1000))
+        cls.graphs = load_graphs()
+
+    def test_eight_graphs_zero_errors_faces_sum_to_twenty(self):
+        self.assertEqual(self.sweep["graphs"], 8)
+        self.assertEqual(self.sweep["errors"], [])
+        for result in self.sweep["results"].values():
+            for data in result["options"].values():
+                self.assertEqual(sum(data["faces"].values()), 20)
+
+    def test_modifier_and_difficulty_levers_face_identical(self):
+        for result in self.sweep["results"].values():
+            self.assertEqual(
+                result["options"]["modifier_plus_1"]["faces"],
+                result["options"]["difficulty_minus_1"]["faces"])
+
+    def test_success_faces_ten_current_plus_one_plus_two(self):
+        for result in self.sweep["results"].values():
+            for option in ("current", "modifier_plus_1",
+                           "difficulty_minus_1", "shift_plus_2"):
+                self.assertEqual(
+                    result["options"][option]["faces"]["success"], 10)
+
+    def test_blocked_graphs_plus_one_and_plus_two_faces(self):
+        for name in ("forged_debts", "privilege_bypass"):
+            options = self.sweep["results"][name]["options"]
+            self.assertEqual(options["current"]["faces"],
+                             {"strong_success": 0, "success": 10,
+                              "failure": 10})
+            self.assertEqual(options["modifier_plus_1"]["faces"],
+                             {"strong_success": 1, "success": 10,
+                              "failure": 9})
+            self.assertEqual(options["shift_plus_2"]["faces"],
+                             {"strong_success": 2, "success": 10,
+                              "failure": 8})
+
+    def test_routed_baseline_clean_win_lands_under_fix(self):
+        for name in ("forged_debts", "privilege_bypass"):
+            routed = self.sweep["results"][name]["routedBaseline"]
+            self.assertGreater(routed["modifier_plus_1"]["clean_win"], 0)
+            self.assertGreater(routed["shift_plus_2"]["clean_win"],
+                               routed["modifier_plus_1"]["clean_win"])
+            for counts in routed.values():
+                self.assertEqual(sum(counts.values()), 1000)
+
+    def test_unblocked_graphs_have_no_routed_variant(self):
+        for name, result in self.sweep["results"].items():
+            if name not in ("forged_debts", "privilege_bypass"):
+                self.assertNotIn("routedBaseline", result)
+
+    def test_face_counts_for_floor_line(self):
+        self.assertEqual(face_counts_for(2, 12),
+                         {"strong_success": 1, "success": 10,
+                          "failure": 9})
+        self.assertEqual(face_counts_for(1, 12)["strong_success"], 0)
+
+    def test_sensitivity_does_not_mutate_graph(self):
+        graph = self.graphs["forged_debts"]
+        before = [node["check"]["modifier"]
+                  for node in graph["nodes"].values() if "check" in node]
+        sensitivity_graph(graph, range(10))
+        after = [node["check"]["modifier"]
+                 for node in graph["nodes"].values() if "check" in node]
+        self.assertEqual(before, after)
+
+    def test_sensitivity_report_draft_and_options(self):
+        report = render_sensitivity_report(self.sweep)
+        self.assertIn("status: draft", report)
+        self.assertIn("origin: claude_draft", report)
+        self.assertIn("Options for Dave, proposal only", report)
+        self.assertIn("face identical levers", report)
         self.assertNotIn("\u2014", report)
 
 

@@ -1,4 +1,4 @@
-"""Tests for the human play packet, queue item 105."""
+"""Tests for the human play packets, queue items 105 and 113."""
 import unittest
 
 from corpus_loader import by_id
@@ -44,6 +44,31 @@ class HumanPlayPacketTest(unittest.TestCase):
     def test_unknown_quest_rejected(self):
         with self.assertRaises(ValueError):
             build_packet("quest.no_such_quest")
+
+    def test_packet_two_cold_safe_receipt(self):
+        text = build_packet(
+            "quest.the_cold_safe_receipt", "table.redmarket_rumor",
+            packet_id="vantarum.synthesis.human_play_packet_two_53",
+            name="Human Play Packet Two", item=113,
+            received="2026-12-29",
+            focus=["Clean win edge: roll of 20, margin exactly 10."])
+        self.assertIn("id: vantarum.synthesis.human_play_packet_two_53", text)
+        self.assertIn("# Human Play Packet Two", text)
+        self.assertIn("Queue item 113", text)
+        self.assertIn("## What this packet tests", text)
+        self.assertIn("read_the_drawer", text)
+        self.assertIn("standing_at_least", text)
+        self.assertIn("clock heat plus 1", text)
+        objects = by_id()
+        quest = objects["quest.the_cold_safe_receipt"]
+        held = [quest, objects[quest["locationId"]],
+                objects[quest["clientId"]]]
+        for truth in hidden_truths(held):
+            self.assertNotIn(truth, text)
+
+    def test_unknown_table_rejected(self):
+        with self.assertRaises(ValueError):
+            build_packet(table_id="table.no_such_table")
 
     def test_other_quest_packet_builds(self):
         text = build_packet("quest.forged_debts")

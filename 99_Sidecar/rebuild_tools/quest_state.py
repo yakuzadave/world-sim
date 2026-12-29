@@ -65,6 +65,34 @@ def validate_position(position, graph=None):
         errors.append("activeQuest path must list node ids")
     elif step != len(path):
         errors.append("activeQuest step must equal path length")
+    plan = position.get("chainPlan")
+    if plan is not None:
+        index = position.get("chainIndex")
+        if not isinstance(plan, list) or len(plan) < 2:
+            errors.append("activeQuest chainPlan needs two or more steps")
+        else:
+            for entry in plan:
+                if not isinstance(entry, dict):
+                    errors.append("activeQuest chainPlan step must be an object")
+                    continue
+                eq = entry.get("questId") or ""
+                eg = entry.get("graphId") or ""
+                if not eq.startswith("quest.") or not eg.startswith(
+                        "quest_branch.") or eq[6:] != eg[13:]:
+                    errors.append("activeQuest chainPlan step ids must pair")
+                es = entry.get("seed")
+                if not isinstance(es, int) or isinstance(es, bool):
+                    errors.append("activeQuest chainPlan seed must be an integer")
+            if not isinstance(index, int) or isinstance(index, bool) \
+                    or not 0 <= index < len(plan):
+                errors.append("activeQuest chainIndex out of range")
+            elif isinstance(plan[index], dict) and (
+                    plan[index].get("questId") != quest_id
+                    or plan[index].get("graphId") != graph_id
+                    or plan[index].get("seed") != seed):
+                errors.append("activeQuest chainPlan current step mismatch")
+    elif position.get("chainIndex") is not None:
+        errors.append("activeQuest chainIndex needs a chainPlan")
     if graph is not None:
         if graph.get("questId") != quest_id:
             errors.append("activeQuest questId does not match graph")
@@ -85,14 +113,16 @@ def _apply(state, event):
     return state, result
 
 
-def _event(graph, node_id, seed, step, kind, deltas, narration):
+def _event(graph, node_id, seed, step, kind, deltas, narration,
+           chain_index=None):
     quest = _slug(graph.get("questId", "quest.unknown"))
-    return {"id": f"event.quest.{quest}.{node_id}.{seed}.{step}",
+    suffix = f".chain{chain_index + 1}" if chain_index is not None else ""
+    return {"id": f"event.quest.{quest}.{node_id}.{seed}.{step}{suffix}",
             "kind": kind, "deltas": deltas, "narration": narration,
             "visibleFactIds": [], "hiddenFactIds": []}
 
 
-def start_quest(state, graph, seed=7):
+def start_quest(state, graph, seed=7, chain_plan=None, chain_index=None):
     """Open a quest at its start node. One active quest at a time."""
     if state.get("activeQuest"):
         raise ValueError("a quest is already active: "
@@ -102,12 +132,16 @@ def start_quest(state, graph, seed=7):
     position = {"questId": graph["questId"], "graphId": graph["id"],
                 "nodeId": graph["start"], "seed": seed, "step": 0,
                 "path": []}
+    if chain_plan is not None:
+        position["chainPlan"] = copy.deepcopy(chain_plan)
+        position["chainIndex"] = chain_index
     errors = validate_position(position, graph)
     if errors:
         raise ValueError("; ".join(errors))
     event = _event(graph, graph["start"], seed, "start", "quest_start",
                    [{"kind": "quest", "position": position}],
-                   f"Quest opened at {graph['start']}.")
+                   f"Quest opened at {graph['start']}.",
+                   chain_index=chain_index)
     state, _ = _apply(state, event)
     return state
 
@@ -177,7 +211,8 @@ def advance_quest(state, graph):
         new_position = dict(position, nodeId=next_node, step=step + 1,
                             path=list(position["path"]) + [node_id])
     deltas.append({"kind": "quest", "position": new_position})
-    event = _event(graph, node_id, seed, step, kind, deltas, narration)
+    event = _event(graph, node_id, seed, step, kind, deltas, narration,
+                   chain_index=position.get("chainIndex"))
     state, result = _apply(state, event)
     record["eventId"] = event["id"]
     record["firedThresholds"] = result["firedThresholds"]
@@ -201,10 +236,18 @@ def resume_quest(state, graph):
     kind = ("check" if "check" in node else
             "conditional" if node.get("conditionalBranches")
             else "terminal")
-    return {"questId": position["questId"], "graphId": position["graphId"],
-            "nodeId": position["nodeId"], "nodeKind": kind,
-            "seed": position["seed"], "step": position["step"],
-            "path": list(position["path"])}
+    summary = {"questId": position["questId"],
+               "graphId": position["graphId"],
+               "nodeId": position["nodeId"], "nodeKind": kind,
+               "seed": position["seed"], "step": position["step"],
+               "path": list(position["path"])}
+    if position.get("chainPlan") is not None:
+        summary["chainIndex"] = position["chainIndex"]
+        summary["chainLength"] = len(position["chainPlan"])
+        summary["chainRemaining"] = [
+            dict(entry) for entry in
+            position["chainPlan"][position["chainIndex"] + 1:]]
+    return summary
 
 
 def run_to_terminal(state, graph, max_steps=10):
@@ -246,7 +289,12 @@ def slot_to_campaign(data):
     state["debts"] = copy.deepcopy(data.get("debts") or [])
     state["resources"] = dict(data.get("resources") or {})
     state["cooldowns"] = dict(data.get("triggerCooldowns") or {})
-    state["activeQuest"] = copy.deepcopy(data.get("activeQuest"))
+    active = copy.deepcopy(data.get("activeQuest"))
+    if isinstance(active, dict):
+        for field in ("chainPlan", "chainIndex"):
+            if active.get(field) is None:
+                active.pop(field, None)
+    state["activeQuest"] = active
     log = []
     for entry in data.get("eventLog") or []:
         if isinstance(entry, dict) and entry.get("sceneId"):

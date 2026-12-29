@@ -72,6 +72,32 @@ def validate(event, state=None):
                         or step != len(path):
                     errors.append({"code": "quest_step_invalid",
                                    "detail": quest_id})
+                plan = position.get("chainPlan")
+                if plan is not None:
+                    index = position.get("chainIndex")
+                    entries_ok = isinstance(plan, list) and len(plan) >= 2 and all(
+                        isinstance(e, dict)
+                        and str(e.get("questId", "")).startswith("quest.")
+                        and str(e.get("graphId", "")).startswith("quest_branch.")
+                        and e.get("questId", "")[6:] == e.get("graphId", "")[13:]
+                        and isinstance(e.get("seed"), int)
+                        and not isinstance(e.get("seed"), bool)
+                        for e in plan)
+                    if not entries_ok:
+                        errors.append({"code": "quest_chain_plan_invalid",
+                                       "detail": quest_id})
+                    elif not isinstance(index, int) or isinstance(index, bool) \
+                            or not 0 <= index < len(plan):
+                        errors.append({"code": "quest_chain_index_invalid",
+                                       "detail": quest_id})
+                    elif plan[index].get("questId") != quest_id \
+                            or plan[index].get("graphId") != graph_id \
+                            or plan[index].get("seed") != position.get("seed"):
+                        errors.append({"code": "quest_chain_current_mismatch",
+                                       "detail": quest_id})
+                elif position.get("chainIndex") is not None:
+                    errors.append({"code": "quest_chain_index_invalid",
+                                   "detail": quest_id})
         if kind == "fact" and delta.get("to") not in ("suspected", "discovered"):
             errors.append({"code": "fact_state_invalid", "detail": str(delta.get("to"))})
     return {"valid": not errors, "errors": errors, "firedThresholds": fired,
