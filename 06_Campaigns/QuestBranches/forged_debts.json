@@ -12,7 +12,7 @@
     "audit_forgery": {
       "check": {
         "label": "Audit one load bearing forgery",
-        "modifier": 2,
+        "modifier": 3,
         "difficulty": 13
       },
       "branches": {

@@ -6,7 +6,7 @@ effects:
 - Pays one Mournlight Ferry crossing without scrip changing hands.
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 faction: '[[Gravewater Kin]]'
 factionId: faction.gravewater_kin
 id: item.ferry_token
@@ -14,9 +14,10 @@ itemType: currency
 known: true
 name: Ferry Token
 origin: claude_draft
+promoted: '2026-12-29'
 rarity: common
 slot: pocket
-status: draft
+status: ready
 tags:
 - vantarum/item
 type: item

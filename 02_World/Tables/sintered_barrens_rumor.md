@@ -1,15 +1,16 @@
 ---
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 factionId: faction.bone_dust_reclaimers
 id: table.sintered_barrens_rumor
 known: true
 name: Sintered Barrens Rumor Table
 origin: claude_draft
+promoted: '2026-12-29'
 regionId: region.sintered_barrens
 rollFormula: 1d6
-status: draft
+status: ready
 tableKind: rumor
 tags:
 - vantarum/table

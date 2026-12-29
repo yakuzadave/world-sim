@@ -2,13 +2,14 @@
 id: vantarum.synthesis.human_play_packet_two_53
 type: synthesis
 name: Human Play Packet Two
-status: draft
+status: ready
+promoted: 2026-12-29
 known: true
 origin: claude_draft
 received: 2026-12-29
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 tags:
   - vantarum/synthesis
   - vantarum/playtest

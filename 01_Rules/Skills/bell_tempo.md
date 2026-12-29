@@ -3,15 +3,16 @@ attribute: attacks
 attributeId: attribute.attacks
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 id: skill.bell_tempo
 known: true
 name: Bell Tempo
 origin: claude_draft
+promoted: '2026-12-29'
 skillType: combat
 startingItems:
 - item.wage_guard_baton
-status: draft
+status: ready
 tags:
 - vantarum/skill
 - skill/combat

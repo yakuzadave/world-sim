@@ -36,6 +36,59 @@ def _forbidden_paths(value, path="$"):
     return found
 
 
+def _validate_chain(slot):
+    """Chain fields on one summary must agree with each other.
+
+    The top level chainPlan and chainIndex mirror the activeQuest
+    position. Drift between the two, a plan under two steps, an
+    index out of range, or a remaining list that does not match
+    the plan tail all reject the payload before any space write.
+    """
+    name = slot.get("name")
+    plan = slot.get("chainPlan")
+    index = slot.get("chainIndex")
+    active = slot.get("activeQuest") or {}
+    if plan is None:
+        if index is not None or slot.get("chainLength", 0) != 0 \
+                or slot.get("chainRemaining"):
+            raise ValueError(
+                f"slot {name} chain fields without a chainPlan")
+        if active.get("chainPlan") is not None:
+            raise ValueError(
+                f"slot {name} chainPlan missing from summary")
+        return
+    if not isinstance(plan, list) or len(plan) < 2:
+        raise ValueError(
+            f"slot {name} chainPlan needs two or more steps")
+    for entry in plan:
+        if not isinstance(entry, dict) \
+                or not str(entry.get("questId", "")).startswith(
+                    "quest.") \
+                or entry.get("graphId") != "quest_branch." + str(
+                    entry.get("questId", ""))[len("quest."):] \
+                or not isinstance(entry.get("seed"), int) \
+                or isinstance(entry.get("seed"), bool):
+            raise ValueError(
+                f"slot {name} chainPlan step malformed")
+    if not isinstance(index, int) or isinstance(index, bool) \
+            or not 0 <= index < len(plan):
+        raise ValueError(f"slot {name} chainIndex out of range")
+    if slot.get("chainLength") != len(plan):
+        raise ValueError(f"slot {name} chainLength mismatch")
+    remaining = [entry["questId"] for entry in plan[index + 1:]]
+    if slot.get("chainRemaining") != remaining:
+        raise ValueError(f"slot {name} chainRemaining mismatch")
+    if active.get("chainPlan") != plan \
+            or active.get("chainIndex") != index:
+        raise ValueError(
+            f"slot {name} chain fields drift from activeQuest")
+    current = plan[index]
+    if active.get("questId") != current["questId"] \
+            or active.get("graphId") != current["graphId"]:
+        raise ValueError(
+            f"slot {name} chainPlan current step mismatch")
+
+
 def validate_space_payload(payload):
     """Return the set_save_slots argument shape, or raise ValueError."""
     if not isinstance(payload, dict):
@@ -63,6 +116,7 @@ def validate_space_payload(payload):
                 or count < 0:
             raise ValueError(
                 f"slot {name} suspectedCount must be a count only")
+        _validate_chain(slot)
         names.append(name)
     if len(names) != len(set(names)):
         raise ValueError("duplicate slot names in space payload")
@@ -125,8 +179,8 @@ def verify_readback(state, expected):
     """Check a get_state read back against the payload just written.
 
     Accepts the space get_state shape (save_slots, save_slot_count,
-    save_slot_errors) or a plain payload shape. Names, count, and
-    per slot suspectedCount must match, and no suspected or hidden
+    save_slot_errors) or a plain payload shape. Names, count, per
+    slot suspectedCount, and chain summary must match, and no suspected or hidden
     fact IDs may appear anywhere in the slot summaries.
     """
     expected = validate_space_payload(expected)
@@ -159,6 +213,12 @@ def verify_readback(state, expected):
                 f"slot {name} suspectedCount "
                 f"{read[name].get('suspectedCount')} does not match "
                 f"{slot['suspectedCount']}")
+        elif any(read[name].get(field) != slot.get(field)
+                 for field in ("chainPlan", "chainIndex",
+                               "chainLength", "chainRemaining")):
+            problems.append(
+                f"slot {name} chain summary does not match "
+                f"read back")
     extra = sorted(set(read) - {s["name"] for s in expected["slots"]})
     if extra:
         problems.append("unexpected slots in read back: "

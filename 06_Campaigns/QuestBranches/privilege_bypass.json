@@ -12,7 +12,7 @@
     "walk_service_crawl": {
       "check": {
         "label": "Walk service crawl with soft glove token",
-        "modifier": 2,
+        "modifier": 3,
         "difficulty": 13
       },
       "branches": {

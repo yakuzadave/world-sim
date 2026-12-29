@@ -569,6 +569,266 @@ def render_sensitivity_report(sweep):
     return "\n".join(lines)
 
 
+# Three quest chain, queue item 119. The chain is chosen so each
+# carry kind has a reader later in the chain: bribery_ledger failure
+# raises heat into privilege_bypass, whose setback reads heat at
+# least 3, and Guild of Stamped Mercy standing present at the start
+# must survive two quests to arm forged_debts. Clock carry is
+# endogenous, the branch itself moves the clock. Standing and fact
+# carry are exogenous today: branches commit clock deltas only, and
+# terminal standing or fact effects stay the item 97 proposal until
+# Dave approves them, so this sweep arms them at the start and
+# asserts they arrive unchanged.
+CHAIN_GRAPHS = ("bribery_ledger", "privilege_bypass", "forged_debts")
+CHAIN_SCENARIOS = ("baseline", "clock_carry", "standing_carry",
+                   "all_armed")
+
+
+def chain_scenario_state(label):
+    """Start state for one chain scenario, fresh copy each call."""
+    if label not in CHAIN_SCENARIOS:
+        raise ValueError(f"unknown chain scenario: {label}")
+    state = {"clocks": {"heat": 1, "toxicity": 0},
+             "discoveredIds": [], "standing": {}, "resources": {}}
+    if label in ("clock_carry", "all_armed"):
+        state["clocks"]["heat"] = 2
+    if label in ("standing_carry", "all_armed"):
+        state["standing"]["faction.guild_of_stamped_mercy"] = 1
+    if label == "all_armed":
+        state["discoveredIds"].append("fact.kel_the_unsigned")
+    return state
+
+
+def _route_one(graph, state, seed):
+    routed = route(graph["nodes"], graph["start"], state, seed=seed)
+    outcome = routed["path"][0]["via"] if routed["path"] else None
+    return routed["finalNode"], outcome, routed["state"]
+
+
+def sweep_chain(seeds=range(10000), graphs=None, chain=CHAIN_GRAPHS):
+    """Terminal combinations across a three quest chain over seeds.
+
+    Each base seed routes the chain in order on one carried state,
+    quest seeds offset by position so the three checks do not share
+    a roll sequence. Four scenarios isolate the carry kinds against
+    baseline. Isolated controls route the second and third graphs
+    alone from baseline state at their chain seed offsets, so a
+    chained escalation can be told apart from one the graph would
+    reach on its own.
+    """
+    seeds = list(seeds)
+    if len(chain) != 3:
+        raise ValueError("a chain sweep needs exactly three graphs")
+    if graphs is None:
+        graphs, errors = validate_all()
+    else:
+        errors = []
+    for name in chain:
+        if name not in graphs:
+            raise ValueError(f"unknown chain graph: {name}")
+    scenarios = {}
+    for label in CHAIN_SCENARIOS:
+        combos = Counter()
+        per_quest = [Counter() for _ in chain]
+        final_heat = Counter()
+        metrics = Counter()
+        standing_preserved = True
+        facts_preserved = True
+        for seed in seeds:
+            start = chain_scenario_state(label)
+            state = copy.deepcopy(start)
+            terms = []
+            outcomes = []
+            for index, name in enumerate(chain):
+                term, outcome, state = _route_one(
+                    graphs[name], state, seed + index * 10000)
+                terms.append(term)
+                outcomes.append(outcome)
+                per_quest[index][term] += 1
+            combos[" / ".join(terms)] += 1
+            final_heat[state["clocks"]["heat"]] += 1
+            standing_preserved = standing_preserved and (
+                state["standing"] == start["standing"])
+            facts_preserved = facts_preserved and (
+                state["discoveredIds"] == start["discoveredIds"])
+            if outcomes[0] == "failure":
+                metrics["firstQuestFailures"] += 1
+            if terms[1] == "escalation":
+                key = ("secondEscalationAfterFirstFailure"
+                       if outcomes[0] == "failure"
+                       else "secondEscalationWithoutFirstFailure")
+                metrics[key] += 1
+            if terms[2] == "escalation":
+                metrics["thirdEscalation"] += 1
+        scenarios[label] = {
+            "start": chain_scenario_state(label),
+            "distinctCombinations": len(combos),
+            "combinations": dict(sorted(combos.items())),
+            "perQuest": [
+                {"graph": name,
+                 "counts": {t: per_quest[i].get(t, 0)
+                            for t in terminals(graphs[name])}}
+                for i, name in enumerate(chain)],
+            "finalHeat": {str(k): final_heat[k]
+                          for k in sorted(final_heat)},
+            "metrics": {key: metrics.get(key, 0) for key in (
+                "firstQuestFailures",
+                "secondEscalationAfterFirstFailure",
+                "secondEscalationWithoutFirstFailure",
+                "thirdEscalation")},
+            "standingPreserved": standing_preserved,
+            "factsPreserved": facts_preserved,
+        }
+    controls = {}
+    for label, index in (("secondAloneBaseline", 1),
+                         ("thirdAloneBaseline", 2)):
+        counts = Counter()
+        for seed in seeds:
+            term, _outcome, _state = _route_one(
+                graphs[chain[index]],
+                chain_scenario_state("baseline"),
+                seed + index * 10000)
+            counts[term] += 1
+        controls[label] = {
+            "graph": chain[index],
+            "counts": {t: counts.get(t, 0)
+                       for t in terminals(graphs[chain[index]])}}
+    return {"chain": list(chain), "seeds": len(seeds),
+            "errors": errors, "scenarios": scenarios,
+            "controls": controls}
+
+
+def render_chain_report(sweep):
+    seeds = sweep["seeds"]
+    base = sweep["scenarios"]["baseline"]
+    clock = sweep["scenarios"]["clock_carry"]
+    standing = sweep["scenarios"]["standing_carry"]
+    armed = sweep["scenarios"]["all_armed"]
+    second_alone = sweep["controls"]["secondAloneBaseline"]["counts"]
+    lines = [
+        "-" * 3,
+        "id: vantarum.synthesis.three_quest_chain_diversity",
+        "type: synthesis",
+        "name: Three Quest Chain Route Diversity",
+        "status: draft",
+        "known: true",
+        "origin: claude_draft",
+        "export:",
+        "  bespoke: true",
+        "  voyage: false",
+        "received: 2026-12-29",
+        "tags:",
+        "  - vantarum/synthesis",
+        "-" * 3,
+        "",
+        "# Three Quest Chain Route Diversity",
+        "",
+        "Queue item 119, 2026-12-29. Draft, bespoke only, origin "
+        "claude_draft, awaiting Dave promotion. Generated by "
+        "tools/branch_sweep.py, regenerate rather than hand edit.",
+        "",
+        f"Method: the chain {' then '.join(sweep['chain'])} routed "
+        f"in order on one carried state over base seeds 0 to "
+        f"{seeds - 1}, quest seeds offset by position so the three "
+        "checks do not share a roll sequence. Four start scenarios "
+        "isolate the carry kinds. Baseline is heat 1, no standing, "
+        "no facts. Clock carry starts heat at 2. Standing carry "
+        "adds Guild of Stamped Mercy standing 1, which forged_debts "
+        "reads two quests later. All armed adds heat 2, that "
+        "standing, and fact.kel_the_unsigned discovered, which "
+        "bribery_ledger reads. Terminal combinations are counted "
+        "against the 27 a three terminal graph set allows.",
+        "",
+    ]
+    for label in CHAIN_SCENARIOS:
+        result = sweep["scenarios"][label]
+        lines.append(f"## {label}")
+        lines.append("")
+        lines.append(
+            f"Distinct combinations observed: "
+            f"{result['distinctCombinations']} of 27.")
+        for quest in result["perQuest"]:
+            counts = ", ".join(f"{t} {n}"
+                               for t, n in quest["counts"].items())
+            lines.append(f"{quest['graph']} terminals of {seeds}: "
+                         f"{counts}.")
+        heat = ", ".join(f"heat {k} {n}"
+                         for k, n in result["finalHeat"].items())
+        lines.append(f"Final heat of {seeds}: {heat}.")
+        metrics = result["metrics"]
+        lines.append(
+            f"First quest failures {metrics['firstQuestFailures']}. "
+            "Second quest escalation after a first quest failure "
+            f"{metrics['secondEscalationAfterFirstFailure']}, "
+            "without one "
+            f"{metrics['secondEscalationWithoutFirstFailure']}. "
+            f"Third quest escalation {metrics['thirdEscalation']}.")
+        lines.append("")
+    lines += [
+        "## Findings",
+        "",
+        f"Baseline reaches {base['distinctCombinations']} of 27 "
+        "combinations. Bribery ledger escalation is 0 because its "
+        "fact gate is undiscovered and forged debts escalation is "
+        "0 because its standing gate is unmet, so failure folds "
+        "into costly_win at both ends of the chain. The middle "
+        "quest is where the chain itself creates diversity: "
+        f"privilege bypass escalation lands "
+        f"{base['metrics']['secondEscalationAfterFirstFailure']} "
+        "times, every one after a bribery ledger failure raised "
+        "heat from 1 to 2 so the privilege failure advance "
+        "reached its heat at least 3 line, and "
+        f"{base['metrics']['secondEscalationWithoutFirstFailure']} "
+        "times without one. Alone from the same baseline state "
+        f"privilege bypass escalation is "
+        f"{second_alone.get('escalation', 0)} of {seeds}, because "
+        "its own failure advance only reaches heat 2. That "
+        "escalation is a chain product, not a graph property.",
+        "",
+        f"Clock carry widens the set to "
+        f"{clock['distinctCombinations']} combinations. Starting "
+        "heat at 2 means privilege bypass failure reaches heat 3 "
+        "with or without a bribery failure ahead of it, so its "
+        f"escalation rises to "
+        f"{clock['metrics']['secondEscalationAfterFirstFailure'] + clock['metrics']['secondEscalationWithoutFirstFailure']} "
+        f"of {seeds}, the added "
+        f"{clock['metrics']['secondEscalationWithoutFirstFailure']} "
+        "all without a first quest failure. One point of carried "
+        "heat is worth the full failure share of the middle "
+        "quest, and final heat shifts up by exactly that point "
+        "across the whole distribution.",
+        "",
+        f"Standing carry widens the set to "
+        f"{standing['distinctCombinations']} combinations. Guild "
+        "standing 1 present at the start survives two quests "
+        "unchanged, asserted in every routed chain, and arms "
+        f"forged debts escalation "
+        f"{standing['metrics']['thirdEscalation']} times against "
+        f"{base['metrics']['thirdEscalation']} in baseline. "
+        "Nothing in the first two quests moves that standing "
+        "today. Branches commit clock deltas only, so standing "
+        "and fact carry are exogenous, present at the start or "
+        "not at all, until the item 97 terminal effects proposal "
+        "is approved and a terminal can earn or spend standing "
+        "for a later quest. Clock carry is the only endogenous "
+        "carry in the chain.",
+        "",
+        f"All armed reaches {armed['distinctCombinations']} of 27 "
+        "combinations, the full set. Every terminal of every "
+        "quest appears, including clean_win three times over. "
+        "Diversity across a session is gated by state carried "
+        "in, not by the dice: the same seeds produce "
+        f"{base['distinctCombinations']} combinations in baseline "
+        f"and {armed['distinctCombinations']} armed. Balance "
+        "note, proposal only: if session variety should grow as "
+        "a chain runs rather than being set at its start, the "
+        "lever is approving terminal effects so early endings "
+        "arm later conditionals. No corpus change in this item.",
+        "",
+    ]
+    return "\n".join(lines)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seeds", type=int, default=1000)
@@ -582,7 +842,27 @@ def main():
                     help="modifier and difficulty options per graph")
     ap.add_argument("--sensitivity-report", default=None,
                     help="write the draft sensitivity report to this path")
+    ap.add_argument("--chain", action="store_true",
+                    help="three quest chain terminal combinations")
+    ap.add_argument("--chain-report", default=None,
+                    help="write the draft chain report to this path")
     args = ap.parse_args()
+    if args.chain or args.chain_report:
+        sweep = sweep_chain(range(args.seeds))
+        if args.chain_report:
+            Path(args.chain_report).write_text(
+                render_chain_report(sweep))
+        summary = {label: {
+            "distinctCombinations": r["distinctCombinations"],
+            "perQuest": r["perQuest"], "metrics": r["metrics"],
+            "finalHeat": r["finalHeat"]}
+            for label, r in sweep["scenarios"].items()}
+        print(json.dumps({"chain": sweep["chain"],
+                          "seeds": sweep["seeds"],
+                          "errors": sweep["errors"],
+                          "summary": summary,
+                          "controls": sweep["controls"]}, indent=2))
+        raise SystemExit(1 if sweep["errors"] else 0)
     if args.sensitivity or args.sensitivity_report:
         sweep = sweep_all_sensitivity(range(args.seeds))
         if args.sensitivity_report:

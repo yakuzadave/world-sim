@@ -1,10 +1,12 @@
 import unittest
 
-from branch_sweep import (armed_state, clock_start_state, describe_condition,
-                          face_counts, face_counts_for, render_clock_report,
-                          render_report, render_sensitivity_report,
-                          sensitivity_graph, sweep_all,
-                          sweep_all_clock_starts, sweep_all_sensitivity,
+from branch_sweep import (armed_state, chain_scenario_state,
+                          clock_start_state, describe_condition,
+                          face_counts, face_counts_for, render_chain_report,
+                          render_clock_report, render_report,
+                          render_sensitivity_report, sensitivity_graph,
+                          sweep_all, sweep_all_clock_starts,
+                          sweep_all_sensitivity, sweep_chain,
                           sweep_clock_starts, sweep_graph)
 from quest_branches import load_graphs
 
@@ -26,12 +28,12 @@ class BranchSweepTests(unittest.TestCase):
         for graph in self.graphs.values():
             self.assertEqual(sum(face_counts(graph).values()), 20)
 
-    def test_clean_win_unreachable_in_two_graphs_both_states(self):
+    def test_clean_win_reachable_in_formerly_blocked_graphs(self):
         for name in ("forged_debts", "privilege_bypass"):
             result = self.sweep["results"][name]
-            self.assertEqual(result["faces"].get("strong_success", 0), 0)
-            self.assertIn("clean_win", result["baseline"]["unreached"])
-            self.assertIn("clean_win", result["armed"]["unreached"])
+            self.assertEqual(result["faces"].get("strong_success", 0), 1)
+            self.assertNotIn("clean_win", result["baseline"]["unreached"])
+            self.assertNotIn("clean_win", result["armed"]["unreached"])
 
     def test_escalation_baseline_only_privilege_bypass(self):
         for name, result in self.sweep["results"].items():
@@ -198,23 +200,18 @@ class SensitivitySweepTests(unittest.TestCase):
         for name in ("forged_debts", "privilege_bypass"):
             options = self.sweep["results"][name]["options"]
             self.assertEqual(options["current"]["faces"],
-                             {"strong_success": 0, "success": 10,
-                              "failure": 10})
-            self.assertEqual(options["modifier_plus_1"]["faces"],
                              {"strong_success": 1, "success": 10,
                               "failure": 9})
-            self.assertEqual(options["shift_plus_2"]["faces"],
+            self.assertEqual(options["modifier_plus_1"]["faces"],
                              {"strong_success": 2, "success": 10,
                               "failure": 8})
+            self.assertEqual(options["shift_plus_2"]["faces"],
+                             {"strong_success": 3, "success": 10,
+                              "failure": 7})
 
-    def test_routed_baseline_clean_win_lands_under_fix(self):
-        for name in ("forged_debts", "privilege_bypass"):
-            routed = self.sweep["results"][name]["routedBaseline"]
-            self.assertGreater(routed["modifier_plus_1"]["clean_win"], 0)
-            self.assertGreater(routed["shift_plus_2"]["clean_win"],
-                               routed["modifier_plus_1"]["clean_win"])
-            for counts in routed.values():
-                self.assertEqual(sum(counts.values()), 1000)
+    def test_no_graph_remains_blocked_after_modifier_fix(self):
+        for result in self.sweep["results"].values():
+            self.assertNotIn("routedBaseline", result)
 
     def test_unblocked_graphs_have_no_routed_variant(self):
         for name, result in self.sweep["results"].items():
@@ -242,6 +239,82 @@ class SensitivitySweepTests(unittest.TestCase):
         self.assertIn("origin: claude_draft", report)
         self.assertIn("Options for Dave, proposal only", report)
         self.assertIn("face identical levers", report)
+        self.assertNotIn("\u2014", report)
+
+    def test_chain_counts_sum_to_seeds(self):
+        sweep = sweep_chain(range(200), graphs=self.graphs)
+        self.assertEqual(sweep["chain"], ["bribery_ledger",
+                                          "privilege_bypass",
+                                          "forged_debts"])
+        for result in sweep["scenarios"].values():
+            self.assertEqual(sum(result["combinations"].values()), 200)
+            self.assertEqual(result["distinctCombinations"],
+                             len(result["combinations"]))
+            self.assertLessEqual(result["distinctCombinations"], 27)
+            for quest in result["perQuest"]:
+                self.assertEqual(sum(quest["counts"].values()), 200)
+            self.assertTrue(result["standingPreserved"])
+            self.assertTrue(result["factsPreserved"])
+
+    def test_chain_clock_carry_creates_middle_escalation(self):
+        sweep = sweep_chain(range(1000), graphs=self.graphs)
+        base = sweep["scenarios"]["baseline"]
+        clock = sweep["scenarios"]["clock_carry"]
+        # Alone at heat 1 the middle graph never escalates. In the
+        # chain it escalates only after a first quest failure, and
+        # one carried heat point frees it from that dependency.
+        self.assertEqual(
+            sweep["controls"]["secondAloneBaseline"]["counts"]
+            ["escalation"], 0)
+        self.assertGreater(
+            base["metrics"]["secondEscalationAfterFirstFailure"], 0)
+        self.assertEqual(
+            base["metrics"]["secondEscalationWithoutFirstFailure"], 0)
+        self.assertGreater(
+            clock["metrics"]["secondEscalationWithoutFirstFailure"], 0)
+        self.assertGreater(clock["distinctCombinations"],
+                           base["distinctCombinations"])
+
+    def test_chain_standing_carry_arms_third_quest(self):
+        sweep = sweep_chain(range(1000), graphs=self.graphs)
+        base = sweep["scenarios"]["baseline"]
+        standing = sweep["scenarios"]["standing_carry"]
+        armed = sweep["scenarios"]["all_armed"]
+        self.assertEqual(base["metrics"]["thirdEscalation"], 0)
+        self.assertGreater(standing["metrics"]["thirdEscalation"], 0)
+        self.assertGreater(standing["distinctCombinations"],
+                           base["distinctCombinations"])
+        # Armed, every terminal of every quest appears.
+        for quest in armed["perQuest"]:
+            for count in quest["counts"].values():
+                self.assertGreater(count, 0)
+        self.assertGreater(armed["distinctCombinations"],
+                           standing["distinctCombinations"])
+
+    def test_chain_scenario_state_is_fresh_and_validated(self):
+        state = chain_scenario_state("all_armed")
+        state["clocks"]["heat"] = 9
+        self.assertEqual(
+            chain_scenario_state("all_armed")["clocks"]["heat"], 2)
+        with self.assertRaises(ValueError):
+            chain_scenario_state("nope")
+        with self.assertRaises(ValueError):
+            sweep_chain(range(2), graphs=self.graphs,
+                        chain=("bribery_ledger", "forged_debts"))
+        with self.assertRaises(ValueError):
+            sweep_chain(range(2), graphs=self.graphs,
+                        chain=("bribery_ledger", "privilege_bypass",
+                               "nope"))
+
+    def test_chain_report_draft_and_carry_findings(self):
+        sweep = sweep_chain(range(1000), graphs=self.graphs)
+        report = render_chain_report(sweep)
+        self.assertIn("status: draft", report)
+        self.assertIn("origin: claude_draft", report)
+        self.assertIn("bribery_ledger then privilege_bypass then "
+                      "forged_debts", report)
+        self.assertIn("chain product, not a graph property", report)
+        self.assertIn("only endogenous", report)
         self.assertNotIn("\u2014", report)
 
 

@@ -11,9 +11,38 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+import copy
+
 import save_slots
 
 valid_slot_name = save_slots.valid_slot_name
+
+
+def chain_summary(active_quest):
+    """Quest chain fields for a slot summary, queue item 118.
+
+    No chain reads as plan and index null, length zero, remaining
+    empty, so old slots and single quests keep one shape. A chain
+    position is validated before it surfaces: a malformed plan
+    raises instead of reaching the space payload.
+    """
+    empty = {"chainPlan": None, "chainIndex": None,
+             "chainLength": 0, "chainRemaining": []}
+    if not active_quest or active_quest.get("chainPlan") is None:
+        if active_quest and active_quest.get("chainIndex") is not None:
+            raise ValueError(
+                "activeQuest chainIndex needs a chainPlan")
+        return empty
+    from quest_state import validate_position
+    errors = validate_position(active_quest)
+    if errors:
+        raise ValueError("; ".join(errors))
+    plan = copy.deepcopy(active_quest["chainPlan"])
+    index = active_quest["chainIndex"]
+    return {"chainPlan": plan, "chainIndex": index,
+            "chainLength": len(plan),
+            "chainRemaining": [entry["questId"]
+                               for entry in plan[index + 1:]]}
 
 
 def slot_summary(name, root=None):
@@ -44,6 +73,7 @@ def slot_summary(name, root=None):
         "triggerCooldowns": dict(
             sorted((data.get("triggerCooldowns") or {}).items())),
         "activeQuest": data.get("activeQuest"),
+        **chain_summary(data.get("activeQuest")),
         "eventCount": len(events),
         "lastEventId": last_event,
         "modifiedAt": datetime.fromtimestamp(
