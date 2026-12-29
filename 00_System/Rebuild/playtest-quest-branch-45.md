@@ -2,13 +2,14 @@
 id: vantarum.synthesis.playtest_quest_branch_45
 type: synthesis
 name: Quest Branch Playtest Transcript
-status: draft
+status: ready
+promoted: 2026-12-28
 known: true
 origin: claude_draft
 received: 2026-12-27
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 tags:
   - vantarum/synthesis
   - vantarum/playtest

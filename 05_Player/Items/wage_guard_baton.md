@@ -6,7 +6,7 @@ effects:
 - Moves a body off a line without a wound worth billing, stamina first.
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 faction: '[[Helix Furnace Combine]]'
 factionId: faction.helix_furnace_combine
 id: item.wage_guard_baton
@@ -14,9 +14,10 @@ itemType: weapon
 known: true
 name: Wage Guard Baton
 origin: claude_draft
+promoted: '2026-12-28'
 rarity: uncommon
 slot: hand
-status: draft
+status: ready
 tags:
 - vantarum/item
 type: item

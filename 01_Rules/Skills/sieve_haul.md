@@ -3,15 +3,16 @@ attribute: strength
 attributeId: attribute.strength
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 id: skill.sieve_haul
 known: true
 name: Sieve Haul
 origin: claude_draft
+promoted: '2026-12-28'
 skillType: utility
 startingItems:
 - item.ash_sieve_gloves
-status: draft
+status: ready
 tags:
 - vantarum/skill
 - skill/utility

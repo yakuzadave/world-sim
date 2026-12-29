@@ -5,21 +5,24 @@ conditions:
 cooldown: 2
 cooldownScenes: 2
 costs:
-- stamina spent in plain sight, and the foreman marks you as the one who can be asked again
-description: Put a shoulder into the work and move what two hands could not, once, while the crew watches the line hold.
+- stamina spent in plain sight, and the foreman marks you as the one who can be asked
+  again
+description: Put a shoulder into the work and move what two hands could not, once,
+  while the crew watches the line hold.
 effectKind: traversal
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 id: ability.set_your_shoulder
 known: true
 name: Set Your Shoulder
 origin: claude_draft
 prerequisites:
 - skill.sieve_haul
+promoted: '2026-12-28'
 requirements:
 - skill.sieve_haul
-status: draft
+status: ready
 tags:
 - vantarum/ability
 target: self

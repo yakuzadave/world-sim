@@ -4,9 +4,9 @@ from quest_branches import load_graphs, validate_all, validate_graph
 from story_router import route
 
 class QuestBranchesTest(unittest.TestCase):
-    def test_seven_graphs_validate(self):
+    def test_eight_graphs_validate(self):
         graphs, errors = validate_all()
-        self.assertEqual(len(graphs), 7)
+        self.assertEqual(len(graphs), 8)
         self.assertEqual(errors, [])
 
     def test_unweighed_ash_draft_bespoke_only(self):
@@ -23,6 +23,28 @@ class QuestBranchesTest(unittest.TestCase):
                  "resources": {}}
         result = route(graph["nodes"], "setback", state, seed=7)
         self.assertEqual(result["finalNode"], "escalation")
+
+    def test_cold_safe_receipt_draft_bespoke_only(self):
+        graph = load_graphs()["the_cold_safe_receipt"]
+        self.assertEqual(graph["status"], "draft")
+        self.assertEqual(graph["origin"], "claude_draft")
+        self.assertEqual(graph["export"], {"bespoke": True, "voyage": False})
+        self.assertNotIn("promoted", graph)
+        check = graph["nodes"][graph["start"]]["check"]
+        # Modifier 2 against difficulty 12 keeps clean_win reachable
+        # on a roll of 20, margin exactly 10, unlike item 94 graphs.
+        self.assertEqual(20 + check["modifier"] - check["difficulty"], 10)
+
+    def test_cold_safe_receipt_standing_escalation(self):
+        graph = load_graphs()["the_cold_safe_receipt"]
+        state = {"clocks": {"heat": 0, "toxicity": 0}, "discoveredIds": [],
+                 "standing": {"faction.white_tile_houses": 1},
+                 "resources": {}}
+        result = route(graph["nodes"], "setback", state, seed=7)
+        self.assertEqual(result["finalNode"], "escalation")
+        state["standing"] = {}
+        result = route(graph["nodes"], "setback", state, seed=7)
+        self.assertEqual(result["finalNode"], "costly_win")
 
     def test_each_graph_routes_to_terminal(self):
         for name, graph in load_graphs().items():

@@ -2,13 +2,14 @@
 id: vantarum.synthesis.playtest_live_loop_42
 type: synthesis
 name: Live Loop Playtest Transcript
-status: draft
+status: ready
+promoted: 2026-12-28
 known: true
 origin: claude_draft
 received: 2026-12-26
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 tags:
   - vantarum/synthesis
   - vantarum/playtest

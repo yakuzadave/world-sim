@@ -1,7 +1,9 @@
 import unittest
 
-from branch_sweep import (armed_state, describe_condition, face_counts,
-                          render_report, sweep_all, sweep_graph)
+from branch_sweep import (armed_state, clock_start_state, describe_condition,
+                          face_counts, render_clock_report, render_report,
+                          sweep_all, sweep_all_clock_starts, sweep_clock_starts,
+                          sweep_graph)
 from quest_branches import load_graphs
 
 
@@ -11,8 +13,8 @@ class BranchSweepTests(unittest.TestCase):
         cls.sweep = sweep_all(range(1000))
         cls.graphs = load_graphs()
 
-    def test_seven_graphs_zero_errors_counts_sum_to_seeds(self):
-        self.assertEqual(self.sweep["graphs"], 7)
+    def test_eight_graphs_zero_errors_counts_sum_to_seeds(self):
+        self.assertEqual(self.sweep["graphs"], 8)
         self.assertEqual(self.sweep["errors"], [])
         for result in self.sweep["results"].values():
             for label in ("baseline", "armed"):
@@ -81,6 +83,87 @@ class BranchSweepTests(unittest.TestCase):
         result = sweep_graph(self.graphs["bribery_ledger"], range(10))
         self.assertEqual(result["seeds"], 10)
         self.assertEqual(sum(result["baseline"]["counts"].values()), 10)
+
+
+class ClockStartSweepTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.sweep = sweep_all_clock_starts(range(1000))
+        cls.graphs = load_graphs()
+
+    def test_nine_cells_per_graph_counts_sum_to_seeds(self):
+        self.assertEqual(self.sweep["graphs"], 8)
+        self.assertEqual(self.sweep["errors"], [])
+        for result in self.sweep["results"].values():
+            self.assertEqual(len(result["cells"]), 9)
+            for cell in result["cells"].values():
+                self.assertEqual(sum(cell["counts"].values()), 1000)
+                self.assertEqual(sum(cell["finalClocks"].values()), 1000)
+
+    def test_crisis_share_zero_every_cell(self):
+        for result in self.sweep["results"].values():
+            for cell in result["cells"].values():
+                self.assertEqual(cell["crisisResets"], 0)
+                self.assertEqual(cell["crisisShare"], 0)
+                self.assertEqual(cell["thresholdsFired"], {})
+
+    def test_clock_conditional_graphs_arm_on_own_clock_only(self):
+        furnace = self.sweep["results"]["furnace_negligence"]["cells"]
+        for cell in furnace.values():
+            if cell["toxicity"] >= 3:
+                self.assertEqual(cell["counts"]["escalation"],
+                                 cell["clockAdvances"])
+                self.assertGreater(cell["counts"]["escalation"], 0)
+            else:
+                self.assertEqual(cell["counts"]["escalation"], 0)
+        privilege = self.sweep["results"]["privilege_bypass"]["cells"]
+        for cell in privilege.values():
+            if cell["heat"] >= 3:
+                self.assertEqual(cell["counts"]["escalation"],
+                                 cell["clockAdvances"])
+                self.assertGreater(cell["counts"]["escalation"], 0)
+            else:
+                self.assertEqual(cell["counts"]["escalation"], 0)
+
+    def test_other_five_graphs_escalation_zero_all_starts(self):
+        for name, result in self.sweep["results"].items():
+            if name in ("furnace_negligence", "privilege_bypass"):
+                continue
+            for cell in result["cells"].values():
+                self.assertEqual(cell["counts"]["escalation"], 0)
+                self.assertGreater(cell["clockAdvances"], 0)
+
+    def test_start_three_and_six_identical_terminals(self):
+        for result in self.sweep["results"].values():
+            cells = result["cells"]
+            self.assertEqual(cells["heat3_toxicity3"]["counts"],
+                             cells["heat6_toxicity6"]["counts"])
+
+    def test_crisis_counter_fires_at_start_nine(self):
+        result = sweep_clock_starts(self.graphs["privilege_bypass"],
+                                    range(1000), starts=(9,))
+        cell = result["cells"]["heat9_toxicity9"]
+        self.assertGreater(cell["crisisResets"], 0)
+        self.assertEqual(cell["crisisResets"], cell["clockAdvances"])
+        self.assertAlmostEqual(cell["crisisShare"],
+                               cell["crisisResets"] / 1000)
+        self.assertTrue(any("heat 6" in key
+                            for key in cell["finalClocks"]))
+
+    def test_clock_start_state_bounds(self):
+        state = clock_start_state(3, 6)
+        self.assertEqual(state["clocks"], {"heat": 3, "toxicity": 6})
+        self.assertEqual(state["discoveredIds"], [])
+        for bad in (-1, 11, 1.5, "3"):
+            with self.assertRaises(ValueError):
+                clock_start_state(bad, 0)
+
+    def test_clock_report_draft_and_findings(self):
+        report = render_clock_report(self.sweep)
+        self.assertIn("status: draft", report)
+        self.assertIn("origin: claude_draft", report)
+        self.assertIn("Crisis reset share is 0 in all 72 cells", report)
+        self.assertNotIn("\u2014", report)
 
 
 if __name__ == "__main__":

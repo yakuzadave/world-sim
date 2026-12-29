@@ -1,0 +1,61 @@
+{
+  "export": {
+    "bespoke": true,
+    "voyage": false
+  },
+  "id": "quest_branch.the_cold_safe_receipt",
+  "nodes": {
+    "clean_win": {
+      "text": "The ledger and the receipt disagree in only one hand. Both clerks sign the correction in front of the queue, Sella Vane takes the true hand on record, and the drawer price holds steady for a week."
+    },
+    "costly_win": {
+      "text": "A stamped copy trades for the original and the row settles, but the copy carries your hand beside the false sum. The clerks keep it in the drawer, and cold safe prices shift against you."
+    },
+    "escalation": {
+      "text": "White Tile standing opens the audit early. The row is read aloud drawer by drawer, the true hand is named before witnesses, and every depositor in the queue learns what a receipt can be made to say."
+    },
+    "read_the_drawer": {
+      "branches": {
+        "failure": {
+          "clock": {
+            "add": 1,
+            "name": "heat"
+          },
+          "next": "setback"
+        },
+        "strong_success": {
+          "next": "clean_win"
+        },
+        "success": {
+          "next": "costly_win"
+        }
+      },
+      "check": {
+        "difficulty": 12,
+        "label": "Read the drawer ledger against the receipt before both clerks",
+        "modifier": 2
+      }
+    },
+    "setback": {
+      "conditionalBranches": [
+        {
+          "condition": {
+            "factionId": "faction.white_tile_houses",
+            "kind": "standing_at_least",
+            "value": 1
+          },
+          "next": "escalation"
+        },
+        {
+          "condition": null,
+          "next": "costly_win"
+        }
+      ]
+    }
+  },
+  "origin": "claude_draft",
+  "questId": "quest.the_cold_safe_receipt",
+  "setbackNote": "The queue of depositors presses close and the second copy surfaces before the first is settled.",
+  "start": "read_the_drawer",
+  "status": "draft"
+}
