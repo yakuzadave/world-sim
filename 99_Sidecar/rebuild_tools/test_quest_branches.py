@@ -4,9 +4,9 @@ from quest_branches import load_graphs, validate_all, validate_graph
 from story_router import route
 
 class QuestBranchesTest(unittest.TestCase):
-    def test_nine_graphs_validate(self):
+    def test_eleven_graphs_validate(self):
         graphs, errors = validate_all()
-        self.assertEqual(len(graphs), 9)
+        self.assertEqual(len(graphs), 11)
         self.assertEqual(errors, [])
 
     def test_unweighed_ash_draft_bespoke_only(self):
@@ -64,6 +64,58 @@ class QuestBranchesTest(unittest.TestCase):
         graph = load_graphs()["the_mournlight_manifest"]
         state = {"clocks": {"heat": 0, "toxicity": 0}, "discoveredIds": [],
                  "standing": {"faction.gravewater_kin": 1},
+                 "resources": {}}
+        result = route(graph["nodes"], "setback", state, seed=7)
+        self.assertEqual(result["finalNode"], "escalation")
+        state["standing"] = {}
+        result = route(graph["nodes"], "setback", state, seed=7)
+        self.assertEqual(result["finalNode"], "costly_win")
+
+    def test_short_ration_verse_draft_bespoke_only(self):
+        graph = load_graphs()["the_short_ration_verse"]
+        self.assertEqual(graph["status"], "draft")
+        self.assertEqual(graph["origin"], "claude_draft")
+        self.assertEqual(graph["export"], {"bespoke": True, "voyage": False})
+        self.assertNotIn("promoted", graph)
+        self.assertEqual(graph["questId"], "quest.the_short_ration_verse")
+        check = graph["nodes"][graph["start"]]["check"]
+        # Modifier 2 against difficulty 12 keeps clean_win reachable
+        # on a roll of 20, margin exactly 10, same line as item 108.
+        self.assertEqual(20 + check["modifier"] - check["difficulty"], 10)
+        result = route(graph["nodes"], graph["start"], seed=7)
+        self.assertEqual(result["finalNode"], "costly_win")
+
+    def test_short_ration_verse_standing_escalation(self):
+        graph = load_graphs()["the_short_ration_verse"]
+        state = {"clocks": {"heat": 0, "toxicity": 0}, "discoveredIds": [],
+                 "standing": {"faction.chain_choir": 1},
+                 "resources": {}}
+        result = route(graph["nodes"], "setback", state, seed=7)
+        self.assertEqual(result["finalNode"], "escalation")
+        state["standing"] = {}
+        result = route(graph["nodes"], "setback", state, seed=7)
+        self.assertEqual(result["finalNode"], "costly_win")
+
+    def test_hand_that_prayed_twice_draft_bespoke_only(self):
+        graph = load_graphs()["the_hand_that_prayed_twice"]
+        self.assertEqual(graph["status"], "draft")
+        self.assertEqual(graph["origin"], "claude_draft")
+        self.assertEqual(graph["export"], {"bespoke": True, "voyage": False})
+        self.assertNotIn("promoted", graph)
+        self.assertEqual(graph["questId"],
+                         "quest.the_hand_that_prayed_twice")
+        check = graph["nodes"][graph["start"]]["check"]
+        # Modifier 2 against difficulty 12 keeps clean_win reachable
+        # on a roll of 20, margin exactly 10, same line as item 108.
+        self.assertEqual(20 + check["modifier"] - check["difficulty"], 10)
+        result = route(graph["nodes"], graph["start"], seed=7)
+        self.assertEqual(result["finalNode"], "costly_win")
+
+    def test_hand_that_prayed_twice_standing_escalation(self):
+        graph = load_graphs()["the_hand_that_prayed_twice"]
+        state = {"clocks": {"heat": 0, "toxicity": 0}, "discoveredIds": [],
+                 "standing":
+                     {"faction.sepulcher_of_recovered_hands": 1},
                  "resources": {}}
         result = route(graph["nodes"], "setback", state, seed=7)
         self.assertEqual(result["finalNode"], "escalation")

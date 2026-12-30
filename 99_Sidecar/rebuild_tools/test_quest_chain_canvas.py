@@ -1,4 +1,4 @@
-"""Quest chain canvas tests, queue item 117.
+"""Quest chain canvas tests, queue items 117 and 127.
 
 make_quest_chain_canvas generates the canvas from the branch
 graph files and the item 97 proposal data: chain plan steps,
@@ -32,17 +32,17 @@ class QuestChainCanvasTests(unittest.TestCase):
         self.joined = "\n".join(self.texts)
 
     def test_counts_graphs_and_sections(self):
-        self.assertEqual(len(self.graphs), 9)
+        self.assertEqual(len(self.graphs), 11)
         # One group, one hub, five section headers, then detail
-        # nodes: two plan details and nine graph cards, three
+        # nodes: two plan details and eleven graph cards, three
         # terminal advance, four save resume, three carry, and
         # two proposal preview.
         self.assertEqual(len(self.canvas.nodes),
-                         1 + 1 + 5 + 11 + 3 + 4 + 3 + 2)
+                         1 + 1 + 5 + 13 + 3 + 4 + 3 + 2)
         # Hub to header edges, header to detail edges, two
         # worked chain step edges, one save here edge.
         self.assertEqual(len(self.canvas.edges),
-                         5 + 23 + 2 + 1)
+                         5 + 25 + 2 + 1)
 
     def test_zero_orphans_and_report(self):
         self.assertEqual(maker.orphan_nodes(self.canvas), [])
@@ -65,14 +65,14 @@ class QuestChainCanvasTests(unittest.TestCase):
         self.assertEqual(self.joined.count("Graph status ready"),
                          6)
         self.assertEqual(self.joined.count("Graph status draft"),
-                         3)
+                         5)
         self.assertEqual(
             self.joined.count("Draft graph, bespoke only, "
-                              "awaiting Dave promotion."), 3)
+                              "awaiting Dave promotion."), 5)
         labels = Counter(e.label for e in self.canvas.edges)
-        self.assertEqual(labels["plan step"], 9)
-        self.assertEqual(labels["step 1"], 1)
-        self.assertEqual(labels["step 2"], 1)
+        self.assertEqual(labels["plan step"], 11)
+        self.assertEqual(labels["step 1 of 2, remaining 1"], 1)
+        self.assertEqual(labels["step 2 of 2, remaining 0"], 1)
 
     def test_chain_mechanics_on_canvas(self):
         for phrase in (
@@ -94,13 +94,35 @@ class QuestChainCanvasTests(unittest.TestCase):
         self.assertIn("proposal preview labeled draft",
                       group.label)
         terminals = sum(len(PROPOSED[name]) for name in PROPOSED)
-        self.assertEqual(terminals, 27)
-        self.assertIn("27 terminals", self.joined)
+        self.assertEqual(terminals, 33)
+        self.assertIn("33 terminals", self.joined)
         self.assertIn("Proposal, draft, bespoke only, origin "
                       "claude_draft.", self.joined)
         self.assertIn("Effects land nowhere until Dave "
                       "approves item 97.", self.joined)
         self.assertIn("Landed stays false.", self.joined)
+
+    def test_labels_sync_with_save_slot_summary_shape(self):
+        summary = maker.default_chain_summary(self.graphs)
+        self.assertEqual(summary["chainLength"], 2)
+        self.assertEqual(summary["chainIndex"], 0)
+        self.assertEqual(summary["chainRemaining"],
+                         ["quest.privilege_bypass"])
+        label = maker.summary_label(summary)
+        self.assertEqual(
+            label,
+            "chainLength 2, chainIndex 0, "
+            "chainRemaining quest.privilege_bypass")
+        # Group label, hub, worked detail, and save resume
+        # header all carry the derived label, never a hand count.
+        self.assertIn(label, self.canvas.nodes[0].label)
+        self.assertGreaterEqual(self.joined.count(label), 3)
+        self.assertIn("current quest is never counted as "
+                      "remaining", self.joined)
+        self.assertIn("No chain reads chainLength 0 with "
+                      "chainRemaining empty", self.joined)
+        self.assertIn(f"Worked chain summary: {label}.",
+                      self.joined)
 
     def test_missing_default_graph_raises(self):
         graphs = dict(self.graphs)

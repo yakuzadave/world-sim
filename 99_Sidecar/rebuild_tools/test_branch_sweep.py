@@ -3,10 +3,11 @@ import unittest
 from branch_sweep import (armed_state, chain_scenario_state,
                           clock_start_state, describe_condition,
                           face_counts, face_counts_for, render_chain_report,
-                          render_clock_report, render_report,
+                          render_clock_report, render_modifier3_report,
+                          render_report,
                           render_sensitivity_report, sensitivity_graph,
                           sweep_all, sweep_all_clock_starts,
-                          sweep_all_sensitivity, sweep_chain,
+                          sweep_all_sensitivity, sweep_chain, sweep_modifier3,
                           sweep_clock_starts, sweep_graph)
 from quest_branches import load_graphs
 
@@ -17,8 +18,8 @@ class BranchSweepTests(unittest.TestCase):
         cls.sweep = sweep_all(range(1000))
         cls.graphs = load_graphs()
 
-    def test_nine_graphs_zero_errors_counts_sum_to_seeds(self):
-        self.assertEqual(self.sweep["graphs"], 9)
+    def test_eleven_graphs_zero_errors_counts_sum_to_seeds(self):
+        self.assertEqual(self.sweep["graphs"], 11)
         self.assertEqual(self.sweep["errors"], [])
         for result in self.sweep["results"].values():
             for label in ("baseline", "armed"):
@@ -96,7 +97,7 @@ class ClockStartSweepTests(unittest.TestCase):
         cls.graphs = load_graphs()
 
     def test_nine_cells_per_graph_counts_sum_to_seeds(self):
-        self.assertEqual(self.sweep["graphs"], 9)
+        self.assertEqual(self.sweep["graphs"], 11)
         self.assertEqual(self.sweep["errors"], [])
         for result in self.sweep["results"].values():
             self.assertEqual(len(result["cells"]), 9)
@@ -166,7 +167,7 @@ class ClockStartSweepTests(unittest.TestCase):
         report = render_clock_report(self.sweep)
         self.assertIn("status: draft", report)
         self.assertIn("origin: claude_draft", report)
-        self.assertIn("Crisis reset share is 0 in all 81 cells", report)
+        self.assertIn("Crisis reset share is 0 in all 99 cells", report)
         self.assertNotIn("\u2014", report)
 
 
@@ -176,8 +177,8 @@ class SensitivitySweepTests(unittest.TestCase):
         cls.sweep = sweep_all_sensitivity(range(1000))
         cls.graphs = load_graphs()
 
-    def test_nine_graphs_zero_errors_faces_sum_to_twenty(self):
-        self.assertEqual(self.sweep["graphs"], 9)
+    def test_eleven_graphs_zero_errors_faces_sum_to_twenty(self):
+        self.assertEqual(self.sweep["graphs"], 11)
         self.assertEqual(self.sweep["errors"], [])
         for result in self.sweep["results"].values():
             for data in result["options"].values():
@@ -320,3 +321,54 @@ class SensitivitySweepTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Modifier3VerificationTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.sweep = sweep_modifier3(range(10000))
+
+    def test_verified_both_graphs_modifier_3(self):
+        self.assertEqual(self.sweep["graphs"], 11)
+        self.assertEqual(self.sweep["errors"], [])
+        self.assertTrue(self.sweep["verified"])
+        self.assertEqual(sorted(self.sweep["results"]),
+                         ["forged_debts", "privilege_bypass"])
+        for result in self.sweep["results"].values():
+            self.assertEqual(result["modifier"], 3)
+            self.assertEqual(result["difficulty"], 13)
+            self.assertEqual(result["faces"],
+                             {"strong_success": 1, "success": 10,
+                              "failure": 9})
+            self.assertEqual(result["counterfactualFaces"],
+                             {"strong_success": 0, "success": 10,
+                              "failure": 10})
+
+    def test_clean_win_share_near_expected_counterfactual_zero(self):
+        for result in self.sweep["results"].values():
+            self.assertEqual(result["baseline"]["clean_win"], 509)
+            self.assertEqual(result["armed"]["clean_win"], 509)
+            self.assertEqual(result["cleanWinShare"], 0.0509)
+            self.assertEqual(result["expectedCleanWinShare"], 0.05)
+            self.assertEqual(result["firstCleanWinSeed"], 5)
+            self.assertEqual(
+                result["counterfactualBaseline"]["clean_win"], 0)
+            for label in ("baseline", "armed",
+                          "counterfactualBaseline"):
+                self.assertEqual(sum(result[label].values()), 10000)
+
+    def test_baseline_shapes_differ_by_conditional(self):
+        forged = self.sweep["results"]["forged_debts"]
+        privilege = self.sweep["results"]["privilege_bypass"]
+        self.assertEqual(forged["baseline"]["escalation"], 0)
+        self.assertEqual(forged["armed"]["escalation"], 4551)
+        self.assertEqual(privilege["baseline"],
+                         privilege["armed"])
+
+    def test_modifier3_report_draft_and_findings(self):
+        report = render_modifier3_report(self.sweep)
+        self.assertIn("status: draft", report)
+        self.assertIn("origin: claude_draft", report)
+        self.assertIn("clean_win lands 509", report)
+        self.assertIn("counterfactual on the same", report)
+        self.assertNotIn("\u2014", report)

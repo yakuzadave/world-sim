@@ -1,4 +1,4 @@
-"""Build the quest chain canvas with PyJSONCanvas, item 117.
+"""Build the quest chain canvas with PyJSONCanvas, items 117 and 127.
 
 Generated from the branch graph files and the item 97 proposal
 data: chain plan steps for every graph that can sit in a plan,
@@ -7,6 +7,10 @@ boundary, the three save resume points, carry across boundaries,
 and the terminal effects preview track. The preview stays
 labeled proposal, draft, bespoke only, origin claude_draft,
 because its effects land nowhere until Dave approves item 97.
+Item 127 syncs the canvas labels with the save slot summary
+shape from item 118: chainLength and chainRemaining derive
+through save_slot_ui.chain_summary, never hand counted here,
+and the no chain empty shape is named beside the worked chain.
 Graphs and the proposal validate first, and the finished canvas
 must have zero orphan non group nodes.
 """
@@ -17,6 +21,7 @@ from pyjsoncanvas import Canvas, Edge, GroupNode, TextNode
 
 from make_quest_branches_canvas import TERMINALS, orphan_nodes
 from quest_branches import validate_all
+from save_slot_ui import chain_summary
 from terminal_effects import PROPOSED, validate_proposal
 
 OUT = (Path(__file__).resolve().parent.parent
@@ -28,6 +33,33 @@ DEFAULT_CHAIN = ("bribery_ledger", "privilege_bypass")
 
 def nid(n):
     return f"c117000000000{n:03x}"
+
+
+def default_chain_summary(graphs):
+    """Save slot summary shape for the worked default chain.
+
+    Builds the opening activeQuest position for step one and runs
+    it through chain_summary, so canvas labels carry the same
+    chainLength and chainRemaining a save slot summary would.
+    Remaining lists quest ids after the current step only.
+    """
+    plan = [{"questId": graphs[name]["questId"],
+             "graphId": graphs[name]["id"], "seed": 1}
+            for name in DEFAULT_CHAIN]
+    first = graphs[DEFAULT_CHAIN[0]]
+    position = {"questId": first["questId"],
+                "graphId": first["id"],
+                "nodeId": first["start"], "seed": 1,
+                "step": 0, "path": [],
+                "chainPlan": plan, "chainIndex": 0}
+    return chain_summary(position)
+
+
+def summary_label(summary):
+    remaining = ", ".join(summary["chainRemaining"]) or "none"
+    return (f"chainLength {summary['chainLength']}, "
+            f"chainIndex {summary['chainIndex']}, "
+            f"chainRemaining {remaining}")
 
 
 def build_canvas(graphs, proposed=None):
@@ -47,6 +79,9 @@ def build_canvas(graphs, proposed=None):
     terminals = sum(len(proposed[name]) for name in names)
     effects = sum(len(proposed[name][node])
                   for name in names for node in proposed[name])
+    worked = default_chain_summary(graphs)
+    empty = chain_summary(None)
+    worked_label = summary_label(worked)
 
     plan_details = [
         ("Plan entry shape",
@@ -54,13 +89,20 @@ def build_canvas(graphs, proposed=None):
          "seed. The plan rides in activeQuest as chainPlan with "
          "chainIndex naming the step in play, so a load knows "
          "what remains without the caller restating the chain. "
-         "A chain needs at least two quests."),
+         "A chain needs at least two quests. Save slot "
+         "summaries derive chainLength from the plan and "
+         "chainRemaining as the quest ids after chainIndex, "
+         "so the current quest is never counted as remaining."),
         ("Worked default chain",
          "Step 1 bribery_ledger seed 1, then step 2 "
          "privilege_bypass seed 1, the default chain in "
          "quest_chain and quest_chain_state. A repeated quest "
          "at a repeated seed keeps distinct event ids through "
-         "the chain position suffix."),
+         "the chain position suffix. Save slot summary shape "
+         f"at the opening position: {worked_label}. " 
+         f"No chain reads chainLength {empty['chainLength']} "
+         "with chainRemaining empty, one shape for old slots "
+         "and single quests."),
     ]
     graph_cards = []
     for name in names:
@@ -102,7 +144,8 @@ def build_canvas(graphs, proposed=None):
            "boundary.")]),
         ("Save resume points",
          "The chain plan and index persist in save slots with "
-         "the active position.",
+         f"the active position. Worked chain summary: "
+         f"{worked_label}.",
          [("Save on the terminal text",
            "A save taken on the terminal text resumes at the "
            "same place an uninterrupted chain would reach, "
@@ -166,9 +209,9 @@ def build_canvas(graphs, proposed=None):
             height=ROW_HEIGHT * total_rows + 60,
             id=nid(0),
             label=f"Vantarum quest chain, {len(names)} graphs, "
-                  f"chain plan steps, terminal advance, save "
-                  f"resume points, proposal preview labeled "
-                  f"draft",
+                  f"chain plan steps, {worked_label}, terminal "
+                  f"advance, save resume points, proposal "
+                  f"preview labeled draft",
         )
     )
     node_seq = 0
@@ -199,7 +242,8 @@ def build_canvas(graphs, proposed=None):
         "Chain plan, terminal advance, and save resume come "
         "from quest_chain and quest_chain_state. The terminal "
         "effects preview is a proposal until Dave approves "
-        "item 97.",
+        f"item 97. Worked chain save slot summary: "
+        f"{worked_label}.",
         0, ROW_HEIGHT * (total_rows // 2),
     )
     card_ids = {}
@@ -229,7 +273,9 @@ def build_canvas(graphs, proposed=None):
     worked_id = detail_ids["Worked default chain"]
     for position, name in enumerate(DEFAULT_CHAIN):
         add_edge(worked_id, card_ids[name],
-                 f"step {position + 1}")
+                 f"step {position + 1} of "
+                 f"{worked['chainLength']}, remaining "
+                 f"{worked['chainLength'] - position - 1}")
     add_edge(detail_ids["Terminal opens the next quest"],
              detail_ids["Save on the next start node"],
              "save here")

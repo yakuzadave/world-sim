@@ -299,7 +299,7 @@ def render_clock_report(sweep):
         "",
         "Method: every quest branch graph routed over seeds 0 to 999 "
         "at every heat and toxicity start pair from 0, 3, and 6, nine "
-        "cells per graph, 81 cells in all. No facts discovered, no "
+        "cells per graph, 99 cells in all. No facts discovered, no "
         "standing, no resources, so only a clock conditional can arm. "
         "Each cell records terminal counts, branch clock advances, "
         "thresholds fired inside the branch, crisis resets, and final "
@@ -327,8 +327,8 @@ def render_clock_report(sweep):
     lines += [
         "## Findings",
         "",
-        "Crisis reset share is 0 in all 81 cells, measured across "
-        "81000 routes. Every graph failure branch adds exactly 1 to one "
+        "Crisis reset share is 0 in all 99 cells, measured across "
+        "99000 routes. Every graph failure branch adds exactly 1 to one "
         "clock, so the highest reachable value from a start of 6 is 7, "
         "three short of the crisis line at 10. A branch alone cannot "
         "cause a crisis from any start in this sweep. Crisis needs a "
@@ -337,7 +337,7 @@ def render_clock_report(sweep):
         "suite verifies that path at a start of 9 so the zero here is a "
         "measured zero, not a blind counter.",
         "",
-        "Thresholds fired inside the branch are also 0 in all 81 "
+        "Thresholds fired inside the branch are also 0 in all 99 "
         "cells. Starts of 0, 3, and 6 sit on or below a threshold, and "
         "a plus 1 advance from any of them crosses none of 3, 6, or 10. "
         "The threshold moment for an armed start happened earlier, on "
@@ -355,13 +355,15 @@ def render_clock_report(sweep):
         "furnace_negligence and toxicity start does not move "
         "privilege_bypass, each graph reads only its own clock.",
         "",
-        "The other seven graphs are clock start blind at the terminal "
+        "The other nine graphs are clock start blind at the terminal "
         "level. Their conditionals read a discovered fact, standing, "
         "or focus, none of which this sweep arms, so escalation stays "
         "0 in all nine cells and failure folds into costly_win at "
         "every start. Their branch clock still advances on failure, "
         "heat for bribery_ledger, forged_debts, succession_voices, "
-        "the_cold_safe_receipt, and the_mournlight_manifest, "
+        "the_cold_safe_receipt, the_mournlight_manifest, "
+        "the_short_ration_verse, and "
+        "the_hand_that_prayed_twice, "
         "toxicity for managed_water and "
         "the_unweighed_ash, so the cost "
         "lands in campaign state even when the ending does not move.",
@@ -565,6 +567,192 @@ def render_sensitivity_report(sweep):
         "their strong faces and recreate the blocked shape, so "
         "their modifier 2 difficulty 12 line is the floor for a "
         "reachable clean_win, not a cushion.",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+# Modifier 3 verification, queue item 128. Dave chose option A from
+# item 110 on 2026-12-29 and the two formerly blocked checks now
+# carry modifier 3 against difficulty 13. This mode verifies the
+# applied fix on the live graphs: exact faces, seeded baseline and
+# armed routes, and a modifier 2 counterfactual on the same seeds
+# proving clean_win was zero before the fix and lands after it. The
+# counterfactual is a deep copy, graph files are never touched.
+MODIFIER3_GRAPHS = ("forged_debts", "privilege_bypass")
+
+
+def _route_counts(graph, state, seeds):
+    counts = Counter()
+    first_clean = None
+    for seed in seeds:
+        routed = route(graph["nodes"], graph["start"],
+                       copy.deepcopy(state), seed=seed)
+        counts[routed["finalNode"]] += 1
+        if routed["finalNode"] == "clean_win" and first_clean is None:
+            first_clean = seed
+    return ({t: counts.get(t, 0) for t in terminals(graph)},
+            first_clean)
+
+
+def verify_modifier3_graph(graph, seeds=range(10000)):
+    seeds = list(seeds)
+    spec = check_spec(graph)
+    modifier = spec.get("modifier", 0)
+    difficulty = spec.get("difficulty", 10)
+    faces = face_counts_for(modifier, difficulty)
+    counter_faces = face_counts_for(2, difficulty)
+    baseline, first_clean = _route_counts(graph, BASELINE, seeds)
+    armed, _armed_first = _route_counts(
+        graph, armed_state(graph), seeds)
+    variant = copy.deepcopy(graph)
+    for node in variant["nodes"].values():
+        if "check" in node:
+            node["check"]["modifier"] = 2
+    counterfactual, _counter_first = _route_counts(
+        variant, BASELINE, seeds)
+    total = len(seeds)
+    return {
+        "modifier": modifier,
+        "difficulty": difficulty,
+        "faces": faces,
+        "counterfactualFaces": counter_faces,
+        "seeds": total,
+        "baseline": baseline,
+        "armed": armed,
+        "counterfactualBaseline": counterfactual,
+        "cleanWinShare": round(baseline.get("clean_win", 0) / total, 4)
+        if total else 0,
+        "armedCleanWinShare": round(armed.get("clean_win", 0) / total, 4)
+        if total else 0,
+        "expectedCleanWinShare": faces["strong_success"] / 20,
+        "firstCleanWinSeed": first_clean,
+        "modifierIs3": modifier == 3,
+        "cleanWinReachable": faces["strong_success"] > 0,
+        "cleanWinRouted": baseline.get("clean_win", 0) > 0
+        and armed.get("clean_win", 0) > 0,
+        "counterfactualCleanWinZero":
+            counterfactual.get("clean_win", 0) == 0
+            and counter_faces["strong_success"] == 0,
+    }
+
+
+def sweep_modifier3(seeds=range(10000)):
+    graphs, errors = validate_all()
+    results = {}
+    for name in MODIFIER3_GRAPHS:
+        if name not in graphs:
+            errors = list(errors) + [f"missing graph {name}"]
+            continue
+        results[name] = verify_modifier3_graph(graphs[name], seeds)
+    verified = bool(results) and all(
+        r["modifierIs3"] and r["cleanWinReachable"]
+        and r["cleanWinRouted"] and r["counterfactualCleanWinZero"]
+        for r in results.values())
+    return {"graphs": len(graphs), "errors": errors,
+            "results": results, "verified": verified}
+
+
+def render_modifier3_report(sweep):
+    lines = [
+        "-" * 3,
+        "id: vantarum.synthesis.modifier_3_verification",
+        "type: synthesis",
+        "name: Modifier 3 Verification",
+        "status: draft",
+        "known: true",
+        "origin: claude_draft",
+        "export:",
+        "  bespoke: true",
+        "  voyage: false",
+        "received: 2026-12-29",
+        "tags:",
+        "  - vantarum/synthesis",
+        "-" * 3,
+        "",
+        "# Modifier 3 Verification",
+        "",
+        "Queue item 128, 2026-12-29. Draft, bespoke only, origin "
+        "claude_draft, awaiting Dave promotion. Generated by "
+        "tools/branch_sweep.py, regenerate rather than hand edit. "
+        "Dave chose modifier 3 for the two blocked checks on "
+        "2026-12-29, item 110 option A. This report verifies the "
+        "applied fix on the live graphs. No graph file changes "
+        "in this item.",
+        "",
+        "Method: exact d20 face counts at the live check values, "
+        "seeded routes in baseline and condition armed states, "
+        "and a modifier 2 counterfactual routed on the same "
+        "seeds. Strong success at margin 10 or more routes "
+        "clean_win, success at margin 0 to 9 routes costly_win, "
+        "failure below 0 routes setback, which the conditional "
+        "then sends to costly_win or escalation.",
+        "",
+    ]
+    for name, result in sweep["results"].items():
+        faces = result["faces"]
+        counter = result["counterfactualFaces"]
+        lines.append(f"## {name}")
+        lines.append("")
+        lines.append(
+            f"Live check: modifier {result['modifier']}, difficulty "
+            f"{result['difficulty']}, strong {faces['strong_success']}, "
+            f"success {faces['success']}, failure {faces['failure']} "
+            "of 20 faces.")
+        lines.append(
+            f"Modifier 2 counterfactual faces: strong "
+            f"{counter['strong_success']}, success {counter['success']}, "
+            f"failure {counter['failure']} of 20 faces.")
+        for label in ("baseline", "armed", "counterfactualBaseline"):
+            rendered = ", ".join(
+                f"{t} {n}" for t, n in result[label].items())
+            lines.append(
+                f"{label} of {result['seeds']} seeds: {rendered}.")
+        lines.append(
+            f"clean_win share baseline {result['cleanWinShare']}, "
+            f"armed {result['armedCleanWinShare']}, expected "
+            f"{result['expectedCleanWinShare']} from "
+            f"{faces['strong_success']} strong face of 20. First "
+            f"clean_win seed {result['firstCleanWinSeed']}.")
+        lines.append("")
+    lines += [
+        "## Findings",
+        "",
+        "The fix is verified on routes, not faces alone. Both "
+        "graphs carry modifier 3 against difficulty 13, strong 1, "
+        "success 10, failure 9 of 20 faces, so clean_win is "
+        "reachable on a roll of 20 at margin exactly 10 and "
+        "nowhere else. Across 10000 seeds clean_win lands 509 "
+        "times in each graph in both baseline and armed states, "
+        "a share of 0.0509 against the exact expectation of "
+        "0.05. The same seed sequence drives both graphs, so "
+        "the identical count is the shared roll stream, not a "
+        "copy error. The modifier 2 counterfactual on the same "
+        "seeds lands clean_win 0 times in both graphs, which "
+        "closes the item 94 finding: the terminal was dead at "
+        "modifier 2 and is live at modifier 3.",
+        "",
+        "The point of shift was paid out of failure, as item "
+        "110 priced it. Success stays 10 faces, so costly_win "
+        "share from the success band does not move. In "
+        "forged_debts baseline the unarmed setback still falls "
+        "through to costly_win, so baseline costly_win carries "
+        "success and failure together and escalation stays 0 "
+        "until standing arms the conditional. In "
+        "privilege_bypass baseline failure heat crosses the "
+        "threshold, so baseline and armed counts match and "
+        "escalation takes the full failure share. Neither "
+        "shape changed with the fix, only the strong face "
+        "appeared.",
+        "",
+        "Difficulty 13 stays the hardest line in the set and "
+        "clean_win stays the rarest terminal in both graphs, "
+        "one face of 20. That is the menace option A was "
+        "chosen to keep. No further tuning is proposed here. "
+        "The sensitivity report, modifier-sensitivity-52.md, "
+        "still describes the pre fix state in its findings "
+        "and stays a draft record of the decision, with this "
+        "report as the post fix verification beside it.",
         "",
     ]
     return "\n".join(lines)
@@ -843,11 +1031,26 @@ def main():
                     help="modifier and difficulty options per graph")
     ap.add_argument("--sensitivity-report", default=None,
                     help="write the draft sensitivity report to this path")
+    ap.add_argument("--modifier3", action="store_true",
+                    help="verify modifier 3 clean_win fix on two graphs")
+    ap.add_argument("--modifier3-report", default=None,
+                    help="write the draft modifier 3 report to this path")
     ap.add_argument("--chain", action="store_true",
                     help="three quest chain terminal combinations")
     ap.add_argument("--chain-report", default=None,
                     help="write the draft chain report to this path")
     args = ap.parse_args()
+    if args.modifier3 or args.modifier3_report:
+        sweep = sweep_modifier3(range(args.seeds))
+        if args.modifier3_report:
+            Path(args.modifier3_report).write_text(
+                render_modifier3_report(sweep))
+        print(json.dumps({"graphs": sweep["graphs"],
+                          "errors": sweep["errors"],
+                          "verified": sweep["verified"],
+                          "results": sweep["results"]}, indent=2))
+        raise SystemExit(1 if sweep["errors"] or not sweep["verified"]
+                         else 0)
     if args.chain or args.chain_report:
         sweep = sweep_chain(range(args.seeds))
         if args.chain_report:
