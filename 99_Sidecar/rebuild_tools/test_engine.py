@@ -15,11 +15,11 @@ ROOT = Path(__file__).resolve().parent.parent
 
 class EngineTests(unittest.TestCase):
     def test_corpus(self):
-        self.assertEqual(len(load_objects()), 218)
-        self.assertEqual(len(by_type("quest")), 10)
+        self.assertEqual(len(load_objects()), 223)
+        self.assertEqual(len(by_type("quest")), 11)
     def test_contracts_rubric(self):
         self.assertEqual(validate()["errorCount"], 0)
-        score = score_corpus(); self.assertEqual(score["accept"], 218)
+        score = score_corpus(); self.assertEqual(score["accept"], 223)
         self.assertEqual(name_lint()["bannedNames"], [])
     def test_parser(self):
         row = parse_file(ROOT / "corpus/02_World/Tables/gravewater_toll.md")

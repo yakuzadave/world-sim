@@ -1,6 +1,6 @@
 """Quest branch canvas tests, queue item 98.
 
-make_quest_branches_canvas generates the canvas from the eight graph
+make_quest_branches_canvas generates the canvas from the nine graph
 JSON files, terminals and conditional edges included, and refuses
 orphan nodes. The draft graph stays labeled draft on the canvas.
 """
@@ -22,12 +22,12 @@ class QuestBranchCanvasTests(unittest.TestCase):
         self.assertEqual(errors, [])
         self.canvas = maker.build_canvas(self.graphs)
 
-    def test_counts_eight_graphs(self):
-        self.assertEqual(len(self.graphs), 8)
+    def test_counts_nine_graphs(self):
+        self.assertEqual(len(self.graphs), 9)
         # One group plus header, check, setback, three terminals each.
-        self.assertEqual(len(self.canvas.nodes), 1 + 8 * 6)
+        self.assertEqual(len(self.canvas.nodes), 1 + 9 * 6)
         # Start, three outcomes, two conditional branches each.
-        self.assertEqual(len(self.canvas.edges), 8 * 6)
+        self.assertEqual(len(self.canvas.edges), 9 * 6)
 
     def test_zero_orphans_and_report(self):
         self.assertEqual(maker.orphan_nodes(self.canvas), [])
@@ -41,7 +41,7 @@ class QuestBranchCanvasTests(unittest.TestCase):
 
     def test_conditional_and_clock_edge_labels(self):
         labels = [e.label for e in self.canvas.edges]
-        self.assertEqual(labels.count("else"), 8)
+        self.assertEqual(labels.count("else"), 9)
         self.assertTrue(any("fact." in label and "discovered" in label
                             for label in labels))
         self.assertTrue(any("standing at least 1" in label for label in labels))
@@ -84,8 +84,8 @@ class QuestBranchCanvasTests(unittest.TestCase):
             finally:
                 maker.OUT = original
             data = json.loads(out.read_text(encoding="utf-8"))
-            self.assertEqual(len(data["nodes"]), 49)
-            self.assertEqual(len(data["edges"]), 48)
+            self.assertEqual(len(data["nodes"]), 55)
+            self.assertEqual(len(data["edges"]), 54)
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-"""Tests for the human play packets, queue items 105 and 113."""
+"""Tests for the human play packets, queue items 105, 113, and 125."""
 import unittest
 
 from corpus_loader import by_id
@@ -61,6 +61,28 @@ class HumanPlayPacketTest(unittest.TestCase):
         self.assertIn("clock heat plus 1", text)
         objects = by_id()
         quest = objects["quest.the_cold_safe_receipt"]
+        held = [quest, objects[quest["locationId"]],
+                objects[quest["clientId"]]]
+        for truth in hidden_truths(held):
+            self.assertNotIn(truth, text)
+
+    def test_packet_three_mournlight_manifest(self):
+        text = build_packet(
+            "quest.the_mournlight_manifest", "table.gravewater_rumor",
+            packet_id="vantarum.synthesis.human_play_packet_three_56",
+            name="Human Play Packet Three", item=125,
+            received="2026-12-29",
+            focus=["Gravewater Kin conditional: standing at least 1."])
+        self.assertIn("id: vantarum.synthesis.human_play_packet_three_56", text)
+        self.assertIn("# Human Play Packet Three", text)
+        self.assertIn("Queue item 125", text)
+        self.assertIn("count_the_notches", text)
+        self.assertIn("faction.gravewater_kin", text)
+        self.assertIn("standing_at_least", text)
+        self.assertIn("clock heat plus 1", text)
+        self.assertIn("Gravewater Rumor Table", text)
+        objects = by_id()
+        quest = objects["quest.the_mournlight_manifest"]
         held = [quest, objects[quest["locationId"]],
                 objects[quest["clientId"]]]
         for truth in hidden_truths(held):

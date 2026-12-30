@@ -299,7 +299,7 @@ def render_clock_report(sweep):
         "",
         "Method: every quest branch graph routed over seeds 0 to 999 "
         "at every heat and toxicity start pair from 0, 3, and 6, nine "
-        "cells per graph, 72 cells in all. No facts discovered, no "
+        "cells per graph, 81 cells in all. No facts discovered, no "
         "standing, no resources, so only a clock conditional can arm. "
         "Each cell records terminal counts, branch clock advances, "
         "thresholds fired inside the branch, crisis resets, and final "
@@ -327,8 +327,8 @@ def render_clock_report(sweep):
     lines += [
         "## Findings",
         "",
-        "Crisis reset share is 0 in all 72 cells, measured across "
-        "72000 routes. Every graph failure branch adds exactly 1 to one "
+        "Crisis reset share is 0 in all 81 cells, measured across "
+        "81000 routes. Every graph failure branch adds exactly 1 to one "
         "clock, so the highest reachable value from a start of 6 is 7, "
         "three short of the crisis line at 10. A branch alone cannot "
         "cause a crisis from any start in this sweep. Crisis needs a "
@@ -337,7 +337,7 @@ def render_clock_report(sweep):
         "suite verifies that path at a start of 9 so the zero here is a "
         "measured zero, not a blind counter.",
         "",
-        "Thresholds fired inside the branch are also 0 in all 72 "
+        "Thresholds fired inside the branch are also 0 in all 81 "
         "cells. Starts of 0, 3, and 6 sit on or below a threshold, and "
         "a plus 1 advance from any of them crosses none of 3, 6, or 10. "
         "The threshold moment for an armed start happened earlier, on "
@@ -355,13 +355,14 @@ def render_clock_report(sweep):
         "furnace_negligence and toxicity start does not move "
         "privilege_bypass, each graph reads only its own clock.",
         "",
-        "The other six graphs are clock start blind at the terminal "
+        "The other seven graphs are clock start blind at the terminal "
         "level. Their conditionals read a discovered fact, standing, "
         "or focus, none of which this sweep arms, so escalation stays "
         "0 in all nine cells and failure folds into costly_win at "
         "every start. Their branch clock still advances on failure, "
         "heat for bribery_ledger, forged_debts, succession_voices, "
-        "and the_cold_safe_receipt, toxicity for managed_water and "
+        "the_cold_safe_receipt, and the_mournlight_manifest, "
+        "toxicity for managed_water and "
         "the_unweighed_ash, so the cost "
         "lands in campaign state even when the ending does not move.",
         "",
