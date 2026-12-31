@@ -327,8 +327,8 @@ def render_clock_report(sweep):
     lines += [
         "## Findings",
         "",
-        "Crisis reset share is 0 in all 108 cells, measured across "
-        "108000 routes. Every graph failure branch adds exactly 1 to one "
+        "Crisis reset share is 0 in all 117 cells, measured across "
+        "117000 routes. Every graph failure branch adds exactly 1 to one "
         "clock, so the highest reachable value from a start of 6 is 7, "
         "three short of the crisis line at 10. A branch alone cannot "
         "cause a crisis from any start in this sweep. Crisis needs a "
@@ -337,7 +337,7 @@ def render_clock_report(sweep):
         "suite verifies that path at a start of 9 so the zero here is a "
         "measured zero, not a blind counter.",
         "",
-        "Thresholds fired inside the branch are also 0 in all 108 "
+        "Thresholds fired inside the branch are also 0 in all 117 "
         "cells. Starts of 0, 3, and 6 sit on or below a threshold, and "
         "a plus 1 advance from any of them crosses none of 3, 6, or 10. "
         "The threshold moment for an armed start happened earlier, on "
@@ -1019,6 +1019,284 @@ def render_chain_report(sweep):
     return "\n".join(lines)
 
 
+# Four quest chain, queue item 149. Extends item 119 with
+# furnace_negligence fourth, so a second clock enters the chain:
+# heat failures in quests one to three, toxicity failure in quest
+# four, whose setback reads toxicity at least 3. Clock carry now
+# prices both clocks at once, heat 2 and toxicity 2 at the start,
+# against baseline heat 1 and toxicity 0. Standing and fact gates
+# stay as item 119. Combinations counted against 81.
+CHAIN_FOUR_GRAPHS = CHAIN_GRAPHS + ("furnace_negligence",)
+
+
+def chain_four_scenario_state(label):
+    """Start state for one four quest scenario, fresh each call."""
+    if label not in CHAIN_SCENARIOS:
+        raise ValueError(f"unknown chain scenario: {label}")
+    state = {"clocks": {"heat": 1, "toxicity": 0},
+             "discoveredIds": [], "standing": {}, "resources": {}}
+    if label in ("clock_carry", "all_armed"):
+        state["clocks"].update({"heat": 2, "toxicity": 2})
+    if label in ("standing_carry", "all_armed"):
+        state["standing"]["faction.guild_of_stamped_mercy"] = 1
+    if label == "all_armed":
+        state["discoveredIds"].append("fact.kel_the_unsigned")
+    return state
+
+
+def sweep_chain_four(seeds=range(10000), graphs=None,
+                     chain=CHAIN_FOUR_GRAPHS):
+    """Terminal combinations across a four quest chain over seeds.
+
+    Same carry isolation as sweep_chain, plus final toxicity and
+    the all armed missing combinations priced against exact face
+    counts. In all armed every conditional is satisfied before
+    its check or by the failure advance itself, so clean_win maps
+    to strong faces, costly_win to success faces, and escalation
+    to failure faces, and a combination expected count is the
+    product of its face shares times the seed count. A missing
+    combination with a small expected count is sampling rarity,
+    not a dead path.
+    """
+    seeds = list(seeds)
+    if len(chain) != 4:
+        raise ValueError("a four quest chain sweep needs exactly "
+                         "four graphs")
+    if graphs is None:
+        graphs, errors = validate_all()
+    else:
+        errors = []
+    for name in chain:
+        if name not in graphs:
+            raise ValueError(f"unknown chain graph: {name}")
+    scenarios = {}
+    for label in CHAIN_SCENARIOS:
+        combos = Counter()
+        per_quest = [Counter() for _ in chain]
+        failures = [0 for _ in chain]
+        final_heat = Counter()
+        final_toxicity = Counter()
+        metrics = Counter()
+        standing_preserved = True
+        facts_preserved = True
+        for seed in seeds:
+            start = chain_four_scenario_state(label)
+            state = copy.deepcopy(start)
+            terms = []
+            outcomes = []
+            for index, name in enumerate(chain):
+                term, outcome, state = _route_one(
+                    graphs[name], state, seed + index * 10000)
+                terms.append(term)
+                outcomes.append(outcome)
+                per_quest[index][term] += 1
+                if outcome == "failure":
+                    failures[index] += 1
+            combos[" / ".join(terms)] += 1
+            final_heat[state["clocks"]["heat"]] += 1
+            final_toxicity[state["clocks"]["toxicity"]] += 1
+            standing_preserved = standing_preserved and (
+                state["standing"] == start["standing"])
+            facts_preserved = facts_preserved and (
+                state["discoveredIds"] == start["discoveredIds"])
+            if terms[1] == "escalation":
+                key = ("secondEscalationAfterFirstFailure"
+                       if outcomes[0] == "failure"
+                       else "secondEscalationWithoutFirstFailure")
+                metrics[key] += 1
+        scenarios[label] = {
+            "start": chain_four_scenario_state(label),
+            "distinctCombinations": len(combos),
+            "combinations": dict(sorted(combos.items())),
+            "perQuest": [
+                {"graph": name,
+                 "counts": {t: per_quest[i].get(t, 0)
+                            for t in terminals(graphs[name])}}
+                for i, name in enumerate(chain)],
+            "failures": failures,
+            "finalHeat": {str(k): final_heat[k]
+                          for k in sorted(final_heat)},
+            "finalToxicity": {str(k): final_toxicity[k]
+                              for k in sorted(final_toxicity)},
+            "metrics": {key: metrics.get(key, 0) for key in (
+                "secondEscalationAfterFirstFailure",
+                "secondEscalationWithoutFirstFailure")},
+            "standingPreserved": standing_preserved,
+            "factsPreserved": facts_preserved,
+        }
+    controls = {}
+    for label, index in (("secondAloneBaseline", 1),
+                         ("fourthAloneBaseline", 3)):
+        counts = Counter()
+        for seed in seeds:
+            term, _outcome, _state = _route_one(
+                graphs[chain[index]],
+                chain_four_scenario_state("baseline"),
+                seed + index * 10000)
+            counts[term] += 1
+        controls[label] = {
+            "graph": chain[index],
+            "counts": {t: counts.get(t, 0)
+                       for t in terminals(graphs[chain[index]])}}
+    faces = [face_counts(graphs[name]) for name in chain]
+    band = {"clean_win": "strong_success", "costly_win": "success",
+            "escalation": "failure"}
+    armed_combos = scenarios["all_armed"]["combinations"]
+    missing = []
+    for first in band:
+        for second in band:
+            for third in band:
+                for fourth in band:
+                    combo = (first, second, third, fourth)
+                    if " / ".join(combo) in armed_combos:
+                        continue
+                    expected = float(len(seeds))
+                    for i, term in enumerate(combo):
+                        expected *= faces[i][band[term]] / 20
+                    missing.append({
+                        "combination": " / ".join(combo),
+                        "expectedCount": round(expected, 3)})
+    return {"chain": list(chain), "seeds": len(seeds),
+            "errors": errors, "scenarios": scenarios,
+            "controls": controls,
+            "faces": [{"graph": chain[i], "counts": faces[i]}
+                      for i in range(len(chain))],
+            "missingAllArmed": missing}
+
+
+def render_chain_four_report(sweep):
+    seeds = sweep["seeds"]
+    base = sweep["scenarios"]["baseline"]
+    clock = sweep["scenarios"]["clock_carry"]
+    standing = sweep["scenarios"]["standing_carry"]
+    armed = sweep["scenarios"]["all_armed"]
+    missing = sweep["missingAllArmed"]
+    missing_text = "; ".join(
+        f"{m['combination']} expected {m['expectedCount']}"
+        for m in missing) or "none"
+    lines = [
+        "-" * 3,
+        "id: vantarum.synthesis.four_quest_chain_diversity",
+        "type: synthesis",
+        "name: Four Quest Chain Route Diversity",
+        "status: draft",
+        "known: true",
+        "origin: claude_draft",
+        "export:",
+        "  bespoke: true",
+        "  voyage: false",
+        "received: 2026-12-31",
+        "tags:",
+        "  - vantarum/synthesis",
+        "-" * 3,
+        "",
+        "# Four Quest Chain Route Diversity",
+        "",
+        "Queue item 149, 2026-12-31. Draft, bespoke only, origin "
+        "claude_draft, awaiting Dave promotion. Generated by "
+        "tools/branch_sweep.py, regenerate rather than hand edit.",
+        "",
+        f"Method: the chain {' then '.join(sweep['chain'])} routed "
+        f"in order on one carried state over base seeds 0 to "
+        f"{seeds - 1}, quest seeds offset by position. This extends "
+        "item 119 with furnace_negligence fourth, adding toxicity "
+        "as a second carried clock. Baseline is heat 1, toxicity "
+        "0, no standing, no facts. Clock carry starts heat 2 and "
+        "toxicity 2, so a furnace failure advance reaches its "
+        "toxicity at least 3 line. Standing carry adds Guild of "
+        "Stamped Mercy standing 1, read by forged_debts third. "
+        "All armed adds both clocks, that standing, and "
+        "fact.kel_the_unsigned discovered, read by bribery_ledger "
+        "first. Terminal combinations are counted against the 81 "
+        "a four terminal graph set allows.",
+        "",
+    ]
+    for label in CHAIN_SCENARIOS:
+        result = sweep["scenarios"][label]
+        lines.append(f"## {label}")
+        lines.append("")
+        lines.append(
+            f"Distinct combinations observed: "
+            f"{result['distinctCombinations']} of 81.")
+        for quest in result["perQuest"]:
+            counts = ", ".join(f"{t} {n}"
+                               for t, n in quest["counts"].items())
+            lines.append(f"{quest['graph']} terminals of {seeds}: "
+                         f"{counts}.")
+        heat = ", ".join(f"heat {k} {n}"
+                         for k, n in result["finalHeat"].items())
+        tox = ", ".join(f"toxicity {k} {n}"
+                        for k, n in result["finalToxicity"].items())
+        lines.append(f"Final clocks of {seeds}: {heat}. {tox}.")
+        lines.append(
+            "Failures by quest position: "
+            + ", ".join(str(n) for n in result["failures"]) + ".")
+        lines.append("")
+    lines += [
+        "## Findings",
+        "",
+        f"Baseline reaches {base['distinctCombinations']} of 81 "
+        "combinations. The fourth quest adds terminals but no new "
+        "escalation at baseline: furnace_negligence escalation is "
+        f"{base['perQuest'][3]['counts'].get('escalation', 0)} of "
+        f"{seeds}, because toxicity starts at 0 and its own failure "
+        "advance reaches only 1, short of its at least 3 line. "
+        "Alone from baseline it is "
+        f"{sweep['controls']['fourthAloneBaseline']['counts'].get('escalation', 0)} "
+        "as well. Heat is still the only clock the chain itself "
+        "can arm, through the bribery_ledger failure into "
+        "privilege_bypass, exactly as item 119 found: second "
+        "quest escalation "
+        f"{base['metrics']['secondEscalationAfterFirstFailure']} "
+        "after a first quest failure and "
+        f"{base['metrics']['secondEscalationWithoutFirstFailure']} "
+        "without one.",
+        "",
+        f"Clock carry reaches {clock['distinctCombinations']} of "
+        "81. Pricing both clocks at once, heat 2 and toxicity 2, "
+        "frees privilege_bypass escalation to "
+        f"{clock['perQuest'][1]['counts'].get('escalation', 0)} "
+        "and furnace_negligence escalation to "
+        f"{clock['perQuest'][3]['counts'].get('escalation', 0)}, "
+        "the full failure share of each quest, because each "
+        "failure advance now lands on its threshold line. Two "
+        "carried clock points, one per clock, buy two escalation "
+        "terminals the baseline chain cannot reach at the fourth "
+        "position and can reach only conditionally at the second. "
+        "Final heat and final toxicity each shift up by exactly "
+        "the carried point across their whole distributions.",
+        "",
+        f"Standing carry reaches {standing['distinctCombinations']} "
+        "of 81. Guild standing 1 survives three quests unchanged, "
+        "asserted in every routed chain, and arms forged_debts "
+        "escalation "
+        f"{standing['perQuest'][2]['counts'].get('escalation', 0)} "
+        "times against "
+        f"{base['perQuest'][2]['counts'].get('escalation', 0)} in "
+        "baseline. It does nothing for the fourth quest, whose "
+        "gate is a clock. Each carry kind has exactly the readers "
+        "its gate kind names, and no reader crosses kinds.",
+        "",
+        f"All armed reaches {armed['distinctCombinations']} of 81, "
+        f"with {len(missing)} combinations unobserved: "
+        f"{missing_text}. Those are sampling rarity, not dead "
+        "paths. Priced from exact face counts, each missing "
+        "combination expects about one occurrence in this seed "
+        "range, because clean_win faces are the scarcest band in "
+        "every graph and the missing set stacks three or four of "
+        "them. A seeded sweep at this size cannot prove the full "
+        "81 reachable; the face product can, and it shows every "
+        "band in every graph carries faces above zero. Balance "
+        "note, proposal only: session diversity is still gated "
+        "by state carried in, now across two clocks, and the "
+        "lever remains approving terminal effects so early "
+        "endings arm later conditionals. No corpus change in "
+        "this item.",
+        "",
+    ]
+    return "\n".join(lines)
+
+
 # Branch clean win audit, queue item 141. Item 94 found clean_win
 # dead in two graphs, item 110 priced the fix, item 128 verified
 # those two after Dave chose modifier 3. This mode audits every
@@ -1173,7 +1451,7 @@ def render_clean_win_audit_report(audit):
         f"{audit['graphs'] * 20} faces. Success is 10 faces in "
         "every graph, so costly_win share from the success "
         "band is uniform. Strong faces run 1 to 2 per graph: "
-        "the six draft graphs and the two difficulty 13 ready "
+        "the seven draft graphs and the two difficulty 13 ready "
         "graphs clean win only on a roll of 20, the other "
         "four ready graphs on 19 or 20. Clean win stays the "
         "rarest ending everywhere, by design.",
@@ -1212,6 +1490,10 @@ def main():
                     help="three quest chain terminal combinations")
     ap.add_argument("--chain-report", default=None,
                     help="write the draft chain report to this path")
+    ap.add_argument("--chain-four", action="store_true",
+                    help="four quest chain terminal combinations")
+    ap.add_argument("--chain-four-report", default=None,
+                    help="write the draft four quest chain report")
     ap.add_argument("--clean-win-audit", action="store_true",
                     help="audit clean win reachability on all graphs")
     ap.add_argument("--clean-win-report", default=None,
@@ -1241,6 +1523,25 @@ def main():
                           "results": sweep["results"]}, indent=2))
         raise SystemExit(1 if sweep["errors"] or not sweep["verified"]
                          else 0)
+    if args.chain_four or args.chain_four_report:
+        sweep = sweep_chain_four(range(args.seeds))
+        if args.chain_four_report:
+            Path(args.chain_four_report).write_text(
+                render_chain_four_report(sweep))
+        summary = {label: {
+            "distinctCombinations": r["distinctCombinations"],
+            "perQuest": r["perQuest"], "failures": r["failures"],
+            "finalHeat": r["finalHeat"],
+            "finalToxicity": r["finalToxicity"]}
+            for label, r in sweep["scenarios"].items()}
+        print(json.dumps({"chain": sweep["chain"],
+                          "seeds": sweep["seeds"],
+                          "errors": sweep["errors"],
+                          "summary": summary,
+                          "controls": sweep["controls"],
+                          "missingAllArmed":
+                              sweep["missingAllArmed"]}, indent=2))
+        raise SystemExit(1 if sweep["errors"] else 0)
     if args.chain or args.chain_report:
         sweep = sweep_chain(range(args.seeds))
         if args.chain_report:

@@ -1,4 +1,4 @@
-"""Tests for the human play packets, queue items 105, 113, 125, 134, and 140."""
+"""Tests for the human play packets, queue items 105, 113, 125, 134, 140, and 147."""
 import unittest
 
 from corpus_loader import by_id
@@ -130,6 +130,29 @@ class HumanPlayPacketTest(unittest.TestCase):
         self.assertIn("1d20 plus 3 against difficulty 13", text)
         objects = by_id()
         quest = objects["quest.forged_debts"]
+        held = [quest, objects[quest["locationId"]],
+                objects[quest["clientId"]]]
+        for truth in hidden_truths(held):
+            self.assertNotIn(truth, text)
+
+    def test_packet_six_furnace_negligence(self):
+        text = build_packet(
+            "quest.furnace_negligence", "table.furnace_belt_rumor",
+            packet_id="vantarum.synthesis.human_play_packet_six_64",
+            name="Human Play Packet Six", item=147,
+            received="2026-12-31",
+            focus=["Toxicity conditional: escalation at toxicity 3."])
+        self.assertIn("id: vantarum.synthesis.human_play_packet_six_64", text)
+        self.assertIn("# Human Play Packet Six", text)
+        self.assertIn("Queue item 147", text)
+        self.assertIn("copy_pressure_map", text)
+        self.assertIn("clock_at_least", text)
+        self.assertIn("clock toxicity plus 1", text)
+        self.assertIn("Furnace Belt Rumor Table", text)
+        self.assertIn("status ready", text)
+        self.assertIn("1d20 plus 3 against difficulty 12", text)
+        objects = by_id()
+        quest = objects["quest.furnace_negligence"]
         held = [quest, objects[quest["locationId"]],
                 objects[quest["clientId"]]]
         for truth in hidden_truths(held):

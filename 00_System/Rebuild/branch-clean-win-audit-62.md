@@ -22,91 +22,98 @@ Method: every quest branch graph on disk, ready and draft alike, audited three w
 ## bribery_ledger
 
 Status ready. Check modifier 3, difficulty 12. Faces of 20: strong 2, success 10, failure 8. clean_win rolls: 19, 20.
-Baseline terminals of 10000: clean_win 1021, costly_win 8979, escalation 0.
-Armed terminals of 10000: clean_win 1021, costly_win 4904, escalation 4075.
+Baseline terminals of 1000: clean_win 97, costly_win 903, escalation 0.
+Armed terminals of 1000: clean_win 97, costly_win 495, escalation 408.
 Unreachable terminals: none.
 
 ## forged_debts
 
 Status ready. Check modifier 3, difficulty 13. Faces of 20: strong 1, success 10, failure 9. clean_win rolls: 20.
-Baseline terminals of 10000: clean_win 509, costly_win 9491, escalation 0.
-Armed terminals of 10000: clean_win 509, costly_win 4940, escalation 4551.
+Baseline terminals of 1000: clean_win 53, costly_win 947, escalation 0.
+Armed terminals of 1000: clean_win 53, costly_win 493, escalation 454.
 Unreachable terminals: none.
 
 ## furnace_negligence
 
 Status ready. Check modifier 3, difficulty 12. Faces of 20: strong 2, success 10, failure 8. clean_win rolls: 19, 20.
-Baseline terminals of 10000: clean_win 1021, costly_win 8979, escalation 0.
-Armed terminals of 10000: clean_win 1021, costly_win 4904, escalation 4075.
+Baseline terminals of 1000: clean_win 97, costly_win 903, escalation 0.
+Armed terminals of 1000: clean_win 97, costly_win 495, escalation 408.
 Unreachable terminals: none.
 
 ## managed_water
 
 Status ready. Check modifier 2, difficulty 11. Faces of 20: strong 2, success 10, failure 8. clean_win rolls: 19, 20.
-Baseline terminals of 10000: clean_win 1021, costly_win 8979, escalation 0.
-Armed terminals of 10000: clean_win 1021, costly_win 4904, escalation 4075.
+Baseline terminals of 1000: clean_win 97, costly_win 903, escalation 0.
+Armed terminals of 1000: clean_win 97, costly_win 495, escalation 408.
 Unreachable terminals: none.
 
 ## privilege_bypass
 
 Status ready. Check modifier 3, difficulty 13. Faces of 20: strong 1, success 10, failure 9. clean_win rolls: 20.
-Baseline terminals of 10000: clean_win 509, costly_win 4940, escalation 4551.
-Armed terminals of 10000: clean_win 509, costly_win 4940, escalation 4551.
+Baseline terminals of 1000: clean_win 53, costly_win 493, escalation 454.
+Armed terminals of 1000: clean_win 53, costly_win 493, escalation 454.
 Unreachable terminals: none.
 
 ## succession_voices
 
 Status ready. Check modifier 3, difficulty 12. Faces of 20: strong 2, success 10, failure 8. clean_win rolls: 19, 20.
-Baseline terminals of 10000: clean_win 1021, costly_win 8979, escalation 0.
-Armed terminals of 10000: clean_win 1021, costly_win 4904, escalation 4075.
+Baseline terminals of 1000: clean_win 97, costly_win 903, escalation 0.
+Armed terminals of 1000: clean_win 97, costly_win 495, escalation 408.
 Unreachable terminals: none.
 
 ## the_cold_safe_receipt
 
 Status draft. Check modifier 2, difficulty 12. Faces of 20: strong 1, success 10, failure 9. clean_win rolls: 20.
-Baseline terminals of 10000: clean_win 509, costly_win 9491, escalation 0.
-Armed terminals of 10000: clean_win 509, costly_win 4940, escalation 4551.
+Baseline terminals of 1000: clean_win 53, costly_win 947, escalation 0.
+Armed terminals of 1000: clean_win 53, costly_win 493, escalation 454.
 Unreachable terminals: none.
 
 ## the_hand_that_prayed_twice
 
 Status draft. Check modifier 2, difficulty 12. Faces of 20: strong 1, success 10, failure 9. clean_win rolls: 20.
-Baseline terminals of 10000: clean_win 509, costly_win 9491, escalation 0.
-Armed terminals of 10000: clean_win 509, costly_win 4940, escalation 4551.
+Baseline terminals of 1000: clean_win 53, costly_win 947, escalation 0.
+Armed terminals of 1000: clean_win 53, costly_win 493, escalation 454.
 Unreachable terminals: none.
 
 ## the_mournlight_manifest
 
 Status draft. Check modifier 2, difficulty 12. Faces of 20: strong 1, success 10, failure 9. clean_win rolls: 20.
-Baseline terminals of 10000: clean_win 509, costly_win 9491, escalation 0.
-Armed terminals of 10000: clean_win 509, costly_win 4940, escalation 4551.
+Baseline terminals of 1000: clean_win 53, costly_win 947, escalation 0.
+Armed terminals of 1000: clean_win 53, costly_win 493, escalation 454.
+Unreachable terminals: none.
+
+## the_ninth_bell_count
+
+Status draft. Check modifier 2, difficulty 12. Faces of 20: strong 1, success 10, failure 9. clean_win rolls: 20.
+Baseline terminals of 1000: clean_win 53, costly_win 947, escalation 0.
+Armed terminals of 1000: clean_win 53, costly_win 493, escalation 454.
 Unreachable terminals: none.
 
 ## the_short_ration_verse
 
 Status draft. Check modifier 2, difficulty 12. Faces of 20: strong 1, success 10, failure 9. clean_win rolls: 20.
-Baseline terminals of 10000: clean_win 509, costly_win 9491, escalation 0.
-Armed terminals of 10000: clean_win 509, costly_win 4940, escalation 4551.
+Baseline terminals of 1000: clean_win 53, costly_win 947, escalation 0.
+Armed terminals of 1000: clean_win 53, costly_win 493, escalation 454.
 Unreachable terminals: none.
 
 ## the_unweighed_ash
 
 Status draft. Check modifier 2, difficulty 12. Faces of 20: strong 1, success 10, failure 9. clean_win rolls: 20.
-Baseline terminals of 10000: clean_win 509, costly_win 9491, escalation 0.
-Armed terminals of 10000: clean_win 509, costly_win 4940, escalation 4551.
+Baseline terminals of 1000: clean_win 53, costly_win 947, escalation 0.
+Armed terminals of 1000: clean_win 53, costly_win 493, escalation 454.
 Unreachable terminals: none.
 
 ## the_wet_confession
 
 Status draft. Check modifier 2, difficulty 12. Faces of 20: strong 1, success 10, failure 9. clean_win rolls: 20.
-Baseline terminals of 10000: clean_win 509, costly_win 9491, escalation 0.
-Armed terminals of 10000: clean_win 509, costly_win 4940, escalation 4551.
+Baseline terminals of 1000: clean_win 53, costly_win 947, escalation 0.
+Armed terminals of 1000: clean_win 53, costly_win 493, escalation 454.
 Unreachable terminals: none.
 
 ## Findings
 
-No unreachable terminal in any of the 12 graphs. Every graph reaches clean_win, costly_win, and escalation, clean_win and costly_win in baseline, escalation when its conditional is armed. The item 94 dead terminal finding is closed across the whole set, not only in the two graphs item 128 verified.
+No unreachable terminal in any of the 13 graphs. Every graph reaches clean_win, costly_win, and escalation, clean_win and costly_win in baseline, escalation when its conditional is armed. The item 94 dead terminal finding is closed across the whole set, not only in the two graphs item 128 verified.
 
-Face totals across 12 graphs: strong 16, success 120, failure 104 of 240 faces. Success is 10 faces in every graph, so costly_win share from the success band is uniform. Strong faces run 1 to 2 per graph: the six draft graphs and the two difficulty 13 ready graphs clean win only on a roll of 20, the other four ready graphs on 19 or 20. Clean win stays the rarest ending everywhere, by design.
+Face totals across 13 graphs: strong 17, success 130, failure 113 of 260 faces. Success is 10 faces in every graph, so costly_win share from the success band is uniform. Strong faces run 1 to 2 per graph: the seven draft graphs and the two difficulty 13 ready graphs clean win only on a roll of 20, the other four ready graphs on 19 or 20. Clean win stays the rarest ending everywhere, by design.
 
 Escalation remains state gated, never a dice outcome. It routes in baseline only where the failure clock advance itself crosses the conditional line, and takes the full failure share in every graph once armed. A graph added later with a check line that zeroes a face band, or a terminal no band leads to, fails this audit by name. No corpus change in this item, no tuning proposed.

@@ -1,7 +1,7 @@
 """Terminal effects canvas tests, queue item 102.
 
 make_terminal_effects_canvas generates the canvas from the item
-97 proposal data, 36 terminals with one node per proposed effect,
+97 proposal data, 39 terminals with one node per proposed effect,
 and refuses orphan nodes. The proposal label stays on the group
 and on every quest header, so the canvas never reads as canon.
 """
@@ -30,16 +30,16 @@ class TerminalEffectsCanvasTests(unittest.TestCase):
                         for effect in PROPOSED[name][node]]
 
     def test_counts_thirty_six_terminals(self):
-        self.assertEqual(len(self.graphs), 12)
+        self.assertEqual(len(self.graphs), 13)
         terminals = sum(len(PROPOSED[name]) for name in PROPOSED)
-        self.assertEqual(terminals, 36)
+        self.assertEqual(terminals, 39)
         # One group, one header and three terminals per graph,
         # one node per proposed effect.
         self.assertEqual(len(self.canvas.nodes),
-                         1 + 12 * 4 + len(self.effects))
+                         1 + 13 * 4 + len(self.effects))
         # Header to terminal edges plus terminal to effect edges.
         self.assertEqual(len(self.canvas.edges),
-                         36 + len(self.effects))
+                         39 + len(self.effects))
 
     def test_zero_orphans_and_report(self):
         self.assertEqual(maker.orphan_nodes(self.canvas), [])
@@ -59,7 +59,7 @@ class TerminalEffectsCanvasTests(unittest.TestCase):
         joined = "\n".join(texts)
         self.assertEqual(
             joined.count("Effects land nowhere until Dave "
-                         "approves item 97."), 12)
+                         "approves item 97."), 13)
         self.assertIn("Graph status draft", joined)
         self.assertEqual(joined.count("Graph status ready"), 6)
 
@@ -75,7 +75,7 @@ class TerminalEffectsCanvasTests(unittest.TestCase):
     def test_edge_labels_carry_terminal_and_kind(self):
         labels = Counter(e.label for e in self.canvas.edges)
         for terminal in TERMINALS:
-            self.assertEqual(labels[terminal.replace("_", " ")], 12)
+            self.assertEqual(labels[terminal.replace("_", " ")], 13)
         for kind, count in Counter(e["kind"]
                                    for e in self.effects).items():
             self.assertEqual(labels[kind], count)

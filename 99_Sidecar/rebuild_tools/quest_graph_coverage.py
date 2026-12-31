@@ -19,12 +19,13 @@ REPORT = ROOT / "quest-graph-coverage-60.md"
 # Named exceptions: quest id to the reason it has no branch graph yet.
 # Remove the entry in the same run that adds the graph. The audit
 # errors on a stale exception, an unknown quest, or an empty reason.
-# Item 139 added quest.the_ninth_bell_count in content batch
-# nine. Its branch graph is a future queue item, named here so
-# the gap is a gate and not a silent hole.
+# Item 145 emptied this list. Item 146 added the Gate Book Names
+# draft quest, so it carries a named exception until its branch
+# graph is built under queue item 151.
 EXCEPTIONS = {
-    "quest.the_ninth_bell_count":
-        "batch nine quest, branch graph queued in planning",
+    "quest.the_gate_book_names": (
+        "draft quest from content expansion batch ten, item 146, "
+        "branch graph queued as item 151"),
 }
 
 

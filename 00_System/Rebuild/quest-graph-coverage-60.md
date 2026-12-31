@@ -19,9 +19,9 @@ Queue item 135, 2026-12-30. Draft, bespoke only, origin claude_draft, awaiting D
 
 ## Counts
 
-Quests 13, branch graphs 12, covered 12, named exceptions 1, uncovered 0, errors 0.
+Quests 14, branch graphs 13, covered 13, named exceptions 1, uncovered 0, errors 0.
 
-Graph status: {'draft': 6, 'ready': 6}. Export quest branches runtime 12, voyage 6, barred 6. Barred graphs are the draft graphs, named in the export report and absent from the Voyage export.
+Graph status: {'draft': 7, 'ready': 6}. Export quest branches runtime 13, voyage 6, barred 7. Barred graphs are the draft graphs, named in the export report and absent from the Voyage export.
 
 ## Coverage
 
@@ -32,9 +32,10 @@ Graph status: {'draft': 6, 'ready': 6}. Export quest branches runtime 12, voyage
 - quest.privilege_bypass (ready): quest_branch.privilege_bypass (ready).
 - quest.succession_voices (ready): quest_branch.succession_voices (ready).
 - quest.the_cold_safe_receipt (ready): quest_branch.the_cold_safe_receipt (draft).
+- quest.the_gate_book_names (draft): no graph. Exception: draft quest from content expansion batch ten, item 146, branch graph queued as item 151
 - quest.the_hand_that_prayed_twice (ready): quest_branch.the_hand_that_prayed_twice (draft).
 - quest.the_mournlight_manifest (ready): quest_branch.the_mournlight_manifest (draft).
-- quest.the_ninth_bell_count (draft): no graph. Exception: batch nine quest, branch graph queued in planning
+- quest.the_ninth_bell_count (draft): quest_branch.the_ninth_bell_count (draft).
 - quest.the_short_ration_verse (draft): quest_branch.the_short_ration_verse (draft).
 - quest.the_unweighed_ash (ready): quest_branch.the_unweighed_ash (draft).
 - quest.the_wet_confession (draft): quest_branch.the_wet_confession (draft).

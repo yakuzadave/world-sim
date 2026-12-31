@@ -29,7 +29,7 @@ One open rule: clock relief. Two proposed terminals relieve heat. At heat 0 the 
 
 ## Proposed effects
 
-36 terminals across 12 graphs, validation errors 0, dry run baseline heat 2 toxicity 2, every terminal committed through the runtime validator: True.
+39 terminals across 13 graphs, validation errors 0, dry run baseline heat 2 toxicity 2, every terminal committed through the runtime validator: True.
 
 ## bribery_ledger
 
@@ -245,6 +245,30 @@ Gravewater Kin standing opens the kin registry before the audit lands. The false
 - heat +2, the manifest office loses face in front of the queue.
 - standing faction.municipal_enclosure -1, the false hand is named from the kin registry page.
 - debt 1 to faction.gravewater_kin, the registry opening carries a price.
+
+## the_ninth_bell_count
+
+### clean_win
+
+The cage brake settles on the missing bell in front of the lift crew, loads against shifts with nowhere left to hide. Coil Mother Jan gets her count posted whole, the clerk hands over the dry stamp, and the queue is paid for every bell it worked.
+
+- standing faction.free_coil_union +1, the cage brake settles on the missing bell in front of the lift crew.
+- fact fact.furnace_nine to discovered, loads against shifts with nowhere left to hide.
+
+### costly_win
+
+The count settles for this bell cycle, paid for with your name entered in the tally cage book beside the short shift. The missing bell is accounted for, the clerk keeps the stamp under your count, and the lift crew learns whose name to call when the next cycle comes up short.
+
+- debt 1 to faction.free_coil_union, your name in the tally cage book beside the short shift.
+- fact fact.furnace_nine to suspected, the clerk keeps the stamp under your count.
+
+### escalation
+
+Free Coil standing carries the count past the tally cage. The Union reads the short bell aloud at the quota board as a grievance with the clerk named, the cage posts bells against shifts in public, and every cycle at Furnace Nine is counted twice from now on, once by the Combine and once by the crew.
+
+- heat +2, the short bell read aloud at the quota board with the clerk named.
+- standing faction.helix_furnace_combine -1, the cage posts bells against shifts in public.
+- debt 1 to faction.free_coil_union, the public count carries a price.
 
 ## the_short_ration_verse
 

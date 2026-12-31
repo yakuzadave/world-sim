@@ -1,4 +1,4 @@
-"""Tests for save slot export import round trip, queue item 142."""
+"""Tests for save slot portable bundles, queue items 142 and 148."""
 import copy
 import io
 import json
@@ -23,6 +23,19 @@ SECRET = "fact.secret_round_trip_probe"
 
 
 class SaveSlotPortableTest(unittest.TestCase):
+    def run_cli(self, argv):
+        out = io.StringIO()
+        with redirect_stdout(out):
+            code = main(argv)
+        return code, out.getvalue()
+
+    def seed_slot(self, root, heat=2):
+        save_slots.save_slot(
+            "slot1",
+            {"clocks": {"heat": heat, "toxicity": 0},
+             "suspectedIds": [SECRET]},
+            root=str(root))
+
     def test_audit_cases_all_equal_and_secret_count_only(self):
         result = audit()
         self.assertEqual(result["errors"], [])
@@ -166,6 +179,141 @@ class SaveSlotPortableTest(unittest.TestCase):
                     self.assertEqual(main(), 0)
             self.assertEqual(save_slots.list_slots(root=str(target)),
                              ["slot1"])
+
+    def test_cli_subcommand_export_import_round_trip(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "source"
+            target = Path(tmp) / "target"
+            self.seed_slot(source)
+            bundle_path = Path(tmp) / "slot1.bundle.json"
+            code, out = self.run_cli(
+                ["export", "slot1", str(bundle_path),
+                 "--root", str(source)])
+            self.assertEqual(code, 0)
+            self.assertEqual(json.loads(out)["exported"], "slot1")
+            self.assertNotIn(SECRET, out)
+            self.assertIn(SECRET, bundle_path.read_text())
+            code, out = self.run_cli(
+                ["import", str(bundle_path), "--root", str(target)])
+            self.assertEqual(code, 0)
+            self.assertEqual(json.loads(out)["imported"], "slot1")
+            self.assertNotIn(SECRET, out)
+            self.assertEqual(
+                canonical(save_slots.load_slot("slot1", root=str(source))),
+                canonical(save_slots.load_slot("slot1", root=str(target))))
+
+    def test_cli_export_overwrite_refused_then_allowed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "source"
+            self.seed_slot(source)
+            bundle_path = Path(tmp) / "slot1.bundle.json"
+            bundle_path.write_text("KEEP")
+            code, out = self.run_cli(
+                ["export", "slot1", str(bundle_path),
+                 "--root", str(source)])
+            self.assertEqual(code, 1)
+            self.assertIn("already exists", json.loads(out)["error"])
+            self.assertEqual(bundle_path.read_text(), "KEEP")
+            with self.assertRaises(FileExistsError):
+                write_export("slot1", bundle_path, root=str(source))
+            code, out = self.run_cli(
+                ["export", "slot1", str(bundle_path),
+                 "--root", str(source), "--overwrite"])
+            self.assertEqual(code, 0)
+            self.assertEqual(json.loads(bundle_path.read_text())["slot"],
+                             "slot1")
+
+    def test_cli_import_overwrite_refused_rename_then_overwrite(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "source"
+            self.seed_slot(source)
+            bundle_path = Path(tmp) / "slot1.bundle.json"
+            code, _out = self.run_cli(
+                ["export", "slot1", str(bundle_path),
+                 "--root", str(source)])
+            self.assertEqual(code, 0)
+            code, out = self.run_cli(
+                ["import", str(bundle_path), "--root", str(source)])
+            self.assertEqual(code, 1)
+            self.assertIn("already exists", json.loads(out)["error"])
+            code, out = self.run_cli(
+                ["import", str(bundle_path), "--root", str(source),
+                 "--name", "slot1_copy"])
+            self.assertEqual(code, 0)
+            self.assertEqual(json.loads(out)["imported"], "slot1_copy")
+            code, out = self.run_cli(
+                ["import", str(bundle_path), "--root", str(source),
+                 "--overwrite"])
+            self.assertEqual(code, 0)
+            self.assertEqual(save_slots.list_slots(root=str(source)),
+                             ["slot1", "slot1_copy"])
+
+    def test_cli_validation_errors_surfaced_without_values(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "target"
+            cases = {
+                "bad_kind": {"kind": "other", "schemaVersion": 1,
+                             "slot": "slot1", "state": {}},
+                "bad_version": {"kind": BUNDLE_KIND, "schemaVersion": 99,
+                                "slot": "slot1", "state": {}},
+                "bad_state": {"kind": BUNDLE_KIND, "schemaVersion": 1,
+                              "slot": "slot1",
+                              "state": {"clocks": {"heat": "hot"},
+                                        "suspectedIds": [SECRET]}},
+            }
+            for label, bundle in cases.items():
+                path = Path(tmp) / f"{label}.json"
+                path.write_text(json.dumps(bundle))
+                code, out = self.run_cli(
+                    ["import", str(path), "--root", str(target)])
+                self.assertEqual(code, 1, label)
+                self.assertIn("error", json.loads(out), label)
+                self.assertNotIn(SECRET, out, label)
+            broken = Path(tmp) / "broken.json"
+            broken.write_text("{not json " + SECRET)
+            code, out = self.run_cli(
+                ["import", str(broken), "--root", str(target)])
+            self.assertEqual(code, 1)
+            self.assertIn("not valid JSON", json.loads(out)["error"])
+            self.assertNotIn(SECRET, out)
+            self.assertEqual(save_slots.list_slots(root=str(target)), [])
+
+    def test_cli_usage_conflicts_are_errors_not_silent(self):
+        conflict_sets = (
+            ["--export-to", "a.json", "--import-from", "b.json",
+             "--slot", "slot1"],
+            ["--slot", "slot1"],
+            ["--name", "landed"],
+            ["--overwrite"],
+            ["--export-to", "a.json"],
+            ["--export-to", "a.json", "--slot", "slot1",
+             "--report", "r.md"],
+            ["--import-from", "b.json", "--slot", "slot1"],
+            ["audit", "--overwrite"],
+        )
+        for argv in conflict_sets:
+            code, out = self.run_cli(argv)
+            self.assertEqual(code, 2, argv)
+            self.assertIn("error", json.loads(out), argv)
+
+    def test_cli_filesystem_failures_are_json_errors(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "source"
+            self.seed_slot(source)
+            cases = (
+                ["export", "missing", str(Path(tmp) / "o.json"),
+                 "--root", str(source)],
+                ["export", "slot1", tmp, "--root", str(source),
+                 "--overwrite"],
+                ["import", tmp, "--root", str(source)],
+                ["import", str(Path(tmp) / "missing.json"),
+                 "--root", str(source)],
+            )
+            for argv in cases:
+                code, out = self.run_cli(argv)
+                self.assertEqual(code, 1, argv)
+                self.assertIn("error", json.loads(out), argv)
+                self.assertNotIn(SECRET, out, argv)
 
 
 if __name__ == "__main__":

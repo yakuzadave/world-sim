@@ -1,14 +1,14 @@
 import unittest
 
-from branch_sweep import (armed_state, audit_all_graphs, audit_graph, chain_scenario_state,
+from branch_sweep import (armed_state, audit_all_graphs, audit_graph, chain_four_scenario_state, chain_scenario_state,
                           clock_start_state, describe_condition,
-                          face_counts, face_counts_for, render_chain_report,
+                          face_counts, face_counts_for, render_chain_four_report, render_chain_report,
                           render_clean_win_audit_report, render_clock_report,
                           render_modifier3_report,
                           render_report,
                           render_sensitivity_report, sensitivity_graph,
                           sweep_all, sweep_all_clock_starts,
-                          sweep_all_sensitivity, sweep_chain, sweep_modifier3,
+                          sweep_all_sensitivity, sweep_chain, sweep_chain_four, sweep_modifier3,
                           sweep_clock_starts, sweep_graph)
 from quest_branches import load_graphs
 
@@ -20,7 +20,7 @@ class BranchSweepTests(unittest.TestCase):
         cls.graphs = load_graphs()
 
     def test_twelve_graphs_zero_errors_counts_sum_to_seeds(self):
-        self.assertEqual(self.sweep["graphs"], 12)
+        self.assertEqual(self.sweep["graphs"], 13)
         self.assertEqual(self.sweep["errors"], [])
         for result in self.sweep["results"].values():
             for label in ("baseline", "armed"):
@@ -98,7 +98,7 @@ class ClockStartSweepTests(unittest.TestCase):
         cls.graphs = load_graphs()
 
     def test_nine_cells_per_graph_counts_sum_to_seeds(self):
-        self.assertEqual(self.sweep["graphs"], 12)
+        self.assertEqual(self.sweep["graphs"], 13)
         self.assertEqual(self.sweep["errors"], [])
         for result in self.sweep["results"].values():
             self.assertEqual(len(result["cells"]), 9)
@@ -168,7 +168,7 @@ class ClockStartSweepTests(unittest.TestCase):
         report = render_clock_report(self.sweep)
         self.assertIn("status: draft", report)
         self.assertIn("origin: claude_draft", report)
-        self.assertIn("Crisis reset share is 0 in all 108 cells", report)
+        self.assertIn("Crisis reset share is 0 in all 117 cells", report)
         self.assertNotIn("\u2014", report)
 
 
@@ -179,7 +179,7 @@ class SensitivitySweepTests(unittest.TestCase):
         cls.graphs = load_graphs()
 
     def test_twelve_graphs_zero_errors_faces_sum_to_twenty(self):
-        self.assertEqual(self.sweep["graphs"], 12)
+        self.assertEqual(self.sweep["graphs"], 13)
         self.assertEqual(self.sweep["errors"], [])
         for result in self.sweep["results"].values():
             for data in result["options"].values():
@@ -308,6 +308,57 @@ class SensitivitySweepTests(unittest.TestCase):
                         chain=("bribery_ledger", "privilege_bypass",
                                "nope"))
 
+    def test_chain_four_counts_and_second_clock(self):
+        sweep = sweep_chain_four(range(1000), graphs=self.graphs)
+        self.assertEqual(sweep["chain"][-1], "furnace_negligence")
+        for result in sweep["scenarios"].values():
+            self.assertEqual(sum(result["combinations"].values()), 1000)
+            self.assertLessEqual(result["distinctCombinations"], 81)
+            self.assertEqual(sum(result["finalToxicity"].values()), 1000)
+            self.assertTrue(result["standingPreserved"])
+            self.assertTrue(result["factsPreserved"])
+        base = sweep["scenarios"]["baseline"]
+        clock = sweep["scenarios"]["clock_carry"]
+        # Toxicity starts at 0, so the fourth quest cannot escalate
+        # at baseline. Carried toxicity 2 frees its full failure
+        # share, and heat carry does the same for quest two.
+        self.assertEqual(base["perQuest"][3]["counts"]["escalation"], 0)
+        self.assertEqual(
+            sweep["controls"]["fourthAloneBaseline"]["counts"]
+            ["escalation"], 0)
+        self.assertEqual(clock["perQuest"][3]["counts"]["escalation"],
+                         clock["failures"][3])
+        self.assertEqual(clock["perQuest"][1]["counts"]["escalation"],
+                         clock["failures"][1])
+        self.assertGreater(clock["distinctCombinations"],
+                           base["distinctCombinations"])
+
+    def test_chain_four_missing_priced_by_faces(self):
+        sweep = sweep_chain_four(range(10000), graphs=self.graphs)
+        armed = sweep["scenarios"]["all_armed"]
+        self.assertEqual(armed["distinctCombinations"]
+                         + len(sweep["missingAllArmed"]), 81)
+        for missing in sweep["missingAllArmed"]:
+            self.assertGreater(missing["expectedCount"], 0)
+            self.assertLessEqual(missing["expectedCount"], 1.25)
+            self.assertGreaterEqual(
+                missing["combination"].count("clean_win"), 3)
+        with self.assertRaises(ValueError):
+            chain_four_scenario_state("nope")
+        with self.assertRaises(ValueError):
+            sweep_chain_four(range(2), graphs=self.graphs,
+                             chain=("bribery_ledger", "forged_debts",
+                                    "furnace_negligence"))
+
+    def test_chain_four_report_draft(self):
+        sweep = sweep_chain_four(range(1000), graphs=self.graphs)
+        report = render_chain_four_report(sweep)
+        self.assertIn("status: draft", report)
+        self.assertIn("origin: claude_draft", report)
+        self.assertIn("furnace_negligence", report)
+        self.assertIn("sampling rarity, not dead", report)
+        self.assertNotIn("\u2014", report)
+
     def test_chain_report_draft_and_carry_findings(self):
         sweep = sweep_chain(range(1000), graphs=self.graphs)
         report = render_chain_report(sweep)
@@ -330,7 +381,7 @@ class Modifier3VerificationTests(unittest.TestCase):
         cls.sweep = sweep_modifier3(range(10000))
 
     def test_verified_both_graphs_modifier_3(self):
-        self.assertEqual(self.sweep["graphs"], 12)
+        self.assertEqual(self.sweep["graphs"], 13)
         self.assertEqual(self.sweep["errors"], [])
         self.assertTrue(self.sweep["verified"])
         self.assertEqual(sorted(self.sweep["results"]),
@@ -380,14 +431,14 @@ class CleanWinAuditTests(unittest.TestCase):
     def setUpClass(cls):
         cls.audit = audit_all_graphs(range(10000))
 
-    def test_all_twelve_graphs_verified_no_unreachable(self):
-        self.assertEqual(self.audit["graphs"], 12)
+    def test_all_thirteen_graphs_verified_no_unreachable(self):
+        self.assertEqual(self.audit["graphs"], 13)
         self.assertEqual(self.audit["errors"], [])
         self.assertTrue(self.audit["verified"])
         self.assertEqual(self.audit["unreachableTerminals"], 0)
         self.assertEqual(self.audit["faceTotals"],
-                         {"strong_success": 16, "success": 120,
-                          "failure": 104})
+                         {"strong_success": 17, "success": 130,
+                          "failure": 113})
         for result in self.audit["results"].values():
             self.assertEqual(result["unreachable"], [])
             self.assertGreater(result["faces"]["strong_success"], 0)
@@ -426,5 +477,5 @@ class CleanWinAuditTests(unittest.TestCase):
         self.assertIn("status: draft", report)
         self.assertIn("origin: claude_draft", report)
         self.assertIn("No unreachable terminal", report)
-        self.assertIn("strong 16, success 120, failure 104", report)
+        self.assertIn("strong 17, success 130, failure 113", report)
         self.assertNotIn("\u2014", report)

@@ -1,4 +1,4 @@
-"""Save slot export import round trip audit, queue item 142.
+"""Save slot export import round trip audit, queue items 142 and 148.
 
 A save slot used to live only as a file under saves. Moving a
 campaign to another machine, or handing a slot to a fresh vault,
@@ -17,6 +17,15 @@ rule. Import refuses to overwrite an existing slot unless the
 caller says so, and a malformed chain position is rejected by the
 same position validator the resume path uses, so an imported slot
 cannot strand a chain halfway.
+
+Queue item 148 audits the command line over the same functions.
+Export and import are subcommands, with the item 142 flags kept
+working. Export refuses to overwrite an existing bundle file
+unless told to, conflicting or orphaned flags are usage errors
+instead of being silently ignored, filesystem failures surface as
+one JSON error line rather than a traceback, and validation
+errors name the failing field without echoing bundle values, so
+suspected fact IDs never reach stdout.
 """
 import argparse
 import copy
@@ -49,10 +58,18 @@ def export_bundle(name, root=None):
             "slot": name, "state": canonical(state)}
 
 
-def write_export(name, path, root=None):
-    """Export one slot to a bundle file. Returns the bundle."""
+def write_export(name, path, root=None, overwrite=False):
+    """Export one slot to a bundle file. Returns the bundle.
+
+    An existing target file is refused unless overwrite, matching
+    the import side, so a bundle already on disk is never
+    silently replaced.
+    """
+    target = Path(path)
+    if target.exists() and not overwrite:
+        raise FileExistsError(f"bundle file already exists: {path}")
     bundle = export_bundle(name, root=root)
-    Path(path).write_text(json.dumps(bundle, indent=2) + "\n")
+    target.write_text(json.dumps(bundle, indent=2) + "\n")
     return bundle
 
 
@@ -77,7 +94,19 @@ def validate_bundle(bundle):
     state = bundle.get("state")
     if not isinstance(state, dict):
         raise ValueError("bundle state must be an object")
-    model = CampaignState(**copy.deepcopy(state))
+    try:
+        model = CampaignState(**copy.deepcopy(state))
+    except ValueError as error:
+        # Pydantic errors echo the offending input value. Surface
+        # field paths and messages only, never bundle values, so
+        # suspected fact IDs stay out of logs and stdout.
+        details = getattr(error, "errors", None)
+        if callable(details):
+            parts = [".".join(str(part) for part in item["loc"])
+                     + ": " + item["msg"] for item in details()]
+            raise ValueError(
+                "bundle state invalid: " + "; ".join(parts)) from None
+        raise ValueError("bundle state invalid") from None
     errors = validate_position(canonical(model).get("activeQuest"))
     if errors:
         raise ValueError("; ".join(errors))
@@ -102,7 +131,12 @@ def import_bundle(bundle, name=None, root=None, overwrite=False):
 
 def import_file(path, name=None, root=None, overwrite=False):
     """Import a bundle file written by write_export."""
-    bundle = json.loads(Path(path).read_text())
+    try:
+        bundle = json.loads(Path(path).read_text())
+    except json.JSONDecodeError as error:
+        raise ValueError(
+            f"bundle file is not valid JSON: {error.msg} "
+            f"at line {error.lineno} column {error.colno}") from None
     return import_bundle(bundle, name=name, root=root,
                          overwrite=overwrite)
 
@@ -273,7 +307,7 @@ def audit(root=None, include_synthetic=True):
             result = round_trip(name, root=root)
             result["case"] = "live slot"
             cases.append(result)
-        except (ValueError, FileExistsError) as error:
+        except (ValueError, OSError) as error:
             errors.append(f"{name}: {error}")
     if include_synthetic:
         with tempfile.TemporaryDirectory() as tmp:
@@ -282,7 +316,7 @@ def audit(root=None, include_synthetic=True):
                     result = round_trip(name, root=tmp)
                     result["case"] = label
                     cases.append(result)
-                except (ValueError, FileExistsError) as error:
+                except (ValueError, OSError) as error:
                     errors.append(f"{name}: {error}")
     for result in cases:
         if not result["equal"]:
@@ -371,46 +405,110 @@ def render_report(result, date="2026-12-30"):
     return "\n".join(lines)
 
 
-def main():
-    ap = argparse.ArgumentParser(
-        description="Save slot export import round trip audit")
-    ap.add_argument("--root", default=None)
-    ap.add_argument("--report", default=None,
-                    help="write the draft audit report to this path")
-    ap.add_argument("--slot", default=None,
-                    help="export this slot instead of auditing")
-    ap.add_argument("--export-to", default=None)
-    ap.add_argument("--import-from", default=None)
-    ap.add_argument("--name", default=None,
-                    help="slot name to import under")
-    ap.add_argument("--overwrite", action="store_true")
-    args = ap.parse_args()
-    try:
-        if args.export_to:
-            if not args.slot:
-                print(json.dumps({"error": "slot required"}))
-                return 1
-            bundle = write_export(args.slot, args.export_to,
-                                  root=args.root)
-            print(json.dumps({"exported": bundle["slot"],
-                              "kind": bundle["kind"],
-                              "schemaVersion":
-                                  bundle["schemaVersion"]}, indent=2))
-            return 0
-        if args.import_from:
-            landed = import_file(args.import_from, name=args.name,
-                                 root=args.root,
-                                 overwrite=args.overwrite)
-            print(json.dumps({"imported": landed}, indent=2))
-            return 0
-        result = audit(root=args.root)
-    except (ValueError, FileExistsError, FileNotFoundError) as error:
-        print(json.dumps({"error": str(error)}))
-        return 1
-    if args.report:
-        Path(args.report).write_text(render_report(result))
+def _error(message, code=1):
+    print(json.dumps({"error": message}))
+    return code
+
+
+def _run_export(slot, path, root, overwrite):
+    bundle = write_export(slot, path, root=root,
+                          overwrite=overwrite)
+    print(json.dumps({"exported": bundle["slot"], "path": str(path),
+                      "kind": bundle["kind"],
+                      "schemaVersion": bundle["schemaVersion"]},
+                     indent=2))
+    return 0
+
+
+def _run_import(path, name, root, overwrite):
+    landed = import_file(path, name=name, root=root,
+                         overwrite=overwrite)
+    print(json.dumps({"imported": landed}, indent=2))
+    return 0
+
+
+def _run_audit(root, report):
+    result = audit(root=root)
+    if report:
+        Path(report).write_text(render_report(result))
     print(json.dumps(result, indent=2))
     return 1 if result["errors"] else 0
+
+
+def main(argv=None):
+    """Audit, export, or import save slot bundles.
+
+    Subcommands: audit, export SLOT PATH, import PATH. The item
+    142 flags keep working with no subcommand. Usage mistakes
+    return 2 with one JSON error line, validation and filesystem
+    failures return 1 the same way, and nothing here prints
+    bundle state or suspected fact IDs.
+    """
+    args = list(argv) if argv is not None else None
+    import sys
+    tokens = args if args is not None else sys.argv[1:]
+    try:
+        if tokens and tokens[0] in ("audit", "export", "import"):
+            command, rest = tokens[0], tokens[1:]
+            ap = argparse.ArgumentParser(
+                prog=f"save_slot_portable.py {command}")
+            ap.add_argument("--root", default=None)
+            ap.add_argument("--overwrite", action="store_true")
+            if command == "audit":
+                ap.add_argument("--report", default=None)
+                parsed = ap.parse_args(rest)
+                if parsed.overwrite:
+                    return _error("overwrite applies to export and "
+                                  "import, not audit", code=2)
+                return _run_audit(parsed.root, parsed.report)
+            if command == "export":
+                ap.add_argument("slot")
+                ap.add_argument("path")
+                parsed = ap.parse_args(rest)
+                return _run_export(parsed.slot, parsed.path,
+                                   parsed.root, parsed.overwrite)
+            ap.add_argument("path")
+            ap.add_argument("--name", default=None,
+                            help="slot name to import under")
+            parsed = ap.parse_args(rest)
+            return _run_import(parsed.path, parsed.name,
+                               parsed.root, parsed.overwrite)
+        ap = argparse.ArgumentParser(
+            description="Save slot export import round trip audit")
+        ap.add_argument("--root", default=None)
+        ap.add_argument("--report", default=None,
+                        help="write the draft audit report to this path")
+        ap.add_argument("--slot", default=None,
+                        help="export this slot instead of auditing")
+        ap.add_argument("--export-to", default=None)
+        ap.add_argument("--import-from", default=None)
+        ap.add_argument("--name", default=None,
+                        help="slot name to import under")
+        ap.add_argument("--overwrite", action="store_true")
+        parsed = ap.parse_args(tokens)
+        if parsed.export_to and parsed.import_from:
+            return _error("export and import in one run is not "
+                          "supported, run them separately", code=2)
+        if parsed.export_to:
+            if not parsed.slot:
+                return _error("slot required with export", code=2)
+            if parsed.name or parsed.report:
+                return _error("name and report do not apply to "
+                              "export", code=2)
+            return _run_export(parsed.slot, parsed.export_to,
+                               parsed.root, parsed.overwrite)
+        if parsed.import_from:
+            if parsed.slot or parsed.report:
+                return _error("slot and report do not apply to "
+                              "import", code=2)
+            return _run_import(parsed.import_from, parsed.name,
+                               parsed.root, parsed.overwrite)
+        if parsed.slot or parsed.name or parsed.overwrite:
+            return _error("slot, name, and overwrite need an "
+                          "export or import command", code=2)
+        return _run_audit(parsed.root, parsed.report)
+    except (ValueError, OSError) as error:
+        return _error(str(error))
 
 
 if __name__ == "__main__":

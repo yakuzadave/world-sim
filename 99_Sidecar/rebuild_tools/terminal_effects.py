@@ -309,6 +309,30 @@ PROPOSED = {
                       "the warden loses the bucket in public"),
             _debt("faction.free_coil_union", 1,
                   "the public count carries a price")]},
+    "the_ninth_bell_count": {
+        "clean_win": [
+            _standing("faction.free_coil_union", 1,
+                      "the cage brake settles on the missing "
+                      "bell in front of the lift crew"),
+            _fact("fact.furnace_nine", "discovered",
+                  "loads against shifts with nowhere left "
+                  "to hide")],
+        "costly_win": [
+            _debt("faction.free_coil_union", 1,
+                  "your name in the tally cage book beside "
+                  "the short shift"),
+            _fact("fact.furnace_nine", "suspected",
+                  "the clerk keeps the stamp under your "
+                  "count")],
+        "escalation": [
+            _clock("heat", 2,
+                   "the short bell read aloud at the quota "
+                   "board with the clerk named"),
+            _standing("faction.helix_furnace_combine", -1,
+                      "the cage posts bells against shifts "
+                      "in public"),
+            _debt("faction.free_coil_union", 1,
+                  "the public count carries a price")]},
 }
 
 

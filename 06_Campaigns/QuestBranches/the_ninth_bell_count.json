@@ -1,0 +1,61 @@
+{
+  "export": {
+    "bespoke": true,
+    "voyage": false
+  },
+  "id": "quest_branch.the_ninth_bell_count",
+  "nodes": {
+    "clean_win": {
+      "text": "The cage brake settles on the missing bell in front of the lift crew, loads against shifts with nowhere left to hide. Coil Mother Jan gets her count posted whole, the clerk hands over the dry stamp, and the queue is paid for every bell it worked."
+    },
+    "costly_win": {
+      "text": "The count settles for this bell cycle, paid for with your name entered in the tally cage book beside the short shift. The missing bell is accounted for, the clerk keeps the stamp under your count, and the lift crew learns whose name to call when the next cycle comes up short."
+    },
+    "count_the_bells": {
+      "branches": {
+        "failure": {
+          "clock": {
+            "add": 1,
+            "name": "heat"
+          },
+          "next": "setback"
+        },
+        "strong_success": {
+          "next": "clean_win"
+        },
+        "success": {
+          "next": "costly_win"
+        }
+      },
+      "check": {
+        "difficulty": 12,
+        "label": "Ride the counterweight through one full bell cycle and count loads against shifts in front of the lift crew",
+        "modifier": 2
+      }
+    },
+    "escalation": {
+      "text": "Free Coil standing carries the count past the tally cage. The Union reads the short bell aloud at the quota board as a grievance with the clerk named, the cage posts bells against shifts in public, and every cycle at Furnace Nine is counted twice from now on, once by the Combine and once by the crew."
+    },
+    "setback": {
+      "conditionalBranches": [
+        {
+          "condition": {
+            "factionId": "faction.free_coil_union",
+            "kind": "standing_at_least",
+            "value": 1
+          },
+          "next": "escalation"
+        },
+        {
+          "condition": null,
+          "next": "costly_win"
+        }
+      ]
+    }
+  },
+  "origin": "claude_draft",
+  "questId": "quest.the_ninth_bell_count",
+  "setbackNote": "The cage comes up one bell short in front of the queue and the clerk reaches for the dry stamp.",
+  "start": "count_the_bells",
+  "status": "draft"
+}
