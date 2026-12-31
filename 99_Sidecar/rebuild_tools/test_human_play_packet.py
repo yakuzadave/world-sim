@@ -1,4 +1,4 @@
-"""Tests for the human play packets, queue items 105, 113, 125, 134, 140, and 147."""
+"""Tests for the human play packets, queue items 105, 113, 125, 134, 140, 147, and 154."""
 import unittest
 
 from corpus_loader import by_id
@@ -153,6 +153,30 @@ class HumanPlayPacketTest(unittest.TestCase):
         self.assertIn("1d20 plus 3 against difficulty 12", text)
         objects = by_id()
         quest = objects["quest.furnace_negligence"]
+        held = [quest, objects[quest["locationId"]],
+                objects[quest["clientId"]]]
+        for truth in hidden_truths(held):
+            self.assertNotIn(truth, text)
+
+    def test_packet_seven_gate_book_names(self):
+        text = build_packet(
+            "quest.the_gate_book_names", "table.sintered_barrens_rumor",
+            packet_id="vantarum.synthesis.human_play_packet_seven_67",
+            name="Human Play Packet Seven", item=154,
+            received="2026-12-31",
+            focus=["Bone Dust conditional: standing at least 1."])
+        self.assertIn("id: vantarum.synthesis.human_play_packet_seven_67", text)
+        self.assertIn("# Human Play Packet Seven", text)
+        self.assertIn("Queue item 154", text)
+        self.assertIn("vouch_the_queue", text)
+        self.assertIn("faction.bone_dust_reclaimers", text)
+        self.assertIn("standing_at_least", text)
+        self.assertIn("clock heat plus 1", text)
+        self.assertIn("Sintered Barrens Rumor Table", text)
+        self.assertIn("status draft", text)
+        self.assertIn("1d20 plus 2 against difficulty 12", text)
+        objects = by_id()
+        quest = objects["quest.the_gate_book_names"]
         held = [quest, objects[quest["locationId"]],
                 objects[quest["clientId"]]]
         for truth in hidden_truths(held):

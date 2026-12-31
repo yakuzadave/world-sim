@@ -1,0 +1,61 @@
+{
+  "export": {
+    "bespoke": true,
+    "voyage": false
+  },
+  "id": "quest_branch.the_gate_book_names",
+  "nodes": {
+    "clean_win": {
+      "text": "The queue answers name by name through one full mask check cycle, and the book breaks where the clerk hand settles. Toma Bone-Dust gets the double spending accounted for in front of the salvage crews, the spent names are struck from the toll column, and the clerk writes the correction in the same ink."
+    },
+    "costly_win": {
+      "text": "The double spending is accounted for this crossing, paid for with your name entered in the gate book as surety for the crews who never crossed. The clerk keeps the pen under your vouching, and the queue learns whose name to call when the book is read back short."
+    },
+    "escalation": {
+      "text": "Bone Dust standing carries the count past the mask check. The gate book is read aloud in front of the salvage crews, one clerk loses the pen, and the Reclaimers walk away with a list of names the Enclosure can no longer spend quietly. Every name at Shardwind Gate is read back twice from now on, once by the clerk and once by the crew."
+    },
+    "setback": {
+      "conditionalBranches": [
+        {
+          "condition": {
+            "factionId": "faction.bone_dust_reclaimers",
+            "kind": "standing_at_least",
+            "value": 1
+          },
+          "next": "escalation"
+        },
+        {
+          "condition": null,
+          "next": "costly_win"
+        }
+      ]
+    },
+    "vouch_the_queue": {
+      "branches": {
+        "failure": {
+          "clock": {
+            "add": 1,
+            "name": "heat"
+          },
+          "next": "setback"
+        },
+        "strong_success": {
+          "next": "clean_win"
+        },
+        "success": {
+          "next": "costly_win"
+        }
+      },
+      "check": {
+        "difficulty": 12,
+        "label": "Call the queue through one full mask check cycle and vouch name by name in front of the salvage crews",
+        "modifier": 2
+      }
+    }
+  },
+  "origin": "claude_draft",
+  "questId": "quest.the_gate_book_names",
+  "setbackNote": "A salvage crew name is read back for a crossing nobody made, and the queue stops answering.",
+  "start": "vouch_the_queue",
+  "status": "draft"
+}

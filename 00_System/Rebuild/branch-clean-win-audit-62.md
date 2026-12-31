@@ -68,6 +68,13 @@ Baseline terminals of 1000: clean_win 53, costly_win 947, escalation 0.
 Armed terminals of 1000: clean_win 53, costly_win 493, escalation 454.
 Unreachable terminals: none.
 
+## the_gate_book_names
+
+Status draft. Check modifier 2, difficulty 12. Faces of 20: strong 1, success 10, failure 9. clean_win rolls: 20.
+Baseline terminals of 1000: clean_win 53, costly_win 947, escalation 0.
+Armed terminals of 1000: clean_win 53, costly_win 493, escalation 454.
+Unreachable terminals: none.
+
 ## the_hand_that_prayed_twice
 
 Status draft. Check modifier 2, difficulty 12. Faces of 20: strong 1, success 10, failure 9. clean_win rolls: 20.
@@ -112,8 +119,8 @@ Unreachable terminals: none.
 
 ## Findings
 
-No unreachable terminal in any of the 13 graphs. Every graph reaches clean_win, costly_win, and escalation, clean_win and costly_win in baseline, escalation when its conditional is armed. The item 94 dead terminal finding is closed across the whole set, not only in the two graphs item 128 verified.
+No unreachable terminal in any of the 14 graphs. Every graph reaches clean_win, costly_win, and escalation, clean_win and costly_win in baseline, escalation when its conditional is armed. The item 94 dead terminal finding is closed across the whole set, not only in the two graphs item 128 verified.
 
-Face totals across 13 graphs: strong 17, success 130, failure 113 of 260 faces. Success is 10 faces in every graph, so costly_win share from the success band is uniform. Strong faces run 1 to 2 per graph: the seven draft graphs and the two difficulty 13 ready graphs clean win only on a roll of 20, the other four ready graphs on 19 or 20. Clean win stays the rarest ending everywhere, by design.
+Face totals across 14 graphs: strong 18, success 140, failure 122 of 280 faces. Success is 10 faces in every graph, so costly_win share from the success band is uniform. Strong faces run 1 to 2 per graph: the eight draft graphs and the two difficulty 13 ready graphs clean win only on a roll of 20, the other four ready graphs on 19 or 20. Clean win stays the rarest ending everywhere, by design.
 
 Escalation remains state gated, never a dice outcome. It routes in baseline only where the failure clock advance itself crosses the conditional line, and takes the full failure share in every graph once armed. A graph added later with a check line that zeroes a face band, or a terminal no band leads to, fails this audit by name. No corpus change in this item, no tuning proposed.

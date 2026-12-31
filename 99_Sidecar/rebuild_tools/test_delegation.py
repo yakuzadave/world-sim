@@ -8,7 +8,7 @@ from route_graph import graph
 class DelegationTests(unittest.TestCase):
     def test_loader(self):
         self.assertGreater(len(load_objects()), 100)
-        self.assertEqual(len(by_type("quest")), 14)
+        self.assertEqual(len(by_type("quest")), 15)
     def test_queue(self):
         s = summary(); self.assertGreater(s["total"], 30); self.assertIn("next", s)
     def test_report(self):

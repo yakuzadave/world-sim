@@ -6,7 +6,7 @@ from story_router import route
 class QuestBranchesTest(unittest.TestCase):
     def test_thirteen_graphs_validate(self):
         graphs, errors = validate_all()
-        self.assertEqual(len(graphs), 13)
+        self.assertEqual(len(graphs), 14)
         self.assertEqual(errors, [])
 
     def test_unweighed_ash_draft_bespoke_only(self):
@@ -164,6 +164,29 @@ class QuestBranchesTest(unittest.TestCase):
         graph = load_graphs()["the_ninth_bell_count"]
         state = {"clocks": {"heat": 0, "toxicity": 0}, "discoveredIds": [],
                  "standing": {"faction.free_coil_union": 1},
+                 "resources": {}}
+        result = route(graph["nodes"], "setback", state, seed=7)
+        self.assertEqual(result["finalNode"], "escalation")
+        state["standing"] = {}
+        result = route(graph["nodes"], "setback", state, seed=7)
+        self.assertEqual(result["finalNode"], "costly_win")
+
+    def test_gate_book_names_draft_bespoke_only(self):
+        graph = load_graphs()["the_gate_book_names"]
+        self.assertEqual(graph["status"], "draft")
+        self.assertEqual(graph["origin"], "claude_draft")
+        self.assertEqual(graph["export"], {"bespoke": True, "voyage": False})
+        self.assertNotIn("promoted", graph)
+        self.assertEqual(graph["questId"], "quest.the_gate_book_names")
+        check = graph["nodes"][graph["start"]]["check"]
+        self.assertEqual(20 + check["modifier"] - check["difficulty"], 10)
+        result = route(graph["nodes"], graph["start"], seed=7)
+        self.assertEqual(result["finalNode"], "costly_win")
+
+    def test_gate_book_names_standing_escalation(self):
+        graph = load_graphs()["the_gate_book_names"]
+        state = {"clocks": {"heat": 0, "toxicity": 0}, "discoveredIds": [],
+                 "standing": {"faction.bone_dust_reclaimers": 1},
                  "resources": {}}
         result = route(graph["nodes"], "setback", state, seed=7)
         self.assertEqual(result["finalNode"], "escalation")

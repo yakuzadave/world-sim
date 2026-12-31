@@ -29,7 +29,7 @@ One open rule: clock relief. Two proposed terminals relieve heat. At heat 0 the 
 
 ## Proposed effects
 
-39 terminals across 13 graphs, validation errors 0, dry run baseline heat 2 toxicity 2, every terminal committed through the runtime validator: True.
+42 terminals across 14 graphs, validation errors 0, dry run baseline heat 2 toxicity 2, every terminal committed through the runtime validator: True.
 
 ## bribery_ledger
 
@@ -197,6 +197,30 @@ White Tile standing opens the audit early. The row is read aloud drawer by drawe
 - heat +2, the row is read aloud drawer by drawer.
 - standing faction.the_unsigned -1, the true hand is named before witnesses.
 - debt 1 to faction.white_tile_houses, the early audit carries a price.
+
+## the_gate_book_names
+
+### clean_win
+
+The queue answers name by name through one full mask check cycle, and the book breaks where the clerk hand settles. Toma Bone-Dust gets the double spending accounted for in front of the salvage crews, the spent names are struck from the toll column, and the clerk writes the correction in the same ink.
+
+- standing faction.bone_dust_reclaimers +1, the queue answers name by name and the book breaks in front of the crews.
+- fact fact.shardwind_gate to discovered, the spent names struck from the toll column.
+
+### costly_win
+
+The double spending is accounted for this crossing, paid for with your name entered in the gate book as surety for the crews who never crossed. The clerk keeps the pen under your vouching, and the queue learns whose name to call when the book is read back short.
+
+- debt 1 to faction.bone_dust_reclaimers, your name entered in the gate book as surety for crews who never crossed.
+- fact fact.shardwind_gate to suspected, the clerk keeps the pen under your vouching.
+
+### escalation
+
+Bone Dust standing carries the count past the mask check. The gate book is read aloud in front of the salvage crews, one clerk loses the pen, and the Reclaimers walk away with a list of names the Enclosure can no longer spend quietly. Every name at Shardwind Gate is read back twice from now on, once by the clerk and once by the crew.
+
+- heat +2, the gate book read aloud at the mask check with the clerk named.
+- standing faction.municipal_enclosure -1, one clerk loses the pen in front of the salvage crews.
+- debt 1 to faction.bone_dust_reclaimers, the public reading carries a price.
 
 ## the_hand_that_prayed_twice
 

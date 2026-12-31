@@ -333,6 +333,30 @@ PROPOSED = {
                       "in public"),
             _debt("faction.free_coil_union", 1,
                   "the public count carries a price")]},
+    "the_gate_book_names": {
+        "clean_win": [
+            _standing("faction.bone_dust_reclaimers", 1,
+                      "the queue answers name by name and the "
+                      "book breaks in front of the crews"),
+            _fact("fact.shardwind_gate", "discovered",
+                  "the spent names struck from the toll "
+                  "column")],
+        "costly_win": [
+            _debt("faction.bone_dust_reclaimers", 1,
+                  "your name entered in the gate book as "
+                  "surety for crews who never crossed"),
+            _fact("fact.shardwind_gate", "suspected",
+                  "the clerk keeps the pen under your "
+                  "vouching")],
+        "escalation": [
+            _clock("heat", 2,
+                   "the gate book read aloud at the mask "
+                   "check with the clerk named"),
+            _standing("faction.municipal_enclosure", -1,
+                      "one clerk loses the pen in front of "
+                      "the salvage crews"),
+            _debt("faction.bone_dust_reclaimers", 1,
+                  "the public reading carries a price")]},
 }
 
 

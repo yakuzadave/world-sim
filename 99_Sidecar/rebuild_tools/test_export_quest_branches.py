@@ -102,11 +102,12 @@ class BundleGraphTests(unittest.TestCase):
 
     def test_real_graphs_draft_barred_from_voyage(self):
         graphs = load_graphs()
-        self.assertEqual(len(graphs), 13)
+        self.assertEqual(len(graphs), 14)
         voyage, _ = compile_voyage([], graphs)
         self.assertEqual(len(voyage["questBranches"]), 6)
         self.assertEqual(voyage["barredQuestBranches"],
                          ["quest_branch.the_cold_safe_receipt",
+                          "quest_branch.the_gate_book_names",
                           "quest_branch.the_hand_that_prayed_twice",
                           "quest_branch.the_mournlight_manifest",
                           "quest_branch.the_ninth_bell_count",

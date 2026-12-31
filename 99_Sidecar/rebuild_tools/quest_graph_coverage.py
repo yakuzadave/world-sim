@@ -19,13 +19,13 @@ REPORT = ROOT / "quest-graph-coverage-60.md"
 # Named exceptions: quest id to the reason it has no branch graph yet.
 # Remove the entry in the same run that adds the graph. The audit
 # errors on a stale exception, an unknown quest, or an empty reason.
-# Item 145 emptied this list. Item 146 added the Gate Book Names
-# draft quest, so it carries a named exception until its branch
-# graph is built under queue item 151.
+# Item 145 emptied this list, item 146 added the Gate Book Names
+# draft quest with a named exception, and item 151 built its branch
+# graph and removed the exception in the same run. Item 153 added
+# the Second Soft Glove draft quest with a named exception.
 EXCEPTIONS = {
-    "quest.the_gate_book_names": (
-        "draft quest from content expansion batch ten, item 146, "
-        "branch graph queued as item 151"),
+    "quest.the_second_soft_glove":
+        "batch eleven draft quest, branch graph not yet built",
 }
 
 

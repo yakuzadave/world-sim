@@ -110,6 +110,19 @@ Heat 6 toxicity 0: clean_win 53, costly_win 947, escalation 0 of 1000. Clock adv
 Heat 6 toxicity 3: clean_win 53, costly_win 947, escalation 0 of 1000. Clock advances 454, thresholds fired none, crisis resets 0 (share 0.000).
 Heat 6 toxicity 6: clean_win 53, costly_win 947, escalation 0 of 1000. Clock advances 454, thresholds fired none, crisis resets 0 (share 0.000).
 
+## the_gate_book_names
+
+Faces of 20: strong_success 1, success 10, failure 9.
+Heat 0 toxicity 0: clean_win 53, costly_win 947, escalation 0 of 1000. Clock advances 454, thresholds fired none, crisis resets 0 (share 0.000).
+Heat 0 toxicity 3: clean_win 53, costly_win 947, escalation 0 of 1000. Clock advances 454, thresholds fired none, crisis resets 0 (share 0.000).
+Heat 0 toxicity 6: clean_win 53, costly_win 947, escalation 0 of 1000. Clock advances 454, thresholds fired none, crisis resets 0 (share 0.000).
+Heat 3 toxicity 0: clean_win 53, costly_win 947, escalation 0 of 1000. Clock advances 454, thresholds fired none, crisis resets 0 (share 0.000).
+Heat 3 toxicity 3: clean_win 53, costly_win 947, escalation 0 of 1000. Clock advances 454, thresholds fired none, crisis resets 0 (share 0.000).
+Heat 3 toxicity 6: clean_win 53, costly_win 947, escalation 0 of 1000. Clock advances 454, thresholds fired none, crisis resets 0 (share 0.000).
+Heat 6 toxicity 0: clean_win 53, costly_win 947, escalation 0 of 1000. Clock advances 454, thresholds fired none, crisis resets 0 (share 0.000).
+Heat 6 toxicity 3: clean_win 53, costly_win 947, escalation 0 of 1000. Clock advances 454, thresholds fired none, crisis resets 0 (share 0.000).
+Heat 6 toxicity 6: clean_win 53, costly_win 947, escalation 0 of 1000. Clock advances 454, thresholds fired none, crisis resets 0 (share 0.000).
+
 ## the_hand_that_prayed_twice
 
 Faces of 20: strong_success 1, success 10, failure 9.
@@ -190,7 +203,7 @@ Heat 6 toxicity 6: clean_win 53, costly_win 947, escalation 0 of 1000. Clock adv
 
 ## Findings
 
-Crisis reset share is 0 in all 117 cells, measured across 117000 routes. Every graph failure branch adds exactly 1 to one clock, so the highest reachable value from a start of 6 is 7, three short of the crisis line at 10. A branch alone cannot cause a crisis from any start in this sweep. Crisis needs a start of 9 on the branch clock, where the failure share becomes the crisis share and the clock resets to 6. The test suite verifies that path at a start of 9 so the zero here is a measured zero, not a blind counter.
+Crisis reset share is 0 in all 126 cells, measured across 126000 routes. Every graph failure branch adds exactly 1 to one clock, so the highest reachable value from a start of 6 is 7, three short of the crisis line at 10. A branch alone cannot cause a crisis from any start in this sweep. Crisis needs a start of 9 on the branch clock, where the failure share becomes the crisis share and the clock resets to 6. The test suite verifies that path at a start of 9 so the zero here is a measured zero, not a blind counter.
 
 Thresholds fired inside the branch are also 0 in all 117 cells. Starts of 0, 3, and 6 sit on or below a threshold, and a plus 1 advance from any of them crosses none of 3, 6, or 10. The threshold moment for an armed start happened earlier, on the advance that landed the clock on 3 or 6. Inside a branch, thresholds fire from starts of 2, 5, and 9, the values one below each line. A follow up sweep at 2, 5, and 9 would measure that share. Proposal only, no queue change in this item.
 

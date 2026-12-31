@@ -1,14 +1,14 @@
 import unittest
 
-from branch_sweep import (armed_state, audit_all_graphs, audit_graph, chain_four_scenario_state, chain_scenario_state,
+from branch_sweep import (armed_state, audit_all_graphs, audit_graph, chain_five_scenario_state, chain_four_scenario_state, chain_scenario_state,
                           clock_start_state, describe_condition,
-                          face_counts, face_counts_for, render_chain_four_report, render_chain_report,
+                          face_counts, face_counts_for, render_chain_five_report, render_chain_four_report, render_chain_report,
                           render_clean_win_audit_report, render_clock_report,
                           render_modifier3_report,
                           render_report,
                           render_sensitivity_report, sensitivity_graph,
                           sweep_all, sweep_all_clock_starts,
-                          sweep_all_sensitivity, sweep_chain, sweep_chain_four, sweep_modifier3,
+                          sweep_all_sensitivity, sweep_chain, sweep_chain_five, sweep_chain_four, sweep_modifier3,
                           sweep_clock_starts, sweep_graph)
 from quest_branches import load_graphs
 
@@ -20,7 +20,7 @@ class BranchSweepTests(unittest.TestCase):
         cls.graphs = load_graphs()
 
     def test_twelve_graphs_zero_errors_counts_sum_to_seeds(self):
-        self.assertEqual(self.sweep["graphs"], 13)
+        self.assertEqual(self.sweep["graphs"], 14)
         self.assertEqual(self.sweep["errors"], [])
         for result in self.sweep["results"].values():
             for label in ("baseline", "armed"):
@@ -98,7 +98,7 @@ class ClockStartSweepTests(unittest.TestCase):
         cls.graphs = load_graphs()
 
     def test_nine_cells_per_graph_counts_sum_to_seeds(self):
-        self.assertEqual(self.sweep["graphs"], 13)
+        self.assertEqual(self.sweep["graphs"], 14)
         self.assertEqual(self.sweep["errors"], [])
         for result in self.sweep["results"].values():
             self.assertEqual(len(result["cells"]), 9)
@@ -168,7 +168,7 @@ class ClockStartSweepTests(unittest.TestCase):
         report = render_clock_report(self.sweep)
         self.assertIn("status: draft", report)
         self.assertIn("origin: claude_draft", report)
-        self.assertIn("Crisis reset share is 0 in all 117 cells", report)
+        self.assertIn("Crisis reset share is 0 in all 126 cells", report)
         self.assertNotIn("\u2014", report)
 
 
@@ -179,7 +179,7 @@ class SensitivitySweepTests(unittest.TestCase):
         cls.graphs = load_graphs()
 
     def test_twelve_graphs_zero_errors_faces_sum_to_twenty(self):
-        self.assertEqual(self.sweep["graphs"], 13)
+        self.assertEqual(self.sweep["graphs"], 14)
         self.assertEqual(self.sweep["errors"], [])
         for result in self.sweep["results"].values():
             for data in result["options"].values():
@@ -359,6 +359,56 @@ class SensitivitySweepTests(unittest.TestCase):
         self.assertIn("sampling rarity, not dead", report)
         self.assertNotIn("\u2014", report)
 
+    def test_chain_five_counts_and_resource_gate(self):
+        sweep = sweep_chain_five(range(1000), graphs=self.graphs)
+        self.assertEqual(sweep["chain"][-1], "managed_water")
+        for result in sweep["scenarios"].values():
+            self.assertEqual(sum(result["combinations"].values()), 1000)
+            self.assertLessEqual(result["distinctCombinations"], 243)
+            self.assertTrue(result["standingPreserved"])
+            self.assertTrue(result["factsPreserved"])
+            self.assertTrue(result["resourcesPreserved"])
+        base = sweep["scenarios"]["baseline"]
+        resource = sweep["scenarios"]["resource_carry"]
+        # No focus carried in, so the fifth quest cannot escalate
+        # at baseline, alone or chained. Focus 2 frees its full
+        # failure share and touches nothing earlier.
+        self.assertEqual(base["perQuest"][4]["counts"]["escalation"], 0)
+        self.assertEqual(
+            sweep["controls"]["fifthAloneBaseline"]["counts"]
+            ["escalation"], 0)
+        self.assertEqual(resource["perQuest"][4]["counts"]["escalation"],
+                         resource["failures"][4])
+        self.assertEqual(resource["perQuest"][1]["counts"],
+                         base["perQuest"][1]["counts"])
+        self.assertGreater(resource["distinctCombinations"],
+                           base["distinctCombinations"])
+
+    def test_chain_five_missing_priced_by_faces(self):
+        sweep = sweep_chain_five(range(10000), graphs=self.graphs)
+        armed = sweep["scenarios"]["all_armed"]
+        self.assertEqual(armed["distinctCombinations"]
+                         + len(sweep["missingAllArmed"]), 243)
+        for missing in sweep["missingAllArmed"]:
+            self.assertGreater(missing["expectedCount"], 0)
+            self.assertLessEqual(missing["expectedCount"], 1.25)
+        with self.assertRaises(ValueError):
+            chain_five_scenario_state("nope")
+        with self.assertRaises(ValueError):
+            sweep_chain_five(range(2), graphs=self.graphs,
+                             chain=("bribery_ledger", "forged_debts",
+                                    "furnace_negligence",
+                                    "managed_water"))
+
+    def test_chain_five_report_draft(self):
+        sweep = sweep_chain_five(range(1000), graphs=self.graphs)
+        report = render_chain_five_report(sweep)
+        self.assertIn("status: draft", report)
+        self.assertIn("origin: claude_draft", report)
+        self.assertIn("managed_water", report)
+        self.assertIn("sampling rarity, not dead", report)
+        self.assertNotIn("\u2014", report)
+
     def test_chain_report_draft_and_carry_findings(self):
         sweep = sweep_chain(range(1000), graphs=self.graphs)
         report = render_chain_report(sweep)
@@ -381,7 +431,7 @@ class Modifier3VerificationTests(unittest.TestCase):
         cls.sweep = sweep_modifier3(range(10000))
 
     def test_verified_both_graphs_modifier_3(self):
-        self.assertEqual(self.sweep["graphs"], 13)
+        self.assertEqual(self.sweep["graphs"], 14)
         self.assertEqual(self.sweep["errors"], [])
         self.assertTrue(self.sweep["verified"])
         self.assertEqual(sorted(self.sweep["results"]),
@@ -432,13 +482,13 @@ class CleanWinAuditTests(unittest.TestCase):
         cls.audit = audit_all_graphs(range(10000))
 
     def test_all_thirteen_graphs_verified_no_unreachable(self):
-        self.assertEqual(self.audit["graphs"], 13)
+        self.assertEqual(self.audit["graphs"], 14)
         self.assertEqual(self.audit["errors"], [])
         self.assertTrue(self.audit["verified"])
         self.assertEqual(self.audit["unreachableTerminals"], 0)
         self.assertEqual(self.audit["faceTotals"],
-                         {"strong_success": 17, "success": 130,
-                          "failure": 113})
+                         {"strong_success": 18, "success": 140,
+                          "failure": 122})
         for result in self.audit["results"].values():
             self.assertEqual(result["unreachable"], [])
             self.assertGreater(result["faces"]["strong_success"], 0)
@@ -477,5 +527,5 @@ class CleanWinAuditTests(unittest.TestCase):
         self.assertIn("status: draft", report)
         self.assertIn("origin: claude_draft", report)
         self.assertIn("No unreachable terminal", report)
-        self.assertIn("strong 17, success 130, failure 113", report)
+        self.assertIn("strong 18, success 140, failure 122", report)
         self.assertNotIn("\u2014", report)

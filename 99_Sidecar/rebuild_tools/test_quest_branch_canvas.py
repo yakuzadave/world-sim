@@ -23,11 +23,11 @@ class QuestBranchCanvasTests(unittest.TestCase):
         self.canvas = maker.build_canvas(self.graphs)
 
     def test_counts_twelve_graphs(self):
-        self.assertEqual(len(self.graphs), 13)
+        self.assertEqual(len(self.graphs), 14)
         # One group plus header, check, setback, three terminals each.
-        self.assertEqual(len(self.canvas.nodes), 1 + 13 * 6)
+        self.assertEqual(len(self.canvas.nodes), 1 + 14 * 6)
         # Start, three outcomes, two conditional branches each.
-        self.assertEqual(len(self.canvas.edges), 13 * 6)
+        self.assertEqual(len(self.canvas.edges), 14 * 6)
 
     def test_zero_orphans_and_report(self):
         self.assertEqual(maker.orphan_nodes(self.canvas), [])
@@ -41,7 +41,7 @@ class QuestBranchCanvasTests(unittest.TestCase):
 
     def test_conditional_and_clock_edge_labels(self):
         labels = [e.label for e in self.canvas.edges]
-        self.assertEqual(labels.count("else"), 13)
+        self.assertEqual(labels.count("else"), 14)
         self.assertTrue(any("fact." in label and "discovered" in label
                             for label in labels))
         self.assertTrue(any("standing at least 1" in label for label in labels))
@@ -84,8 +84,8 @@ class QuestBranchCanvasTests(unittest.TestCase):
             finally:
                 maker.OUT = original
             data = json.loads(out.read_text(encoding="utf-8"))
-            self.assertEqual(len(data["nodes"]), 79)
-            self.assertEqual(len(data["edges"]), 78)
+            self.assertEqual(len(data["nodes"]), 85)
+            self.assertEqual(len(data["edges"]), 84)
 
 
 if __name__ == "__main__":
