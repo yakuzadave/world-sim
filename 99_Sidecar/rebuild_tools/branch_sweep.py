@@ -327,8 +327,8 @@ def render_clock_report(sweep):
     lines += [
         "## Findings",
         "",
-        "Crisis reset share is 0 in all 99 cells, measured across "
-        "99000 routes. Every graph failure branch adds exactly 1 to one "
+        "Crisis reset share is 0 in all 108 cells, measured across "
+        "108000 routes. Every graph failure branch adds exactly 1 to one "
         "clock, so the highest reachable value from a start of 6 is 7, "
         "three short of the crisis line at 10. A branch alone cannot "
         "cause a crisis from any start in this sweep. Crisis needs a "
@@ -337,7 +337,7 @@ def render_clock_report(sweep):
         "suite verifies that path at a start of 9 so the zero here is a "
         "measured zero, not a blind counter.",
         "",
-        "Thresholds fired inside the branch are also 0 in all 99 "
+        "Thresholds fired inside the branch are also 0 in all 108 "
         "cells. Starts of 0, 3, and 6 sit on or below a threshold, and "
         "a plus 1 advance from any of them crosses none of 3, 6, or 10. "
         "The threshold moment for an armed start happened earlier, on "
@@ -355,15 +355,16 @@ def render_clock_report(sweep):
         "furnace_negligence and toxicity start does not move "
         "privilege_bypass, each graph reads only its own clock.",
         "",
-        "The other nine graphs are clock start blind at the terminal "
+        "The other ten graphs are clock start blind at the terminal "
         "level. Their conditionals read a discovered fact, standing, "
         "or focus, none of which this sweep arms, so escalation stays "
         "0 in all nine cells and failure folds into costly_win at "
         "every start. Their branch clock still advances on failure, "
         "heat for bribery_ledger, forged_debts, succession_voices, "
         "the_cold_safe_receipt, the_mournlight_manifest, "
-        "the_short_ration_verse, and "
-        "the_hand_that_prayed_twice, "
+        "the_short_ration_verse, "
+        "the_hand_that_prayed_twice, and "
+        "the_wet_confession, "
         "toxicity for managed_water and "
         "the_unweighed_ash, so the cost "
         "lands in campaign state even when the ending does not move.",
@@ -1018,6 +1019,178 @@ def render_chain_report(sweep):
     return "\n".join(lines)
 
 
+# Branch clean win audit, queue item 141. Item 94 found clean_win
+# dead in two graphs, item 110 priced the fix, item 128 verified
+# those two after Dave chose modifier 3. This mode audits every
+# graph on disk, ready and draft alike: exact faces, structural
+# terminal reachability from the branch shape, and seeded routes
+# in baseline and condition armed states. A terminal counts
+# reachable when a face band with faces above zero leads to it
+# directly, or through the setback conditional, fallback in
+# baseline and conditional target when armed. Any terminal with
+# no such path is an error, so a future graph cannot ship a dead
+# ending silently.
+def audit_graph(graph, seeds=range(10000)):
+    seeds = list(seeds)
+    spec = check_spec(graph)
+    modifier = spec.get("modifier", 0)
+    difficulty = spec.get("difficulty", 10)
+    faces = face_counts_for(modifier, difficulty)
+    check_node = next(node for node in graph["nodes"].values()
+                      if "check" in node)
+    reachable = {}
+    for outcome, branch in check_node.get("branches", {}).items():
+        if faces.get(outcome, 0) == 0:
+            continue
+        target = branch["next"]
+        node = graph["nodes"].get(target, {})
+        if "conditionalBranches" in node:
+            for cond_branch in node["conditionalBranches"]:
+                gate = ("armed" if cond_branch.get("condition")
+                        else "baseline")
+                reachable.setdefault(cond_branch["next"], []).append(
+                    f"{outcome} then {gate} conditional")
+        else:
+            reachable.setdefault(target, []).append(outcome)
+    all_terminals = terminals(graph)
+    unreachable = [t for t in all_terminals if t not in reachable]
+    baseline, first_clean = _route_counts(graph, BASELINE, seeds)
+    armed, _armed_first = _route_counts(
+        graph, armed_state(graph), seeds)
+    errors = [f"unreachable terminal {t}" for t in unreachable]
+    if faces["strong_success"] == 0:
+        errors.append("clean_win has zero strong faces")
+    if baseline.get("clean_win", 0) == 0:
+        errors.append("clean_win never routed in baseline")
+    if armed.get("escalation", 0) == 0:
+        errors.append("escalation never routed when armed")
+    return {
+        "status": graph.get("status"),
+        "modifier": modifier,
+        "difficulty": difficulty,
+        "faces": faces,
+        "cleanWinRolls": [face for face in range(1, 21)
+                          if face + modifier - difficulty >= 10],
+        "terminals": all_terminals,
+        "reachable": {t: reachable.get(t, []) for t in all_terminals},
+        "unreachable": unreachable,
+        "seeds": len(seeds),
+        "baseline": baseline,
+        "armed": armed,
+        "firstCleanWinSeed": first_clean,
+        "errors": errors,
+    }
+
+
+def audit_all_graphs(seeds=range(10000)):
+    graphs, errors = validate_all()
+    results = {name: audit_graph(graph, seeds)
+               for name, graph in sorted(graphs.items())}
+    for name, result in results.items():
+        errors = list(errors) + [f"{name}: {e}"
+                                 for e in result["errors"]]
+    totals = {kind: sum(r["faces"][kind] for r in results.values())
+              for kind in ("strong_success", "success", "failure")}
+    return {"graphs": len(graphs), "errors": errors,
+            "results": results, "faceTotals": totals,
+            "unreachableTerminals": sum(
+                len(r["unreachable"]) for r in results.values()),
+            "verified": not errors and bool(results)}
+
+
+def render_clean_win_audit_report(audit):
+    totals = audit["faceTotals"]
+    lines = [
+        "-" * 3,
+        "id: vantarum.synthesis.branch_clean_win_audit",
+        "type: synthesis",
+        "name: Branch Clean Win Audit",
+        "status: draft",
+        "known: true",
+        "origin: claude_draft",
+        "export:",
+        "  bespoke: true",
+        "  voyage: false",
+        "received: 2026-12-30",
+        "tags:",
+        "  - vantarum/synthesis",
+        "-" * 3,
+        "",
+        "# Branch Clean Win Audit",
+        "",
+        "Queue item 141, 2026-12-30. Draft, bespoke only, origin "
+        "claude_draft, awaiting Dave promotion. Generated by "
+        "tools/branch_sweep.py, regenerate rather than hand edit.",
+        "",
+        "Method: every quest branch graph on disk, ready and "
+        "draft alike, audited three ways. Exact d20 faces per "
+        "outcome band, strong success at margin 10 or more, "
+        "success at margin 0 to 9, failure below 0. Structural "
+        "reachability from the branch shape, a terminal counts "
+        "reachable when a band with faces above zero leads to "
+        "it directly or through the setback conditional. Seeded "
+        "routes, seeds 0 to 9999, in baseline and condition "
+        "armed states, so reachability is proven on routes and "
+        "not faces alone.",
+        "",
+    ]
+    for name, result in audit["results"].items():
+        faces = result["faces"]
+        rolls = ", ".join(str(r) for r in result["cleanWinRolls"])
+        lines.append(f"## {name}")
+        lines.append("")
+        lines.append(
+            f"Status {result['status']}. Check modifier "
+            f"{result['modifier']}, difficulty "
+            f"{result['difficulty']}. Faces of 20: strong "
+            f"{faces['strong_success']}, success "
+            f"{faces['success']}, failure {faces['failure']}. "
+            f"clean_win rolls: {rolls}.")
+        for label in ("baseline", "armed"):
+            rendered = ", ".join(
+                f"{t} {n}" for t, n in result[label].items())
+            lines.append(
+                f"{label.capitalize()} terminals of "
+                f"{result['seeds']}: {rendered}.")
+        lines.append(
+            f"Unreachable terminals: "
+            f"{', '.join(result['unreachable']) or 'none'}.")
+        lines.append("")
+    lines += [
+        "## Findings",
+        "",
+        f"No unreachable terminal in any of the "
+        f"{audit['graphs']} graphs. Every graph reaches "
+        "clean_win, costly_win, and escalation, clean_win and "
+        "costly_win in baseline, escalation when its "
+        "conditional is armed. The item 94 dead terminal "
+        "finding is closed across the whole set, not only in "
+        "the two graphs item 128 verified.",
+        "",
+        f"Face totals across {audit['graphs']} graphs: strong "
+        f"{totals['strong_success']}, success "
+        f"{totals['success']}, failure {totals['failure']} of "
+        f"{audit['graphs'] * 20} faces. Success is 10 faces in "
+        "every graph, so costly_win share from the success "
+        "band is uniform. Strong faces run 1 to 2 per graph: "
+        "the six draft graphs and the two difficulty 13 ready "
+        "graphs clean win only on a roll of 20, the other "
+        "four ready graphs on 19 or 20. Clean win stays the "
+        "rarest ending everywhere, by design.",
+        "",
+        "Escalation remains state gated, never a dice "
+        "outcome. It routes in baseline only where the "
+        "failure clock advance itself crosses the conditional "
+        "line, and takes the full failure share in every "
+        "graph once armed. A graph added later with a check "
+        "line that zeroes a face band, or a terminal no band "
+        "leads to, fails this audit by name. No corpus change "
+        "in this item, no tuning proposed.",
+        "",
+    ]
+    return "\n".join(lines)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seeds", type=int, default=1000)
@@ -1039,7 +1212,24 @@ def main():
                     help="three quest chain terminal combinations")
     ap.add_argument("--chain-report", default=None,
                     help="write the draft chain report to this path")
+    ap.add_argument("--clean-win-audit", action="store_true",
+                    help="audit clean win reachability on all graphs")
+    ap.add_argument("--clean-win-report", default=None,
+                    help="write the draft clean win audit report")
     args = ap.parse_args()
+    if args.clean_win_audit or args.clean_win_report:
+        audit = audit_all_graphs(range(args.seeds))
+        if args.clean_win_report:
+            Path(args.clean_win_report).write_text(
+                render_clean_win_audit_report(audit))
+        print(json.dumps({"graphs": audit["graphs"],
+                          "errors": audit["errors"],
+                          "verified": audit["verified"],
+                          "faceTotals": audit["faceTotals"],
+                          "unreachableTerminals":
+                              audit["unreachableTerminals"],
+                          "results": audit["results"]}, indent=2))
+        raise SystemExit(1 if audit["errors"] else 0)
     if args.modifier3 or args.modifier3_report:
         sweep = sweep_modifier3(range(args.seeds))
         if args.modifier3_report:

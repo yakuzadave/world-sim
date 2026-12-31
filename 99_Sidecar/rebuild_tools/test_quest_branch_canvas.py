@@ -1,6 +1,6 @@
 """Quest branch canvas tests, queue item 98.
 
-make_quest_branches_canvas generates the canvas from the eleven graph
+make_quest_branches_canvas generates the canvas from the twelve graph
 JSON files, terminals and conditional edges included, and refuses
 orphan nodes. The draft graph stays labeled draft on the canvas.
 """
@@ -22,12 +22,12 @@ class QuestBranchCanvasTests(unittest.TestCase):
         self.assertEqual(errors, [])
         self.canvas = maker.build_canvas(self.graphs)
 
-    def test_counts_eleven_graphs(self):
-        self.assertEqual(len(self.graphs), 11)
+    def test_counts_twelve_graphs(self):
+        self.assertEqual(len(self.graphs), 12)
         # One group plus header, check, setback, three terminals each.
-        self.assertEqual(len(self.canvas.nodes), 1 + 11 * 6)
+        self.assertEqual(len(self.canvas.nodes), 1 + 12 * 6)
         # Start, three outcomes, two conditional branches each.
-        self.assertEqual(len(self.canvas.edges), 11 * 6)
+        self.assertEqual(len(self.canvas.edges), 12 * 6)
 
     def test_zero_orphans_and_report(self):
         self.assertEqual(maker.orphan_nodes(self.canvas), [])
@@ -41,7 +41,7 @@ class QuestBranchCanvasTests(unittest.TestCase):
 
     def test_conditional_and_clock_edge_labels(self):
         labels = [e.label for e in self.canvas.edges]
-        self.assertEqual(labels.count("else"), 11)
+        self.assertEqual(labels.count("else"), 12)
         self.assertTrue(any("fact." in label and "discovered" in label
                             for label in labels))
         self.assertTrue(any("standing at least 1" in label for label in labels))
@@ -84,8 +84,8 @@ class QuestBranchCanvasTests(unittest.TestCase):
             finally:
                 maker.OUT = original
             data = json.loads(out.read_text(encoding="utf-8"))
-            self.assertEqual(len(data["nodes"]), 67)
-            self.assertEqual(len(data["edges"]), 66)
+            self.assertEqual(len(data["nodes"]), 73)
+            self.assertEqual(len(data["edges"]), 72)
 
 
 if __name__ == "__main__":

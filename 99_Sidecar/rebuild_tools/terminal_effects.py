@@ -286,6 +286,29 @@ PROPOSED = {
                       "property anyway"),
             _debt("faction.sepulcher_of_recovered_hands", 1,
                   "the public count carries a price")]},
+    "the_wet_confession": {
+        "clean_win": [
+            _standing("faction.gravewater_kin", 1,
+                      "the queue counts slips in against slips "
+                      "out and no name is read aloud"),
+            _fact("fact.sluice_shrine", "discovered",
+                  "the break lands on the bucket in front of "
+                  "everybody")],
+        "costly_win": [
+            _debt("faction.gravewater_kin", 1,
+                  "your name chalked beside the bucket tally, "
+                  "kept for the next short round"),
+            _fact("fact.sluice_shrine", "suspected",
+                  "the warden keeps the bucket under your "
+                  "count")],
+        "escalation": [
+            _clock("heat", 2,
+                   "the shortfall read aloud at the lock as a "
+                   "grievance with names attached"),
+            _standing("faction.gravewater_kin", -1,
+                      "the warden loses the bucket in public"),
+            _debt("faction.free_coil_union", 1,
+                  "the public count carries a price")]},
 }
 
 

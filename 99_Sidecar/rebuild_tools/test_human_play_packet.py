@@ -1,4 +1,4 @@
-"""Tests for the human play packets, queue items 105, 113, 125, and 134."""
+"""Tests for the human play packets, queue items 105, 113, 125, 134, and 140."""
 import unittest
 
 from corpus_loader import by_id
@@ -106,6 +106,30 @@ class HumanPlayPacketTest(unittest.TestCase):
         self.assertIn("status draft", text)
         objects = by_id()
         quest = objects["quest.the_hand_that_prayed_twice"]
+        held = [quest, objects[quest["locationId"]],
+                objects[quest["clientId"]]]
+        for truth in hidden_truths(held):
+            self.assertNotIn(truth, text)
+
+    def test_packet_five_forged_debts(self):
+        text = build_packet(
+            "quest.forged_debts", "table.redmarket_rumor",
+            packet_id="vantarum.synthesis.human_play_packet_five_61",
+            name="Human Play Packet Five", item=140,
+            received="2026-12-30",
+            focus=["Guild conditional: standing at least 1."])
+        self.assertIn("id: vantarum.synthesis.human_play_packet_five_61", text)
+        self.assertIn("# Human Play Packet Five", text)
+        self.assertIn("Queue item 140", text)
+        self.assertIn("audit_forgery", text)
+        self.assertIn("faction.guild_of_stamped_mercy", text)
+        self.assertIn("standing_at_least", text)
+        self.assertIn("clock heat plus 1", text)
+        self.assertIn("Redmarket Rumor Table", text)
+        self.assertIn("status ready", text)
+        self.assertIn("1d20 plus 3 against difficulty 13", text)
+        objects = by_id()
+        quest = objects["quest.forged_debts"]
         held = [quest, objects[quest["locationId"]],
                 objects[quest["clientId"]]]
         for truth in hidden_truths(held):

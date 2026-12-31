@@ -1,0 +1,61 @@
+{
+  "export": {
+    "bespoke": true,
+    "voyage": false
+  },
+  "id": "quest_branch.the_wet_confession",
+  "nodes": {
+    "clean_win": {
+      "text": "The queue counts with you, slips in against slips out, and the break lands on the bucket in front of everybody. Mire-Anka takes the count without a name read aloud, the warden sets the bucket down, and the organizer leaves with a grievance that has no shortfall left in it."
+    },
+    "costly_win": {
+      "text": "The count settles for this offering round, paid for with your name chalked beside the bucket tally. The missing slips are accounted for, the warden keeps the bucket under your count, and the queue learns whose hand to watch when the next round comes up short."
+    },
+    "count_the_slips": {
+      "branches": {
+        "failure": {
+          "clock": {
+            "add": 1,
+            "name": "heat"
+          },
+          "next": "setback"
+        },
+        "strong_success": {
+          "next": "clean_win"
+        },
+        "success": {
+          "next": "costly_win"
+        }
+      },
+      "check": {
+        "difficulty": 12,
+        "label": "Scrub the shrine steps through one full offering round and count slips in against slips out in front of the queue",
+        "modifier": 2
+      }
+    },
+    "escalation": {
+      "text": "Free Coil standing carries the count past the shrine steps. The organizer reads the shortfall aloud at the lock as a grievance with names attached, the warden loses the bucket in public, and every slip left at the shrine is counted twice from now on, once by the Kin and once by the Union."
+    },
+    "setback": {
+      "conditionalBranches": [
+        {
+          "condition": {
+            "factionId": "faction.free_coil_union",
+            "kind": "standing_at_least",
+            "value": 1
+          },
+          "next": "escalation"
+        },
+        {
+          "condition": null,
+          "next": "costly_win"
+        }
+      ]
+    }
+  },
+  "origin": "claude_draft",
+  "questId": "quest.the_wet_confession",
+  "setbackNote": "The bucket comes up short in front of the queue and the organizer steps closer to hear the count.",
+  "start": "count_the_slips",
+  "status": "draft"
+}

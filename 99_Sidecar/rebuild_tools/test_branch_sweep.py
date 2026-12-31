@@ -1,9 +1,10 @@
 import unittest
 
-from branch_sweep import (armed_state, chain_scenario_state,
+from branch_sweep import (armed_state, audit_all_graphs, audit_graph, chain_scenario_state,
                           clock_start_state, describe_condition,
                           face_counts, face_counts_for, render_chain_report,
-                          render_clock_report, render_modifier3_report,
+                          render_clean_win_audit_report, render_clock_report,
+                          render_modifier3_report,
                           render_report,
                           render_sensitivity_report, sensitivity_graph,
                           sweep_all, sweep_all_clock_starts,
@@ -18,8 +19,8 @@ class BranchSweepTests(unittest.TestCase):
         cls.sweep = sweep_all(range(1000))
         cls.graphs = load_graphs()
 
-    def test_eleven_graphs_zero_errors_counts_sum_to_seeds(self):
-        self.assertEqual(self.sweep["graphs"], 11)
+    def test_twelve_graphs_zero_errors_counts_sum_to_seeds(self):
+        self.assertEqual(self.sweep["graphs"], 12)
         self.assertEqual(self.sweep["errors"], [])
         for result in self.sweep["results"].values():
             for label in ("baseline", "armed"):
@@ -97,7 +98,7 @@ class ClockStartSweepTests(unittest.TestCase):
         cls.graphs = load_graphs()
 
     def test_nine_cells_per_graph_counts_sum_to_seeds(self):
-        self.assertEqual(self.sweep["graphs"], 11)
+        self.assertEqual(self.sweep["graphs"], 12)
         self.assertEqual(self.sweep["errors"], [])
         for result in self.sweep["results"].values():
             self.assertEqual(len(result["cells"]), 9)
@@ -167,7 +168,7 @@ class ClockStartSweepTests(unittest.TestCase):
         report = render_clock_report(self.sweep)
         self.assertIn("status: draft", report)
         self.assertIn("origin: claude_draft", report)
-        self.assertIn("Crisis reset share is 0 in all 99 cells", report)
+        self.assertIn("Crisis reset share is 0 in all 108 cells", report)
         self.assertNotIn("\u2014", report)
 
 
@@ -177,8 +178,8 @@ class SensitivitySweepTests(unittest.TestCase):
         cls.sweep = sweep_all_sensitivity(range(1000))
         cls.graphs = load_graphs()
 
-    def test_eleven_graphs_zero_errors_faces_sum_to_twenty(self):
-        self.assertEqual(self.sweep["graphs"], 11)
+    def test_twelve_graphs_zero_errors_faces_sum_to_twenty(self):
+        self.assertEqual(self.sweep["graphs"], 12)
         self.assertEqual(self.sweep["errors"], [])
         for result in self.sweep["results"].values():
             for data in result["options"].values():
@@ -329,7 +330,7 @@ class Modifier3VerificationTests(unittest.TestCase):
         cls.sweep = sweep_modifier3(range(10000))
 
     def test_verified_both_graphs_modifier_3(self):
-        self.assertEqual(self.sweep["graphs"], 11)
+        self.assertEqual(self.sweep["graphs"], 12)
         self.assertEqual(self.sweep["errors"], [])
         self.assertTrue(self.sweep["verified"])
         self.assertEqual(sorted(self.sweep["results"]),
@@ -371,4 +372,59 @@ class Modifier3VerificationTests(unittest.TestCase):
         self.assertIn("origin: claude_draft", report)
         self.assertIn("clean_win lands 509", report)
         self.assertIn("counterfactual on the same", report)
+        self.assertNotIn("\u2014", report)
+
+
+class CleanWinAuditTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.audit = audit_all_graphs(range(10000))
+
+    def test_all_twelve_graphs_verified_no_unreachable(self):
+        self.assertEqual(self.audit["graphs"], 12)
+        self.assertEqual(self.audit["errors"], [])
+        self.assertTrue(self.audit["verified"])
+        self.assertEqual(self.audit["unreachableTerminals"], 0)
+        self.assertEqual(self.audit["faceTotals"],
+                         {"strong_success": 16, "success": 120,
+                          "failure": 104})
+        for result in self.audit["results"].values():
+            self.assertEqual(result["unreachable"], [])
+            self.assertGreater(result["faces"]["strong_success"], 0)
+            self.assertEqual(result["faces"]["success"], 10)
+            self.assertGreater(result["baseline"]["clean_win"], 0)
+            self.assertGreater(result["armed"]["escalation"], 0)
+            for label in ("baseline", "armed"):
+                self.assertEqual(sum(result[label].values()), 10000)
+
+    def test_clean_win_rolls_by_graph_shape(self):
+        results = self.audit["results"]
+        self.assertEqual(results["bribery_ledger"]["cleanWinRolls"],
+                         [19, 20])
+        self.assertEqual(results["forged_debts"]["cleanWinRolls"], [20])
+        self.assertEqual(
+            results["the_wet_confession"]["cleanWinRolls"], [20])
+        self.assertEqual(results["privilege_bypass"]["baseline"],
+                         results["privilege_bypass"]["armed"])
+
+    def test_dead_terminal_and_zero_strong_faces_error(self):
+        import copy
+        graph = copy.deepcopy(load_graphs()["bribery_ledger"])
+        graph["nodes"]["orphan_end"] = {"text": "No band leads here."}
+        for node in graph["nodes"].values():
+            if "check" in node:
+                node["check"]["modifier"] = 0
+                node["check"]["difficulty"] = 20
+        result = audit_graph(graph, range(100))
+        self.assertIn("clean_win", result["unreachable"])
+        self.assertIn("orphan_end", result["unreachable"])
+        self.assertTrue(any("zero strong faces" in e
+                            for e in result["errors"]))
+
+    def test_clean_win_audit_report_draft_and_findings(self):
+        report = render_clean_win_audit_report(self.audit)
+        self.assertIn("status: draft", report)
+        self.assertIn("origin: claude_draft", report)
+        self.assertIn("No unreachable terminal", report)
+        self.assertIn("strong 16, success 120, failure 104", report)
         self.assertNotIn("\u2014", report)

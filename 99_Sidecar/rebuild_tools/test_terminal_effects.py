@@ -12,14 +12,14 @@ class TerminalEffectsTest(unittest.TestCase):
     def test_proposal_covers_every_terminal_cleanly(self):
         self.assertEqual(te.validate_proposal(), [])
         graphs = load_graphs()
-        self.assertEqual(len(te.PROPOSED), 11)
+        self.assertEqual(len(te.PROPOSED), 12)
         for name, graph in graphs.items():
             self.assertEqual(set(te.PROPOSED[name]),
                              te.terminals(graph))
 
     def test_dry_run_commits_every_terminal(self):
         rows = te.dry_run()
-        self.assertEqual(len(rows), 33)
+        self.assertEqual(len(rows), 36)
         self.assertTrue(all(r["valid"] for r in rows.values()))
         bribery = rows["bribery_ledger.escalation"]
         self.assertEqual(bribery["clocks"]["heat"], 4)
@@ -92,7 +92,7 @@ class TerminalEffectsTest(unittest.TestCase):
         self.assertIn("status: draft", text)
         self.assertIn("origin: claude_draft", text)
         self.assertIn("No corpus change", text)
-        self.assertIn("33 terminals across 11 graphs", text)
+        self.assertIn("36 terminals across 12 graphs", text)
         self.assertNotIn("\u2014", text)
 
 

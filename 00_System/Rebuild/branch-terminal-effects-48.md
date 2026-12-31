@@ -29,7 +29,7 @@ One open rule: clock relief. Two proposed terminals relieve heat. At heat 0 the 
 
 ## Proposed effects
 
-33 terminals across 11 graphs, validation errors 0, dry run baseline heat 2 toxicity 2, every terminal committed through the runtime validator: True.
+36 terminals across 12 graphs, validation errors 0, dry run baseline heat 2 toxicity 2, every terminal committed through the runtime validator: True.
 
 ## bribery_ledger
 
@@ -293,6 +293,30 @@ Bone Dust standing buys a second recount under shelter witnesses. The row was so
 - debt 2 to faction.bone_dust_reclaimers, Toma collects the difference in public.
 - fact fact.bone_dust_reclaimers to discovered, the row was sold twice on paper.
 - heat +1, the Combine auditors arrive to an unsettled ledger.
+
+## the_wet_confession
+
+### clean_win
+
+The queue counts with you, slips in against slips out, and the break lands on the bucket in front of everybody. Mire-Anka takes the count without a name read aloud, the warden sets the bucket down, and the organizer leaves with a grievance that has no shortfall left in it.
+
+- standing faction.gravewater_kin +1, the queue counts slips in against slips out and no name is read aloud.
+- fact fact.sluice_shrine to discovered, the break lands on the bucket in front of everybody.
+
+### costly_win
+
+The count settles for this offering round, paid for with your name chalked beside the bucket tally. The missing slips are accounted for, the warden keeps the bucket under your count, and the queue learns whose hand to watch when the next round comes up short.
+
+- debt 1 to faction.gravewater_kin, your name chalked beside the bucket tally, kept for the next short round.
+- fact fact.sluice_shrine to suspected, the warden keeps the bucket under your count.
+
+### escalation
+
+Free Coil standing carries the count past the shrine steps. The organizer reads the shortfall aloud at the lock as a grievance with names attached, the warden loses the bucket in public, and every slip left at the shrine is counted twice from now on, once by the Kin and once by the Union.
+
+- heat +2, the shortfall read aloud at the lock as a grievance with names attached.
+- standing faction.gravewater_kin -1, the warden loses the bucket in public.
+- debt 1 to faction.free_coil_union, the public count carries a price.
 
 ## Decision for Dave
 

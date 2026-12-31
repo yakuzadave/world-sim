@@ -19,17 +19,16 @@ class QuestGraphCoverageTest(unittest.TestCase):
     def test_live_coverage_clean(self):
         result = live_audit()
         self.assertEqual(result["errors"], [])
-        self.assertEqual(result["quests"], 12)
-        self.assertEqual(result["graphs"], 11)
-        self.assertEqual(result["covered"], 11)
-        self.assertEqual(result["exceptions"],
-                         ["quest.the_wet_confession"])
+        self.assertEqual(result["quests"], 13)
+        self.assertEqual(result["graphs"], 12)
+        self.assertEqual(result["covered"], 12)
+        self.assertEqual(result["exceptions"], ["quest.the_ninth_bell_count"])
         self.assertEqual(result["uncovered"], [])
-        self.assertEqual(result["exportCounts"]["runtime"], 11)
+        self.assertEqual(result["exportCounts"]["runtime"], 12)
         self.assertEqual(result["exportCounts"]["voyage"], 6)
-        self.assertEqual(result["exportCounts"]["barred"], 5)
+        self.assertEqual(result["exportCounts"]["barred"], 6)
         self.assertEqual(len(result["exportCounts"]
-                             ["barredQuestBranches"]), 5)
+                             ["barredQuestBranches"]), 6)
 
     def test_named_exception_covers_gap(self):
         result = audit(QUESTS, GRAPHS,
@@ -95,13 +94,14 @@ class QuestGraphCoverageTest(unittest.TestCase):
         self.assertEqual(counts["barredQuestBranches"],
                          ["quest_branch.beta"])
 
-    def test_report_names_exception_and_counts(self):
+    def test_report_names_coverage_and_counts(self):
         result = live_audit()
         report = render_report(result)
         self.assertIn("status: draft", report)
         self.assertIn("quest.the_wet_confession", report)
-        self.assertIn(EXCEPTIONS["quest.the_wet_confession"], report)
-        self.assertIn("runtime 11, voyage 6, barred 5", report)
+        self.assertEqual(list(EXCEPTIONS), ["quest.the_ninth_bell_count"])
+        self.assertIn("named exceptions 1", report)
+        self.assertIn("runtime 12, voyage 6, barred 6", report)
         self.assertNotIn("\u2014", report)
 
 
