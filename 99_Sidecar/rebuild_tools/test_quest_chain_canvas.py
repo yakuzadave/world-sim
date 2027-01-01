@@ -63,12 +63,12 @@ class QuestChainCanvasTests(unittest.TestCase):
         for terminal in TERMINALS:
             self.assertIn(terminal, self.joined)
         self.assertEqual(self.joined.count("Graph status ready"),
-                         6)
+                         14)
         self.assertEqual(self.joined.count("Graph status draft"),
-                         8)
+                         0)
         self.assertEqual(
             self.joined.count("Draft graph, bespoke only, "
-                              "awaiting Dave promotion."), 8)
+                              "awaiting Dave promotion."), 0)
         labels = Counter(e.label for e in self.canvas.edges)
         self.assertEqual(labels["plan step"], 14)
         self.assertEqual(labels["step 1 of 2, remaining 1"], 1)

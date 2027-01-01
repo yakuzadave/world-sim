@@ -13,16 +13,17 @@ description: Answer a named toll with the exact price the water usually takes, n
 effectKind: negotiation
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 id: ability.name_the_water_price
 known: true
 name: Name the Water Price
 origin: claude_draft
 prerequisites:
 - skill.hold_the_toll_face
+promoted: '2026-12-31'
 requirements:
 - skill.hold_the_toll_face
-status: draft
+status: ready
 tags:
 - vantarum/ability
 target: scene

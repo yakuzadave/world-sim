@@ -6,23 +6,24 @@ conditions:
 cooldown: 2
 cooldownScenes: 2
 costs:
-- stamina spent holding still under load, and the lift crew remembers a weight
-  that breathed
+- stamina spent holding still under load, and the lift crew remembers a weight that
+  breathed
 description: Step onto a moving counterweight and arrive one level down uncounted,
   so long as the load never stops.
 effectKind: movement
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 id: ability.drop_with_the_load
 known: true
 name: Drop with the Load
 origin: claude_draft
 prerequisites:
 - skill.ride_the_counterweight
+promoted: '2026-12-31'
 requirements:
 - skill.ride_the_counterweight
-status: draft
+status: ready
 tags:
 - vantarum/ability
 target: self

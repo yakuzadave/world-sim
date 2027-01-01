@@ -1,7 +1,7 @@
 {
   "export": {
     "bespoke": true,
-    "voyage": false
+    "voyage": true
   },
   "id": "quest_branch.the_hand_that_prayed_twice",
   "nodes": {
@@ -57,5 +57,6 @@
   "questId": "quest.the_hand_that_prayed_twice",
   "setbackNote": "The hand taps the second prayer out of turn and the White Tile factor lifts the seal before the bench count settles.",
   "start": "count_the_prayer",
-  "status": "draft"
+  "status": "ready",
+  "promoted": "2026-12-31"
 }

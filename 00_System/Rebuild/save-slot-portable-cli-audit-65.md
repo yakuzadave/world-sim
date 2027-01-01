@@ -1,16 +1,17 @@
 ---
-id: vantarum.synthesis.save_slot_portable_cli_audit
-type: synthesis
-name: Save Slot Portable CLI Audit
-status: draft
-known: true
-origin: claude_draft
 export:
   bespoke: true
-  voyage: false
+  voyage: true
+id: vantarum.synthesis.save_slot_portable_cli_audit
+known: true
+name: Save Slot Portable CLI Audit
+origin: claude_draft
+promoted: '2026-12-31'
 received: 2026-12-31
+status: ready
 tags:
-  - vantarum/synthesis
+- vantarum/synthesis
+type: synthesis
 ---
 
 # Save Slot Portable CLI Audit

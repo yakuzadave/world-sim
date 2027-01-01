@@ -13,16 +13,17 @@ description: Settle a gate toll with a name the crew can afford to lose, and kee
 effectKind: clock_prevention
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 id: ability.pay_in_names
 known: true
 name: Pay in Names
 origin: claude_draft
 prerequisites:
 - skill.call_the_queue
+promoted: '2026-12-31'
 requirements:
 - skill.call_the_queue
-status: draft
+status: ready
 tags:
 - vantarum/ability
 target: party

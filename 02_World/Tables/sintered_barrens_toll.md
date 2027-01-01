@@ -1,15 +1,16 @@
 ---
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 factionId: faction.municipal_enclosure
 id: table.sintered_barrens_toll
 known: true
 name: Sintered Barrens Toll Table
 origin: claude_draft
+promoted: '2026-12-31'
 regionId: region.sintered_barrens
 rollFormula: 1d6
-status: draft
+status: ready
 tableKind: toll
 tags:
 - vantarum/table

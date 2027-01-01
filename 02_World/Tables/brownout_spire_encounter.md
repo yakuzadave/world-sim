@@ -1,15 +1,16 @@
 ---
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 factionId: faction.second_voices
 id: table.brownout_spire_encounter
 known: true
 name: Brownout Spire Encounter Table
 origin: claude_draft
+promoted: '2026-12-31'
 regionId: region.brownout_spire
 rollFormula: 1d6
-status: draft
+status: ready
 tableKind: encounter
 tags:
 - vantarum/table

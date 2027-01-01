@@ -1,17 +1,18 @@
 ---
-id: vantarum.synthesis.human_play_packet_six_64
-type: synthesis
-name: Human Play Packet Six
-status: draft
-known: true
-origin: claude_draft
-received: 2026-12-31
 export:
   bespoke: true
-  voyage: false
+  voyage: true
+id: vantarum.synthesis.human_play_packet_six_64
+known: true
+name: Human Play Packet Six
+origin: claude_draft
+promoted: '2026-12-31'
+received: 2026-12-31
+status: ready
 tags:
-  - vantarum/synthesis
-  - vantarum/playtest
+- vantarum/synthesis
+- vantarum/playtest
+type: synthesis
 ---
 
 # Human Play Packet Six

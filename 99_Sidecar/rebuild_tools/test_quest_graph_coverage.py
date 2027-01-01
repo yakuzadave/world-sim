@@ -25,10 +25,10 @@ class QuestGraphCoverageTest(unittest.TestCase):
         self.assertEqual(result["exceptions"], ["quest.the_second_soft_glove"])
         self.assertEqual(result["uncovered"], [])
         self.assertEqual(result["exportCounts"]["runtime"], 14)
-        self.assertEqual(result["exportCounts"]["voyage"], 6)
-        self.assertEqual(result["exportCounts"]["barred"], 8)
+        self.assertEqual(result["exportCounts"]["voyage"], 14)
+        self.assertEqual(result["exportCounts"]["barred"], 0)
         self.assertEqual(len(result["exportCounts"]
-                             ["barredQuestBranches"]), 8)
+                             ["barredQuestBranches"]), 0)
 
     def test_named_exception_covers_gap(self):
         result = audit(QUESTS, GRAPHS,
@@ -97,11 +97,11 @@ class QuestGraphCoverageTest(unittest.TestCase):
     def test_report_names_coverage_and_counts(self):
         result = live_audit()
         report = render_report(result)
-        self.assertIn("status: draft", report)
+        self.assertIn("status: ready", report)
         self.assertIn("quest.the_ninth_bell_count", report)
         self.assertEqual(list(EXCEPTIONS), ["quest.the_second_soft_glove"])
         self.assertIn("named exceptions 1", report)
-        self.assertIn("runtime 14, voyage 6, barred 8", report)
+        self.assertIn("runtime 14, voyage 14, barred 0", report)
         self.assertNotIn("\u2014", report)
 
 

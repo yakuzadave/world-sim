@@ -1,16 +1,17 @@
 ---
-id: vantarum.synthesis.branch_clock_starts
-type: synthesis
-name: Branch Sweep Armed Clock Starts
-status: draft
-known: true
-origin: claude_draft
 export:
   bespoke: true
-  voyage: false
+  voyage: true
+id: vantarum.synthesis.branch_clock_starts
+known: true
+name: Branch Sweep Armed Clock Starts
+origin: claude_draft
+promoted: '2026-12-31'
 received: 2026-12-28
+status: ready
 tags:
-  - vantarum/synthesis
+- vantarum/synthesis
+type: synthesis
 ---
 
 # Branch Sweep Armed Clock Starts

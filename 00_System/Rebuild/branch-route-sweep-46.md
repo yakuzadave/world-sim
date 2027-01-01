@@ -1,16 +1,17 @@
 ---
-id: vantarum.synthesis.branch_route_sweep
-type: synthesis
-name: Branch Route Diversity Sweep
-status: draft
-known: true
-origin: claude_draft
 export:
   bespoke: true
-  voyage: false
+  voyage: true
+id: vantarum.synthesis.branch_route_sweep
+known: true
+name: Branch Route Diversity Sweep
+origin: claude_draft
+promoted: '2026-12-31'
 received: 2026-12-27
+status: ready
 tags:
-  - vantarum/synthesis
+- vantarum/synthesis
+type: synthesis
 ---
 
 # Branch Route Diversity Sweep

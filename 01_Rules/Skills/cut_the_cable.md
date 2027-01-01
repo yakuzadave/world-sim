@@ -3,15 +3,16 @@ attribute: ballistic_skill
 attributeId: attribute.ballistic_skill
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 id: skill.cut_the_cable
 known: true
 name: Cut the Cable
 origin: claude_draft
+promoted: '2026-12-31'
 skillType: combat
 startingItems:
 - item.switch_stand_mirror
-status: draft
+status: ready
 tags:
 - vantarum/skill
 - skill/combat

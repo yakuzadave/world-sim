@@ -3,15 +3,16 @@ attribute: wounds
 attributeId: attribute.wounds
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 id: skill.walk_it_off
 known: true
 name: Walk It Off
 origin: claude_draft
+promoted: '2026-12-31'
 skillType: utility
 startingItems:
 - item.medicae_patch
-status: draft
+status: ready
 tags:
 - vantarum/skill
 - skill/endurance

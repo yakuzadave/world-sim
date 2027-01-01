@@ -5,7 +5,7 @@ consequence: The shrine steps get a public count of slips in and slips out, one 
   the lock.
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 factionIds:
 - faction.gravewater_kin
 - faction.free_coil_union
@@ -23,7 +23,8 @@ origin: claude_draft
 pressure: Confession slips left at the Sluice Shrine are coming up short against the
   offering count, and Mire-Anka wants the missing slips accounted for before the Free
   Coil Union turns the shortfall into a lock grievance.
-status: draft
+promoted: '2026-12-31'
+status: ready
 tags:
 - vantarum/quest
 type: quest

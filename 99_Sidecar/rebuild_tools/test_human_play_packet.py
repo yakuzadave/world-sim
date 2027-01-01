@@ -103,7 +103,7 @@ class HumanPlayPacketTest(unittest.TestCase):
         self.assertIn("standing_at_least", text)
         self.assertIn("clock heat plus 1", text)
         self.assertIn("Spireline Rumor Table", text)
-        self.assertIn("status draft", text)
+        self.assertIn("status ready", text)
         objects = by_id()
         quest = objects["quest.the_hand_that_prayed_twice"]
         held = [quest, objects[quest["locationId"]],
@@ -173,7 +173,7 @@ class HumanPlayPacketTest(unittest.TestCase):
         self.assertIn("standing_at_least", text)
         self.assertIn("clock heat plus 1", text)
         self.assertIn("Sintered Barrens Rumor Table", text)
-        self.assertIn("status draft", text)
+        self.assertIn("status ready", text)
         self.assertIn("1d20 plus 2 against difficulty 12", text)
         objects = by_id()
         quest = objects["quest.the_gate_book_names"]

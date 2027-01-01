@@ -1,9 +1,9 @@
 import unittest
 
-from branch_sweep import (armed_state, audit_all_graphs, audit_graph, chain_five_scenario_state, chain_four_scenario_state, chain_scenario_state,
+from branch_sweep import (armed_state, audit_all_graphs, audit_graph, census_graph, conditional_census, chain_five_scenario_state, chain_four_scenario_state, chain_scenario_state,
                           clock_start_state, describe_condition,
                           face_counts, face_counts_for, render_chain_five_report, render_chain_four_report, render_chain_report,
-                          render_clean_win_audit_report, render_clock_report,
+                          render_clean_win_audit_report, render_clock_report, render_conditional_census_report,
                           render_modifier3_report,
                           render_report,
                           render_sensitivity_report, sensitivity_graph,
@@ -529,3 +529,63 @@ class CleanWinAuditTests(unittest.TestCase):
         self.assertIn("No unreachable terminal", report)
         self.assertIn("strong 18, success 140, failure 122", report)
         self.assertNotIn("\u2014", report)
+
+
+class ConditionalCensusTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.census = conditional_census(range(10000))
+
+    def test_kind_census_counts(self):
+        self.assertEqual(self.census["graphs"], 14)
+        self.assertEqual(self.census["conditionals"], 14)
+        self.assertEqual(self.census["errors"], [])
+        self.assertTrue(self.census["verified"])
+        by_kind = self.census["byKind"]
+        self.assertEqual(by_kind["standing_at_least"]["conditionals"], 9)
+        self.assertEqual(len(by_kind["standing_at_least"]["targets"]), 7)
+        self.assertEqual(by_kind["clock_at_least"]["conditionals"], 2)
+        self.assertEqual(by_kind["fact_discovered"]["conditionals"], 2)
+        self.assertEqual(by_kind["resource_at_least"]["conditionals"], 1)
+        self.assertEqual(
+            by_kind["standing_at_least"]["targetCounts"]
+            ["faction.bone_dust_reclaimers at least 1"], 2)
+        self.assertEqual(
+            by_kind["standing_at_least"]["targetCounts"]
+            ["faction.free_coil_union at least 1"], 2)
+
+    def test_armed_shares_and_self_armed(self):
+        self.assertEqual(self.census["selfArmed"], ["privilege_bypass"])
+        for name, result in self.census["results"].items():
+            self.assertEqual(len(result["conditionals"]), 1, name)
+            self.assertEqual(result["conditionals"][0]["node"], "setback")
+            self.assertEqual(result["conditionals"][0]["next"],
+                             "escalation")
+            self.assertEqual(
+                result["baseline"]["clean_win"],
+                result["armed"]["clean_win"], name)
+            self.assertEqual(
+                result["escalationGain"],
+                result["baseline"]["costly_win"]
+                - result["armed"]["costly_win"], name)
+            self.assertIn(result["armedEscalationShare"],
+                          (0.4075, 0.4551), name)
+            self.assertIn(result["expectedArmedShare"], (0.4, 0.45), name)
+        privilege = self.census["results"]["privilege_bypass"]
+        self.assertEqual(privilege["baseline"]["escalation"], 4551)
+        self.assertEqual(privilege["escalationGain"], 0)
+        managed = self.census["results"]["managed_water"]
+        self.assertEqual(managed["kinds"], ["resource_at_least"])
+        self.assertEqual(managed["armed"]["escalation"], 4075)
+
+    def test_census_report_draft_and_findings(self):
+        report = render_conditional_census_report(self.census)
+        self.assertIn("status: draft", report)
+        self.assertIn("origin: claude_draft", report)
+        self.assertIn("standing_at_least: 9 conditionals on 9 graphs",
+                      report)
+        self.assertIn("resource_at_least: 1 conditional on 1 graph",
+                      report)
+        self.assertIn("One graph self arms at baseline", report)
+        self.assertNotIn("\u2014", report)
+        self.assertNotIn("--", report.split("---", 2)[-1])

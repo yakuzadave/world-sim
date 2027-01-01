@@ -9,12 +9,12 @@ class QuestBranchesTest(unittest.TestCase):
         self.assertEqual(len(graphs), 14)
         self.assertEqual(errors, [])
 
-    def test_unweighed_ash_draft_bespoke_only(self):
+    def test_unweighed_ash_ready_promoted(self):
         graph = load_graphs()["the_unweighed_ash"]
-        self.assertEqual(graph["status"], "draft")
+        self.assertEqual(graph["status"], "ready")
         self.assertEqual(graph["origin"], "claude_draft")
-        self.assertEqual(graph["export"], {"bespoke": True, "voyage": False})
-        self.assertNotIn("promoted", graph)
+        self.assertEqual(graph["export"], {"bespoke": True, "voyage": True})
+        self.assertEqual(graph["promoted"], "2026-12-31")
 
     def test_unweighed_ash_standing_escalation(self):
         graph = load_graphs()["the_unweighed_ash"]
@@ -24,12 +24,12 @@ class QuestBranchesTest(unittest.TestCase):
         result = route(graph["nodes"], "setback", state, seed=7)
         self.assertEqual(result["finalNode"], "escalation")
 
-    def test_cold_safe_receipt_draft_bespoke_only(self):
+    def test_cold_safe_receipt_ready_promoted(self):
         graph = load_graphs()["the_cold_safe_receipt"]
-        self.assertEqual(graph["status"], "draft")
+        self.assertEqual(graph["status"], "ready")
         self.assertEqual(graph["origin"], "claude_draft")
-        self.assertEqual(graph["export"], {"bespoke": True, "voyage": False})
-        self.assertNotIn("promoted", graph)
+        self.assertEqual(graph["export"], {"bespoke": True, "voyage": True})
+        self.assertEqual(graph["promoted"], "2026-12-31")
         check = graph["nodes"][graph["start"]]["check"]
         # Modifier 2 against difficulty 12 keeps clean_win reachable
         # on a roll of 20, margin exactly 10, unlike item 94 graphs.
@@ -46,12 +46,12 @@ class QuestBranchesTest(unittest.TestCase):
         result = route(graph["nodes"], "setback", state, seed=7)
         self.assertEqual(result["finalNode"], "costly_win")
 
-    def test_mournlight_manifest_draft_bespoke_only(self):
+    def test_mournlight_manifest_ready_promoted(self):
         graph = load_graphs()["the_mournlight_manifest"]
-        self.assertEqual(graph["status"], "draft")
+        self.assertEqual(graph["status"], "ready")
         self.assertEqual(graph["origin"], "claude_draft")
-        self.assertEqual(graph["export"], {"bespoke": True, "voyage": False})
-        self.assertNotIn("promoted", graph)
+        self.assertEqual(graph["export"], {"bespoke": True, "voyage": True})
+        self.assertEqual(graph["promoted"], "2026-12-31")
         self.assertEqual(graph["questId"], "quest.the_mournlight_manifest")
         check = graph["nodes"][graph["start"]]["check"]
         # Modifier 2 against difficulty 12 keeps clean_win reachable
@@ -71,12 +71,12 @@ class QuestBranchesTest(unittest.TestCase):
         result = route(graph["nodes"], "setback", state, seed=7)
         self.assertEqual(result["finalNode"], "costly_win")
 
-    def test_short_ration_verse_draft_bespoke_only(self):
+    def test_short_ration_verse_ready_promoted(self):
         graph = load_graphs()["the_short_ration_verse"]
-        self.assertEqual(graph["status"], "draft")
+        self.assertEqual(graph["status"], "ready")
         self.assertEqual(graph["origin"], "claude_draft")
-        self.assertEqual(graph["export"], {"bespoke": True, "voyage": False})
-        self.assertNotIn("promoted", graph)
+        self.assertEqual(graph["export"], {"bespoke": True, "voyage": True})
+        self.assertEqual(graph["promoted"], "2026-12-31")
         self.assertEqual(graph["questId"], "quest.the_short_ration_verse")
         check = graph["nodes"][graph["start"]]["check"]
         # Modifier 2 against difficulty 12 keeps clean_win reachable
@@ -96,12 +96,12 @@ class QuestBranchesTest(unittest.TestCase):
         result = route(graph["nodes"], "setback", state, seed=7)
         self.assertEqual(result["finalNode"], "costly_win")
 
-    def test_hand_that_prayed_twice_draft_bespoke_only(self):
+    def test_hand_that_prayed_twice_ready_promoted(self):
         graph = load_graphs()["the_hand_that_prayed_twice"]
-        self.assertEqual(graph["status"], "draft")
+        self.assertEqual(graph["status"], "ready")
         self.assertEqual(graph["origin"], "claude_draft")
-        self.assertEqual(graph["export"], {"bespoke": True, "voyage": False})
-        self.assertNotIn("promoted", graph)
+        self.assertEqual(graph["export"], {"bespoke": True, "voyage": True})
+        self.assertEqual(graph["promoted"], "2026-12-31")
         self.assertEqual(graph["questId"],
                          "quest.the_hand_that_prayed_twice")
         check = graph["nodes"][graph["start"]]["check"]
@@ -123,12 +123,12 @@ class QuestBranchesTest(unittest.TestCase):
         result = route(graph["nodes"], "setback", state, seed=7)
         self.assertEqual(result["finalNode"], "costly_win")
 
-    def test_wet_confession_draft_bespoke_only(self):
+    def test_wet_confession_ready_promoted(self):
         graph = load_graphs()["the_wet_confession"]
-        self.assertEqual(graph["status"], "draft")
+        self.assertEqual(graph["status"], "ready")
         self.assertEqual(graph["origin"], "claude_draft")
-        self.assertEqual(graph["export"], {"bespoke": True, "voyage": False})
-        self.assertNotIn("promoted", graph)
+        self.assertEqual(graph["export"], {"bespoke": True, "voyage": True})
+        self.assertEqual(graph["promoted"], "2026-12-31")
         self.assertEqual(graph["questId"], "quest.the_wet_confession")
         check = graph["nodes"][graph["start"]]["check"]
         # Modifier 2 against difficulty 12 keeps clean_win reachable
@@ -148,12 +148,12 @@ class QuestBranchesTest(unittest.TestCase):
         result = route(graph["nodes"], "setback", state, seed=7)
         self.assertEqual(result["finalNode"], "costly_win")
 
-    def test_ninth_bell_count_draft_bespoke_only(self):
+    def test_ninth_bell_count_ready_promoted(self):
         graph = load_graphs()["the_ninth_bell_count"]
-        self.assertEqual(graph["status"], "draft")
+        self.assertEqual(graph["status"], "ready")
         self.assertEqual(graph["origin"], "claude_draft")
-        self.assertEqual(graph["export"], {"bespoke": True, "voyage": False})
-        self.assertNotIn("promoted", graph)
+        self.assertEqual(graph["export"], {"bespoke": True, "voyage": True})
+        self.assertEqual(graph["promoted"], "2026-12-31")
         self.assertEqual(graph["questId"], "quest.the_ninth_bell_count")
         check = graph["nodes"][graph["start"]]["check"]
         self.assertEqual(20 + check["modifier"] - check["difficulty"], 10)
@@ -171,12 +171,12 @@ class QuestBranchesTest(unittest.TestCase):
         result = route(graph["nodes"], "setback", state, seed=7)
         self.assertEqual(result["finalNode"], "costly_win")
 
-    def test_gate_book_names_draft_bespoke_only(self):
+    def test_gate_book_names_ready_promoted(self):
         graph = load_graphs()["the_gate_book_names"]
-        self.assertEqual(graph["status"], "draft")
+        self.assertEqual(graph["status"], "ready")
         self.assertEqual(graph["origin"], "claude_draft")
-        self.assertEqual(graph["export"], {"bespoke": True, "voyage": False})
-        self.assertNotIn("promoted", graph)
+        self.assertEqual(graph["export"], {"bespoke": True, "voyage": True})
+        self.assertEqual(graph["promoted"], "2026-12-31")
         self.assertEqual(graph["questId"], "quest.the_gate_book_names")
         check = graph["nodes"][graph["start"]]["check"]
         self.assertEqual(20 + check["modifier"] - check["difficulty"], 10)
@@ -211,7 +211,7 @@ class QuestBranchesTest(unittest.TestCase):
         base = copy.deepcopy(load_graphs()["bribery_ledger"])
         base["status"] = "draft"
         base.pop("promoted", None)
-        base["export"] = {"bespoke": True, "voyage": False}
+        base["export"] = {"bespoke": True, "voyage": True}
         cases = []
         graph = copy.deepcopy(base)
         graph["export"]["voyage"] = True
@@ -239,7 +239,7 @@ class QuestBranchesTest(unittest.TestCase):
             graph = copy.deepcopy(load_graphs()["bribery_ledger"])
             graph["status"] = "draft"
             graph.pop("promoted", None)
-            graph["export"] = {"bespoke": True, "voyage": False}
+            graph["export"] = {"bespoke": True, "voyage": True}
             path = branch / "bribery_ledger.json"
             path.write_text(json.dumps(graph, indent=2) + "\n")
             original = promote_module.CORPUS

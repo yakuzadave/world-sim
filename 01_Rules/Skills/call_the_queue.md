@@ -3,15 +3,16 @@ attribute: leadership
 attributeId: attribute.leadership
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 id: skill.call_the_queue
 known: true
 name: Call the Queue
 origin: claude_draft
+promoted: '2026-12-31'
 skillType: utility
 startingItems:
 - item.shardwind_veil
-status: draft
+status: ready
 tags:
 - vantarum/skill
 - skill/leadership

@@ -66,8 +66,7 @@ class BundleGraphTests(unittest.TestCase):
         voyage, _ = compile_voyage(sample_objs(), sample_graphs())
         self.assertEqual([g["id"] for g in voyage["questBranches"]],
                          ["quest_branch.ready_one"])
-        self.assertEqual(voyage["barredQuestBranches"],
-                         ["quest_branch.draft_one",
+        self.assertEqual(voyage["barredQuestBranches"], ["quest_branch.draft_one",
                           "quest_branch.bespoke_one"])
         self.assertEqual(voyage["counts"]["questBranches"],
                          {"total": 1, "byStatus": {"ready": 1}})
@@ -100,20 +99,12 @@ class BundleGraphTests(unittest.TestCase):
         self.assertEqual(voyage["questBranches"], [])
         self.assertEqual(count_graphs([]), {"total": 0, "byStatus": {}})
 
-    def test_real_graphs_draft_barred_from_voyage(self):
+    def test_real_graphs_ready_in_voyage(self):
         graphs = load_graphs()
         self.assertEqual(len(graphs), 14)
         voyage, _ = compile_voyage([], graphs)
-        self.assertEqual(len(voyage["questBranches"]), 6)
-        self.assertEqual(voyage["barredQuestBranches"],
-                         ["quest_branch.the_cold_safe_receipt",
-                          "quest_branch.the_gate_book_names",
-                          "quest_branch.the_hand_that_prayed_twice",
-                          "quest_branch.the_mournlight_manifest",
-                          "quest_branch.the_ninth_bell_count",
-                          "quest_branch.the_short_ration_verse",
-                          "quest_branch.the_unweighed_ash",
-                          "quest_branch.the_wet_confession"])
+        self.assertEqual(len(voyage["questBranches"]), 14)
+        self.assertEqual(voyage["barredQuestBranches"], [])
 
 
 class GraphDriftTests(unittest.TestCase):

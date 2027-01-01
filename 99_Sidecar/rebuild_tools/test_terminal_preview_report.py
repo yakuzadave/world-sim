@@ -59,10 +59,11 @@ class TerminalPreviewReportTest(unittest.TestCase):
     def test_proposal_labels_and_landed_false(self):
         self.assertIs(self.result["landed"], False)
         self.assertIs(self.result["previewValid"], True)
-        for label in ("status: draft", "origin: claude_draft",
-                      "bespoke: true", "voyage: false",
+        for label in ("status: ready", "promoted: 2026-12-31",
+                      "origin: claude_draft",
+                      "bespoke: true", "voyage: true",
                       "Proposal only", "landed nowhere",
-                      "awaiting Dave promotion"):
+                      "Promoted by Dave"):
             self.assertIn(label, self.text)
         self.assertNotIn("0 discovered", self.text)
 

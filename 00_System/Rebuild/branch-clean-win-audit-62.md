@@ -1,16 +1,17 @@
 ---
-id: vantarum.synthesis.branch_clean_win_audit
-type: synthesis
-name: Branch Clean Win Audit
-status: draft
-known: true
-origin: claude_draft
 export:
   bespoke: true
-  voyage: false
+  voyage: true
+id: vantarum.synthesis.branch_clean_win_audit
+known: true
+name: Branch Clean Win Audit
+origin: claude_draft
+promoted: '2026-12-31'
 received: 2026-12-30
+status: ready
 tags:
-  - vantarum/synthesis
+- vantarum/synthesis
+type: synthesis
 ---
 
 # Branch Clean Win Audit

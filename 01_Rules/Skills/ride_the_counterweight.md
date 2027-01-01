@@ -3,15 +3,16 @@ attribute: movement
 attributeId: attribute.movement
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 id: skill.ride_the_counterweight
 known: true
 name: Ride the Counterweight
 origin: claude_draft
+promoted: '2026-12-31'
 skillType: utility
 startingItems:
 - item.ash_pan_lid
-status: draft
+status: ready
 tags:
 - vantarum/skill
 - skill/movement

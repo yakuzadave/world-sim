@@ -1,16 +1,17 @@
 ---
-id: vantarum.synthesis.save_slot_round_trip_audit
-type: synthesis
-name: Save Slot Round Trip Audit
-status: draft
-known: true
-origin: claude_draft
 export:
   bespoke: true
-  voyage: false
+  voyage: true
+id: vantarum.synthesis.save_slot_round_trip_audit
+known: true
+name: Save Slot Round Trip Audit
+origin: claude_draft
+promoted: '2026-12-31'
 received: 2026-12-30
+status: ready
 tags:
-  - vantarum/synthesis
+- vantarum/synthesis
+type: synthesis
 ---
 
 # Save Slot Round Trip Audit

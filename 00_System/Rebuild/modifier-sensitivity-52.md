@@ -1,16 +1,17 @@
 ---
-id: vantarum.synthesis.modifier_sensitivity
-type: synthesis
-name: Modifier Sensitivity Sweep
-status: draft
-known: true
-origin: claude_draft
 export:
   bespoke: true
-  voyage: false
+  voyage: true
+id: vantarum.synthesis.modifier_sensitivity
+known: true
+name: Modifier Sensitivity Sweep
+origin: claude_draft
+promoted: '2026-12-31'
 received: 2026-12-28
+status: ready
 tags:
-  - vantarum/synthesis
+- vantarum/synthesis
+type: synthesis
 ---
 
 # Modifier Sensitivity Sweep

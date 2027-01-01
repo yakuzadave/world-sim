@@ -7,7 +7,7 @@ effects:
   check and on the salvage road.
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 faction: '[[Bone Dust Reclaimers]]'
 factionId: faction.bone_dust_reclaimers
 id: item.shardwind_veil
@@ -15,9 +15,10 @@ itemType: gear
 known: true
 name: Shardwind Veil
 origin: claude_draft
+promoted: '2026-12-31'
 rarity: common
 slot: head
-status: draft
+status: ready
 tags:
 - vantarum/item
 type: item

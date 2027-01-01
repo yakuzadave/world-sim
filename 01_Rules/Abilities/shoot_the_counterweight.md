@@ -13,16 +13,17 @@ description: Put one round through the rope or pin that makes a lift, gate, or b
 effectKind: combat
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 id: ability.shoot_the_counterweight
 known: true
 name: Shoot the Counterweight
 origin: claude_draft
 prerequisites:
 - skill.cut_the_cable
+promoted: '2026-12-31'
 requirements:
 - skill.cut_the_cable
-status: draft
+status: ready
 tags:
 - vantarum/ability
 target: other

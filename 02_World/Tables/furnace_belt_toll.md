@@ -1,15 +1,16 @@
 ---
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 factionId: faction.helix_furnace_combine
 id: table.furnace_belt_toll
 known: true
 name: Furnace Belt Toll Table
 origin: claude_draft
+promoted: '2026-12-31'
 regionId: region.furnace_belt
 rollFormula: 1d6
-status: draft
+status: ready
 tableKind: toll
 tags:
 - vantarum/table

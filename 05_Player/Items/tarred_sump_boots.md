@@ -3,10 +3,11 @@ armor: 0
 category: Gear
 cost: 2
 effects:
-- Wading a flooded cut, sump channel, or Gravewater stair does not soak the wearer to the knee.
+- Wading a flooded cut, sump channel, or Gravewater stair does not soak the wearer
+  to the knee.
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 faction: '[[Gravewater Kin]]'
 factionId: faction.gravewater_kin
 id: item.tarred_sump_boots
@@ -14,9 +15,10 @@ itemType: gear
 known: true
 name: Tarred Sump Boots
 origin: claude_draft
+promoted: '2026-12-31'
 rarity: common
 slot: feet
-status: draft
+status: ready
 tags:
 - vantarum/item
 type: item

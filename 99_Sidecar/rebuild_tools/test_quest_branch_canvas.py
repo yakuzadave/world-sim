@@ -53,14 +53,14 @@ class QuestBranchCanvasTests(unittest.TestCase):
         self.assertTrue(any("failure, toxicity plus 1" == label
                             for label in labels))
 
-    def test_terminal_text_and_draft_status_on_canvas(self):
+    def test_terminal_text_and_ready_status_on_canvas(self):
         texts = [getattr(n, "text", "") or "" for n in self.canvas.nodes]
         joined = "\n".join(texts)
         for graph in self.graphs.values():
             for terminal in maker.TERMINALS:
                 self.assertIn(graph["nodes"][terminal]["text"], joined)
-        self.assertIn("Status draft", joined)
-        self.assertEqual(joined.count("Status ready"), 6)
+        self.assertNotIn("Status draft", joined)
+        self.assertEqual(joined.count("Status ready"), 14)
 
     def test_condition_label_kinds_and_unknown(self):
         self.assertEqual(maker.condition_label(None), "else")

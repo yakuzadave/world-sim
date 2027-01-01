@@ -3,15 +3,16 @@ attribute: cool
 attributeId: attribute.cool
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 id: skill.hold_the_toll_face
 known: true
 name: Hold the Toll Face
 origin: claude_draft
+promoted: '2026-12-31'
 skillType: utility
 startingItems:
 - item.filter_bead_cord
-status: draft
+status: ready
 tags:
 - vantarum/skill
 - skill/social

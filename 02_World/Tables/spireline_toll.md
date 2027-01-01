@@ -1,15 +1,16 @@
 ---
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 factionId: faction.the_black_switch
 id: table.spireline_toll
 known: true
 name: Spireline Toll Table
 origin: claude_draft
+promoted: '2026-12-31'
 regionId: region.spireline
 rollFormula: 1d6
-status: draft
+status: ready
 tableKind: toll
 tags:
 - vantarum/table

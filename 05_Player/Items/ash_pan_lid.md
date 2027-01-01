@@ -3,11 +3,11 @@ armor: 0
 category: Gear
 cost: 2
 effects:
-- Lift crews and tally clerks read the carrier as ash crew, expected on the
-  counterweight and under the quota gates.
+- Lift crews and tally clerks read the carrier as ash crew, expected on the counterweight
+  and under the quota gates.
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 faction: '[[Helix Furnace Combine]]'
 factionId: faction.helix_furnace_combine
 id: item.ash_pan_lid
@@ -15,9 +15,10 @@ itemType: gear
 known: true
 name: Ash Pan Lid
 origin: claude_draft
+promoted: '2026-12-31'
 rarity: common
 slot: offhand
-status: draft
+status: ready
 tags:
 - vantarum/item
 type: item

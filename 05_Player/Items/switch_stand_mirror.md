@@ -3,11 +3,11 @@ armor: 0
 category: Gear
 cost: 2
 effects:
-- Lift crews and switch clerks read the bearer as yard regular, expected at the
-  switch stands and the dark platform.
+- Lift crews and switch clerks read the bearer as yard regular, expected at the switch
+  stands and the dark platform.
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 faction: '[[The Black Switch]]'
 factionId: faction.the_black_switch
 id: item.switch_stand_mirror
@@ -15,9 +15,10 @@ itemType: tool
 known: true
 name: Switch Stand Mirror
 origin: claude_draft
+promoted: '2026-12-31'
 rarity: common
 slot: offhand
-status: draft
+status: ready
 tags:
 - vantarum/item
 type: item

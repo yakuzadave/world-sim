@@ -1,16 +1,17 @@
 ---
-id: vantarum.synthesis.modifier_3_verification
-type: synthesis
-name: Modifier 3 Verification
-status: draft
-known: true
-origin: claude_draft
 export:
   bespoke: true
-  voyage: false
+  voyage: true
+id: vantarum.synthesis.modifier_3_verification
+known: true
+name: Modifier 3 Verification
+origin: claude_draft
+promoted: '2026-12-31'
 received: 2026-12-29
+status: ready
 tags:
-  - vantarum/synthesis
+- vantarum/synthesis
+type: synthesis
 ---
 
 # Modifier 3 Verification

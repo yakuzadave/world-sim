@@ -1,17 +1,18 @@
 ---
-id: vantarum.synthesis.human_play_packet_three_56
-type: synthesis
-name: Human Play Packet Three
-status: draft
-known: true
-origin: claude_draft
-received: 2026-12-29
 export:
   bespoke: true
-  voyage: false
+  voyage: true
+id: vantarum.synthesis.human_play_packet_three_56
+known: true
+name: Human Play Packet Three
+origin: claude_draft
+promoted: '2026-12-31'
+received: 2026-12-29
+status: ready
 tags:
-  - vantarum/synthesis
-  - vantarum/playtest
+- vantarum/synthesis
+- vantarum/playtest
+type: synthesis
 ---
 
 # Human Play Packet Three

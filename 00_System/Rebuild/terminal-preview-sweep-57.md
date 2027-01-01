@@ -1,16 +1,17 @@
 ---
-id: vantarum.synthesis.terminal_preview_sweep
-type: synthesis
-name: Terminal Effects Preview Diversity Sweep
-status: draft
-known: true
-origin: claude_draft
 export:
   bespoke: true
-  voyage: false
+  voyage: true
+id: vantarum.synthesis.terminal_preview_sweep
+known: true
+name: Terminal Effects Preview Diversity Sweep
+origin: claude_draft
+promoted: '2026-12-31'
 received: 2026-12-29
+status: ready
 tags:
-  - vantarum/synthesis
+- vantarum/synthesis
+type: synthesis
 ---
 
 # Terminal Effects Preview Diversity Sweep

@@ -5,7 +5,7 @@ consequence: The gate book is read aloud at the mask check, one clerk loses the 
   quietly.
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 factionIds:
 - faction.bone_dust_reclaimers
 - faction.municipal_enclosure
@@ -22,7 +22,8 @@ origin: claude_draft
 pressure: Names paid as toll at Shardwind Gate are being spent a second time, charged
   against salvage crews who never crossed, and Toma Bone-Dust wants the double spending
   accounted for before the Enclosure writes it off as clerk error.
-status: draft
+promoted: '2026-12-31'
+status: ready
 tags:
 - vantarum/quest
 type: quest

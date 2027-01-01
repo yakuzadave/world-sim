@@ -7,7 +7,7 @@ effects:
   price and knows the queue order.
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 faction: '[[Gravewater Kin]]'
 factionId: faction.gravewater_kin
 id: item.filter_bead_cord
@@ -15,9 +15,10 @@ itemType: gear
 known: true
 name: Filter Bead Cord
 origin: claude_draft
+promoted: '2026-12-31'
 rarity: common
 slot: neck
-status: draft
+status: ready
 tags:
 - vantarum/item
 type: item

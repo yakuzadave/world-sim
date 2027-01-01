@@ -1,16 +1,17 @@
 ---
-id: vantarum.synthesis.five_quest_chain_diversity
-type: synthesis
-name: Five Quest Chain Route Diversity
-status: draft
-known: true
-origin: claude_draft
 export:
   bespoke: true
-  voyage: false
+  voyage: true
+id: vantarum.synthesis.five_quest_chain_diversity
+known: true
+name: Five Quest Chain Route Diversity
+origin: claude_draft
+promoted: '2026-12-31'
 received: 2026-12-31
+status: ready
 tags:
-  - vantarum/synthesis
+- vantarum/synthesis
+type: synthesis
 ---
 
 # Five Quest Chain Route Diversity

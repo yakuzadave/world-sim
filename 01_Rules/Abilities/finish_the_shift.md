@@ -1,25 +1,28 @@
 ---
 bonus: 1
 conditions:
-- the character is wounded and the work in front of them has a visible end, a door, a bench, or a bell
+- the character is wounded and the work in front of them has a visible end, a door,
+  a bench, or a bell
 cooldown: 2
 cooldownScenes: 2
 costs:
 - stamina spent in plain sight, and somebody who saw the limp will ask about it later
-description: Keep a wounded body moving to the end of the task at walking pace for one scene.
+description: Keep a wounded body moving to the end of the task at walking pace for
+  one scene.
 effectKind: endurance_pressure
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 id: ability.finish_the_shift
 known: true
 name: Finish the Shift
 origin: claude_draft
 prerequisites:
 - skill.walk_it_off
+promoted: '2026-12-31'
 requirements:
 - skill.walk_it_off
-status: draft
+status: ready
 tags:
 - vantarum/ability
 target: self

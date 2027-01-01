@@ -1,17 +1,18 @@
 ---
-id: vantarum.synthesis.playtest_recorded_transport_47
-type: synthesis
-name: Recorded Transport Playtest Transcript
-status: draft
-known: true
-origin: claude_draft
-received: 2026-12-27
 export:
   bespoke: true
-  voyage: false
+  voyage: true
+id: vantarum.synthesis.playtest_recorded_transport_47
+known: true
+name: Recorded Transport Playtest Transcript
+origin: claude_draft
+promoted: '2026-12-31'
+received: 2026-12-27
+status: ready
 tags:
-  - vantarum/synthesis
-  - vantarum/playtest
+- vantarum/synthesis
+- vantarum/playtest
+type: synthesis
 ---
 
 # Recorded Transport Playtest Transcript

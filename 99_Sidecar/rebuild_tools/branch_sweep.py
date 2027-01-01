@@ -1756,6 +1756,249 @@ def render_clean_win_audit_report(audit):
     return "\n".join(lines)
 
 
+# Armed conditional census, queue item 156. Every graph carries exactly
+# one setback conditional today, but the census counts conditionals, not
+# graphs, so a second conditional on a graph would show up in the kind
+# totals instead of hiding inside a per graph row. Armed share is the
+# seeded escalation share with the conditional satisfied before the
+# check, priced against the exact failure face share.
+CONDITIONAL_KINDS = ("clock_at_least", "fact_discovered",
+                     "resource_at_least", "standing_at_least")
+
+
+def _condition_target(cond):
+    kind = cond["kind"]
+    if kind == "clock_at_least":
+        return f"{cond['clock']} at least {cond['value']}"
+    if kind == "fact_discovered":
+        return cond["factId"]
+    if kind == "standing_at_least":
+        return f"{cond['factionId']} at least {cond['value']}"
+    if kind == "resource_at_least":
+        return f"{cond['resource']} at least {cond['value']}"
+    return kind
+
+
+def census_graph(graph, seeds=range(10000)):
+    seeds = list(seeds)
+    conds = conditionals(graph)
+    faces = face_counts(graph)
+    baseline, _first = _route_counts(graph, BASELINE, seeds)
+    armed, _armed_first = _route_counts(graph, armed_state(graph), seeds)
+    errors = []
+    if not conds:
+        errors.append("graph has no conditional")
+    for _node_id, cond, _next in conds:
+        if cond["kind"] not in CONDITIONAL_KINDS:
+            errors.append(f"unknown conditional kind {cond['kind']}")
+    if armed.get("escalation", 0) == 0:
+        errors.append("escalation never routed when armed")
+    if baseline.get("clean_win", 0) != armed.get("clean_win", 0):
+        errors.append("arming changed clean_win count")
+    gain = armed.get("escalation", 0) - baseline.get("escalation", 0)
+    costly_drop = (baseline.get("costly_win", 0)
+                   - armed.get("costly_win", 0))
+    if gain != costly_drop:
+        errors.append("escalation gain does not match costly_win drop")
+    return {
+        "status": graph.get("status"),
+        "conditionals": [
+            {"node": node_id, "kind": cond["kind"],
+             "condition": cond, "target": _condition_target(cond),
+             "described": describe_condition(cond), "next": nxt}
+            for node_id, cond, nxt in conds],
+        "kinds": sorted({cond["kind"] for _n, cond, _x in conds}),
+        "faces": faces,
+        "seeds": len(seeds),
+        "baseline": baseline,
+        "armed": armed,
+        "baselineEscalationShare": round(
+            baseline.get("escalation", 0) / len(seeds), 4) if seeds else 0,
+        "armedEscalationShare": round(
+            armed.get("escalation", 0) / len(seeds), 4) if seeds else 0,
+        "expectedArmedShare": faces.get("failure", 0) / 20,
+        "escalationGain": gain,
+        "selfArmedAtBaseline": baseline.get("escalation", 0) > 0,
+        "errors": errors,
+    }
+
+
+def conditional_census(seeds=range(10000)):
+    seeds = list(seeds)
+    graphs, errors = validate_all()
+    results = {name: census_graph(graph, seeds)
+               for name, graph in sorted(graphs.items())}
+    for name, result in results.items():
+        errors = list(errors) + [f"{name}: {e}" for e in result["errors"]]
+    by_kind = {}
+    for kind in CONDITIONAL_KINDS:
+        rows = [(name, cond) for name, result in results.items()
+                for cond in result["conditionals"]
+                if cond["kind"] == kind]
+        graph_names = sorted({name for name, _cond in rows})
+        armed_total = sum(results[name]["armed"].get("escalation", 0)
+                          for name in graph_names)
+        baseline_total = sum(
+            results[name]["baseline"].get("escalation", 0)
+            for name in graph_names)
+        routes = len(graph_names) * len(seeds)
+        by_kind[kind] = {
+            "conditionals": len(rows),
+            "graphs": graph_names,
+            "graphCount": len(graph_names),
+            "targets": sorted({cond["target"] for _n, cond in rows}),
+            "targetCounts": dict(sorted(Counter(
+                cond["target"] for _n, cond in rows).items())),
+            "baselineEscalation": baseline_total,
+            "armedEscalation": armed_total,
+            "armedShare": round(armed_total / routes, 4) if routes else 0,
+            "expectedShare": round(
+                sum(results[name]["expectedArmedShare"]
+                    for name in graph_names) / len(graph_names), 4)
+            if graph_names else 0,
+        }
+    total_conditionals = sum(len(r["conditionals"])
+                             for r in results.values())
+    return {
+        "graphs": len(graphs),
+        "conditionals": total_conditionals,
+        "seeds": len(seeds),
+        "errors": errors,
+        "results": results,
+        "byKind": by_kind,
+        "selfArmed": sorted(name for name, r in results.items()
+                            if r["selfArmedAtBaseline"]),
+        "verified": not errors and bool(results),
+    }
+
+
+def render_conditional_census_report(census):
+    by_kind = census["byKind"]
+    standing = by_kind["standing_at_least"]
+    clock = by_kind["clock_at_least"]
+    fact = by_kind["fact_discovered"]
+    resource = by_kind["resource_at_least"]
+    lines = [
+        "-" * 3,
+        "id: vantarum.synthesis.armed_conditional_census",
+        "type: synthesis",
+        "name: Branch Sweep Armed Conditional Census",
+        "status: draft",
+        "known: true",
+        "origin: claude_draft",
+        "export:",
+        "  bespoke: true",
+        "  voyage: false",
+        "received: 2026-12-31",
+        "tags:",
+        "  - vantarum/synthesis",
+        "-" * 3,
+        "",
+        "# Branch Sweep Armed Conditional Census",
+        "",
+        "Queue item 156, 2026-12-31. Draft, bespoke only, origin "
+        "claude_draft, awaiting Dave promotion. Generated by "
+        "tools/branch_sweep.py, regenerate rather than hand edit.",
+        "",
+        "Method: every quest branch graph on disk routed over seeds "
+        "0 to 9999 in two states. Baseline is heat 2, toxicity 0, no "
+        "facts discovered, no standing, no resources. Armed satisfies "
+        "each graph conditional requirement before the check. Armed "
+        "share is the seeded escalation share in the armed state, "
+        "priced against the exact failure face share, because the "
+        "setback conditional only reads state on a failed check. "
+        "The census counts conditionals, not graphs, so a graph "
+        "that gains a second conditional changes the kind totals.",
+        "",
+        "## Census by kind",
+        "",
+    ]
+    for kind in CONDITIONAL_KINDS:
+        row = by_kind[kind]
+        targets = ", ".join(
+            f"{target} x{count}"
+            for target, count in row["targetCounts"].items())
+        cond_word = "conditional" if row["conditionals"] == 1 else "conditionals"
+        graph_word = "graph" if row["graphCount"] == 1 else "graphs"
+        lines.append(
+            f"{kind}: {row['conditionals']} {cond_word} on "
+            f"{row['graphCount']} {graph_word}, {len(row['targets'])} "
+            f"distinct targets ({targets}). Baseline escalation "
+            f"{row['baselineEscalation']}, armed escalation "
+            f"{row['armedEscalation']}, armed share "
+            f"{row['armedShare']} against expected "
+            f"{row['expectedShare']}.")
+        lines.append("")
+    lines += ["## Per graph", ""]
+    for name, result in census["results"].items():
+        described = "; ".join(
+            f"{cond['node']}: {cond['described']} to {cond['next']}"
+            for cond in result["conditionals"])
+        lines.append(f"### {name}")
+        lines.append("")
+        lines.append(
+            f"Status {result['status']}. Conditional: {described}. "
+            f"Failure faces {result['faces'].get('failure', 0)} of 20, "
+            f"expected armed share {result['expectedArmedShare']}. "
+            f"Baseline escalation "
+            f"{result['baseline'].get('escalation', 0)} of "
+            f"{result['seeds']} (share "
+            f"{result['baselineEscalationShare']}), armed escalation "
+            f"{result['armed'].get('escalation', 0)} of "
+            f"{result['seeds']} (share "
+            f"{result['armedEscalationShare']}), gain "
+            f"{result['escalationGain']}.")
+        lines.append("")
+    lines += [
+        "## Findings",
+        "",
+        f"{census['conditionals']} conditionals on "
+        f"{census['graphs']} graphs, one per graph, every one on "
+        f"the setback node and every one routing failure to "
+        f"escalation when armed and to costly_win when not. No "
+        f"graph carries a conditional on a success path, so arming "
+        f"never touches clean_win, asserted per graph, and every "
+        f"escalation gained is a costly_win lost, also asserted.",
+        "",
+        f"Standing is the dominant gate: "
+        f"{standing['conditionals']} of {census['conditionals']} "
+        f"conditionals, across {len(standing['targets'])} distinct "
+        f"factions at standing at least 1. Two factions repeat, "
+        f"Bone Dust Reclaimers and Free Coil Union, so one standing "
+        f"gain arms two graphs at once. Fact gates are "
+        f"{fact['conditionals']}, clock gates are "
+        f"{clock['conditionals']}, and the resource gate is "
+        f"{resource['conditionals']}, managed_water reading focus "
+        f"at least 2. The gate mix is a standing system with clock, "
+        f"fact, and resource readers at the edges, not an even "
+        f"spread.",
+        "",
+        f"Armed share tracks failure faces, not gate kind. Graphs "
+        f"with 8 failure faces arm to about 0.40 and graphs with 9 "
+        f"failure faces arm to about 0.45, seeded shares "
+        f"{min(r['armedEscalationShare'] for r in census['results'].values())} "
+        f"to "
+        f"{max(r['armedEscalationShare'] for r in census['results'].values())} "
+        f"against expected 0.4 and 0.45. Kind totals differ only "
+        f"because the graphs behind each kind carry different "
+        f"check lines. No tuning proposed.",
+        "",
+        f"One graph self arms at baseline: "
+        f"{', '.join(census['selfArmed']) or 'none'}. Baseline heat "
+        f"is 2, its failure adds heat 1, and its conditional reads "
+        f"heat at least 3, so the failure itself crosses the line "
+        f"and baseline escalation already equals armed escalation. "
+        f"The other clock gate, furnace_negligence reading "
+        f"toxicity at least 3 from a baseline of 0 plus a failure "
+        f"step of 1, does not self arm. Every standing, fact, and "
+        f"resource gate is exogenous at baseline: nothing in a "
+        f"single graph run grants standing, discovers a fact, or "
+        f"grants a resource before its own setback reads it.",
+        "",
+    ]
+    return "\n".join(lines)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seeds", type=int, default=1000)
@@ -1789,7 +2032,24 @@ def main():
                     help="audit clean win reachability on all graphs")
     ap.add_argument("--clean-win-report", default=None,
                     help="write the draft clean win audit report")
+    ap.add_argument("--conditional-census", action="store_true",
+                    help="census every graph conditional kind and share")
+    ap.add_argument("--conditional-census-report", default=None,
+                    help="write the draft conditional census report")
     args = ap.parse_args()
+    if args.conditional_census or args.conditional_census_report:
+        census = conditional_census(range(args.seeds))
+        if args.conditional_census_report:
+            Path(args.conditional_census_report).write_text(
+                render_conditional_census_report(census))
+        print(json.dumps({"graphs": census["graphs"],
+                          "conditionals": census["conditionals"],
+                          "errors": census["errors"],
+                          "verified": census["verified"],
+                          "byKind": census["byKind"],
+                          "selfArmed": census["selfArmed"],
+                          "results": census["results"]}, indent=2))
+        raise SystemExit(1 if census["errors"] else 0)
     if args.clean_win_audit or args.clean_win_report:
         audit = audit_all_graphs(range(args.seeds))
         if args.clean_win_report:

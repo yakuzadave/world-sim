@@ -1,15 +1,16 @@
 ---
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 factionId: faction.gravewater_kin
 id: table.gravewater_encounter
 known: true
 name: Gravewater Encounter Table
 origin: claude_draft
+promoted: '2026-12-31'
 regionId: region.gravewater_sump
 rollFormula: 1d6
-status: draft
+status: ready
 tableKind: encounter
 tags:
 - vantarum/table

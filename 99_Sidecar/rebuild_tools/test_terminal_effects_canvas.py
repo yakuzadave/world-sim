@@ -60,8 +60,8 @@ class TerminalEffectsCanvasTests(unittest.TestCase):
         self.assertEqual(
             joined.count("Effects land nowhere until Dave "
                          "approves item 97."), 14)
-        self.assertIn("Graph status draft", joined)
-        self.assertEqual(joined.count("Graph status ready"), 6)
+        self.assertNotIn("Graph status draft", joined)
+        self.assertEqual(joined.count("Graph status ready"), 14)
 
     def test_every_terminal_and_effect_on_canvas(self):
         texts = [getattr(n, "text", "") or "" for n in self.canvas.nodes]

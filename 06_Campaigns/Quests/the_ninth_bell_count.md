@@ -5,7 +5,7 @@ consequence: The tally cage posts a public count of bells against shifts, one cl
   the quota board.
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 factionIds:
 - faction.free_coil_union
 - faction.helix_furnace_combine
@@ -13,17 +13,18 @@ id: quest.the_ninth_bell_count
 known: true
 locationId: location.furnace_nine
 name: The Ninth Bell Count
-noncombatRoute: Ride the counterweight through one full bell cycle, count loads
-  against shifts in front of the lift crew, and let the cage brake settle where
-  the count breaks.
+noncombatRoute: Ride the counterweight through one full bell cycle, count loads against
+  shifts in front of the lift crew, and let the cage brake settle where the count
+  breaks.
 obstacle: A wage tally cage that pays by the bell, a clerk whose stamp is already
-  dry, a lift crew that remembers breathing weights, and a queue that would
-  rather be paid than be counted.
+  dry, a lift crew that remembers breathing weights, and a queue that would rather
+  be paid than be counted.
 origin: claude_draft
-pressure: The Furnace Nine tally cage is paying shifts against a bell count that
-  comes up one bell short every cycle, and Coil Mother Jan wants the missing
-  bell accounted for before the Combine writes it off as ash crew error.
-status: draft
+pressure: The Furnace Nine tally cage is paying shifts against a bell count that comes
+  up one bell short every cycle, and Coil Mother Jan wants the missing bell accounted
+  for before the Combine writes it off as ash crew error.
+promoted: '2026-12-31'
+status: ready
 tags:
 - vantarum/quest
 type: quest

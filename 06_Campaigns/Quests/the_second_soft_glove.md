@@ -5,7 +5,7 @@ consequence: The copied tokens are called in at the key cabinet, one switch cler
   can no longer open quietly.
 export:
   bespoke: true
-  voyage: false
+  voyage: true
 factionIds:
 - faction.the_black_switch
 - faction.white_tile_houses
@@ -17,13 +17,14 @@ noncombatRoute: Work the switch stands through one full lift cycle, flash the mi
   stand by stand in front of the lift crews, and let the key cabinet count settle
   which glove is copied.
 obstacle: A key cabinet that trusts gloves over names, a dark platform where nobody
-  signs, copied soft glove tokens opening stands they should not, and White Tile
-  auditors counting every landing.
+  signs, copied soft glove tokens opening stands they should not, and White Tile auditors
+  counting every landing.
 origin: claude_draft
 pressure: Copied soft glove tokens are opening switch stands at Black Switch Yard,
-  charged against lift crews who never crossed, and Sable Venn wants the copying
-  accounted for before the White Tile Houses use the copies to audit the yard.
-status: draft
+  charged against lift crews who never crossed, and Sable Venn wants the copying accounted
+  for before the White Tile Houses use the copies to audit the yard.
+promoted: '2026-12-31'
+status: ready
 tags:
 - vantarum/quest
 type: quest
