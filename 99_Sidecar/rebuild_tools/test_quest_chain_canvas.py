@@ -32,17 +32,17 @@ class QuestChainCanvasTests(unittest.TestCase):
         self.joined = "\n".join(self.texts)
 
     def test_counts_graphs_and_sections(self):
-        self.assertEqual(len(self.graphs), 14)
+        self.assertEqual(len(self.graphs), 18)
         # One group, one hub, five section headers, then detail
-        # nodes: two plan details and fourteen graph cards, three
+        # nodes: two plan details and eighteen graph cards, three
         # terminal advance, four save resume, three carry, and
         # two proposal preview.
         self.assertEqual(len(self.canvas.nodes),
-                         1 + 1 + 5 + 16 + 3 + 4 + 3 + 2)
+                         1 + 1 + 5 + 20 + 3 + 4 + 3 + 2)
         # Hub to header edges, header to detail edges, two
         # worked chain step edges, one save here edge.
         self.assertEqual(len(self.canvas.edges),
-                         5 + 28 + 2 + 1)
+                         5 + 32 + 2 + 1)
 
     def test_zero_orphans_and_report(self):
         self.assertEqual(maker.orphan_nodes(self.canvas), [])
@@ -65,12 +65,12 @@ class QuestChainCanvasTests(unittest.TestCase):
         self.assertEqual(self.joined.count("Graph status ready"),
                          14)
         self.assertEqual(self.joined.count("Graph status draft"),
-                         0)
+                         4)
         self.assertEqual(
             self.joined.count("Draft graph, bespoke only, "
-                              "awaiting Dave promotion."), 0)
+                              "awaiting Dave promotion."), 4)
         labels = Counter(e.label for e in self.canvas.edges)
-        self.assertEqual(labels["plan step"], 14)
+        self.assertEqual(labels["plan step"], 18)
         self.assertEqual(labels["step 1 of 2, remaining 1"], 1)
         self.assertEqual(labels["step 2 of 2, remaining 0"], 1)
 
@@ -94,8 +94,8 @@ class QuestChainCanvasTests(unittest.TestCase):
         self.assertIn("proposal preview labeled draft",
                       group.label)
         terminals = sum(len(PROPOSED[name]) for name in PROPOSED)
-        self.assertEqual(terminals, 42)
-        self.assertIn("42 terminals", self.joined)
+        self.assertEqual(terminals, 54)
+        self.assertIn("54 terminals", self.joined)
         self.assertIn("Proposal, draft, bespoke only, origin "
                       "claude_draft.", self.joined)
         self.assertIn("Effects land nowhere until Dave "

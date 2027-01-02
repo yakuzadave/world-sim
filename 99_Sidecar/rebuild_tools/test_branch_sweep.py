@@ -4,12 +4,15 @@ from branch_sweep import (armed_state, audit_all_graphs, audit_graph, census_gra
                           clock_start_state, describe_condition,
                           face_counts, face_counts_for, render_chain_five_report, render_chain_four_report, render_chain_report,
                           render_clean_win_audit_report, render_clock_report, render_conditional_census_report,
-                          render_modifier3_report,
+                          render_fact_chain_report, render_modifier3_report, render_resource_chain_report,
+                          render_standing_repeat_pair_report,
                           render_report,
                           render_sensitivity_report, sensitivity_graph,
                           sweep_all, sweep_all_clock_starts,
                           sweep_all_sensitivity, sweep_chain, sweep_chain_five, sweep_chain_four, sweep_modifier3,
-                          sweep_clock_starts, sweep_graph)
+                          sweep_clock_starts, sweep_fact_chain, sweep_graph, sweep_resource_chain,
+                          sweep_standing_repeat_pairs, standing_repeat_pairs,
+                          fact_gated_graphs, resource_gated_graphs)
 from quest_branches import load_graphs
 
 
@@ -20,7 +23,7 @@ class BranchSweepTests(unittest.TestCase):
         cls.graphs = load_graphs()
 
     def test_twelve_graphs_zero_errors_counts_sum_to_seeds(self):
-        self.assertEqual(self.sweep["graphs"], 14)
+        self.assertEqual(self.sweep["graphs"], 18)
         self.assertEqual(self.sweep["errors"], [])
         for result in self.sweep["results"].values():
             for label in ("baseline", "armed"):
@@ -98,7 +101,7 @@ class ClockStartSweepTests(unittest.TestCase):
         cls.graphs = load_graphs()
 
     def test_nine_cells_per_graph_counts_sum_to_seeds(self):
-        self.assertEqual(self.sweep["graphs"], 14)
+        self.assertEqual(self.sweep["graphs"], 18)
         self.assertEqual(self.sweep["errors"], [])
         for result in self.sweep["results"].values():
             self.assertEqual(len(result["cells"]), 9)
@@ -168,7 +171,7 @@ class ClockStartSweepTests(unittest.TestCase):
         report = render_clock_report(self.sweep)
         self.assertIn("status: draft", report)
         self.assertIn("origin: claude_draft", report)
-        self.assertIn("Crisis reset share is 0 in all 126 cells", report)
+        self.assertIn("Crisis reset share is 0 in all 162 cells", report)
         self.assertNotIn("\u2014", report)
 
 
@@ -179,7 +182,7 @@ class SensitivitySweepTests(unittest.TestCase):
         cls.graphs = load_graphs()
 
     def test_twelve_graphs_zero_errors_faces_sum_to_twenty(self):
-        self.assertEqual(self.sweep["graphs"], 14)
+        self.assertEqual(self.sweep["graphs"], 18)
         self.assertEqual(self.sweep["errors"], [])
         for result in self.sweep["results"].values():
             for data in result["options"].values():
@@ -431,7 +434,7 @@ class Modifier3VerificationTests(unittest.TestCase):
         cls.sweep = sweep_modifier3(range(10000))
 
     def test_verified_both_graphs_modifier_3(self):
-        self.assertEqual(self.sweep["graphs"], 14)
+        self.assertEqual(self.sweep["graphs"], 18)
         self.assertEqual(self.sweep["errors"], [])
         self.assertTrue(self.sweep["verified"])
         self.assertEqual(sorted(self.sweep["results"]),
@@ -482,13 +485,13 @@ class CleanWinAuditTests(unittest.TestCase):
         cls.audit = audit_all_graphs(range(10000))
 
     def test_all_thirteen_graphs_verified_no_unreachable(self):
-        self.assertEqual(self.audit["graphs"], 14)
+        self.assertEqual(self.audit["graphs"], 18)
         self.assertEqual(self.audit["errors"], [])
         self.assertTrue(self.audit["verified"])
         self.assertEqual(self.audit["unreachableTerminals"], 0)
         self.assertEqual(self.audit["faceTotals"],
-                         {"strong_success": 18, "success": 140,
-                          "failure": 122})
+                         {"strong_success": 22, "success": 180,
+                          "failure": 158})
         for result in self.audit["results"].values():
             self.assertEqual(result["unreachable"], [])
             self.assertGreater(result["faces"]["strong_success"], 0)
@@ -527,7 +530,7 @@ class CleanWinAuditTests(unittest.TestCase):
         self.assertIn("status: draft", report)
         self.assertIn("origin: claude_draft", report)
         self.assertIn("No unreachable terminal", report)
-        self.assertIn("strong 18, success 140, failure 122", report)
+        self.assertIn("strong 22, success 180, failure 158", report)
         self.assertNotIn("\u2014", report)
 
 
@@ -537,16 +540,16 @@ class ConditionalCensusTests(unittest.TestCase):
         cls.census = conditional_census(range(10000))
 
     def test_kind_census_counts(self):
-        self.assertEqual(self.census["graphs"], 14)
-        self.assertEqual(self.census["conditionals"], 14)
+        self.assertEqual(self.census["graphs"], 18)
+        self.assertEqual(self.census["conditionals"], 18)
         self.assertEqual(self.census["errors"], [])
         self.assertTrue(self.census["verified"])
         by_kind = self.census["byKind"]
         self.assertEqual(by_kind["standing_at_least"]["conditionals"], 9)
         self.assertEqual(len(by_kind["standing_at_least"]["targets"]), 7)
         self.assertEqual(by_kind["clock_at_least"]["conditionals"], 2)
-        self.assertEqual(by_kind["fact_discovered"]["conditionals"], 2)
-        self.assertEqual(by_kind["resource_at_least"]["conditionals"], 1)
+        self.assertEqual(by_kind["fact_discovered"]["conditionals"], 4)
+        self.assertEqual(by_kind["resource_at_least"]["conditionals"], 3)
         self.assertEqual(
             by_kind["standing_at_least"]["targetCounts"]
             ["faction.bone_dust_reclaimers at least 1"], 2)
@@ -584,8 +587,212 @@ class ConditionalCensusTests(unittest.TestCase):
         self.assertIn("origin: claude_draft", report)
         self.assertIn("standing_at_least: 9 conditionals on 9 graphs",
                       report)
-        self.assertIn("resource_at_least: 1 conditional on 1 graph",
+        self.assertIn("resource_at_least: 3 conditionals on 3 graphs",
                       report)
         self.assertIn("One graph self arms at baseline", report)
+        self.assertNotIn("\u2014", report)
+        self.assertNotIn("--", report.split("---", 2)[-1])
+
+
+class StandingRepeatPairTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.sweep = sweep_standing_repeat_pairs(range(10000))
+
+    def test_repeat_pairs_discovered(self):
+        self.assertEqual(self.sweep["pairs"], 2)
+        self.assertEqual(self.sweep["errors"], [])
+        self.assertTrue(self.sweep["verified"])
+        results = self.sweep["results"]
+        self.assertEqual(
+            results["faction.bone_dust_reclaimers"]["chain"],
+            ["the_gate_book_names", "the_unweighed_ash"])
+        self.assertEqual(
+            results["faction.free_coil_union"]["chain"],
+            ["the_ninth_bell_count", "the_wet_confession"])
+        pairs = standing_repeat_pairs(load_graphs())
+        self.assertEqual([p["value"] for p in pairs], [1, 1])
+
+    def test_one_gain_prices_both_graphs(self):
+        for faction, result in self.sweep["results"].items():
+            self.assertEqual(result["failureShares"], [0.45, 0.45],
+                             faction)
+            self.assertEqual(
+                result["expected"]["escalationsPerChain"], 0.9)
+            self.assertEqual(
+                result["expected"]["singleGraphEscalations"], 0.45)
+            self.assertEqual(
+                result["expected"]["atLeastOneShare"], 0.6975)
+            self.assertEqual(result["expected"]["bothShare"], 0.2025)
+            base = result["scenarios"]["baseline"]
+            gain = result["scenarios"]["standing_gain"]
+            self.assertEqual(base["totalEscalations"], 0, faction)
+            self.assertEqual(base["distinctCombinations"], 4, faction)
+            self.assertEqual(gain["distinctCombinations"], 9, faction)
+            self.assertEqual(gain["totalEscalations"], 9067, faction)
+            self.assertEqual(gain["escalationsPerChain"], 0.9067)
+            self.assertEqual(gain["atLeastOneEscalation"], 7022)
+            self.assertEqual(gain["bothEscalation"], 2045)
+            self.assertTrue(base["standingPreserved"])
+            self.assertTrue(gain["standingPreserved"])
+            for index in range(2):
+                base_counts = base["perQuest"][index]["counts"]
+                gain_counts = gain["perQuest"][index]["counts"]
+                self.assertEqual(base_counts["clean_win"],
+                                 gain_counts["clean_win"])
+                self.assertEqual(
+                    gain_counts["escalation"],
+                    base_counts["costly_win"]
+                    - gain_counts["costly_win"])
+
+    def test_clock_price_differs_by_pair(self):
+        bone = self.sweep["results"][
+            "faction.bone_dust_reclaimers"]["scenarios"][
+                "standing_gain"]["finalClocks"]
+        coil = self.sweep["results"][
+            "faction.free_coil_union"]["scenarios"][
+                "standing_gain"]["finalClocks"]
+        self.assertEqual(bone["heat 3 toxicity 1"], 2045)
+        self.assertNotIn("heat 4 toxicity 0", bone)
+        self.assertEqual(coil["heat 4 toxicity 0"], 2045)
+
+    def test_report_draft_and_findings(self):
+        report = render_standing_repeat_pair_report(self.sweep)
+        self.assertIn("status: draft", report)
+        self.assertIn("origin: claude_draft", report)
+        self.assertIn("9067 escalations over 10000 chains", report)
+        self.assertIn("doubles the return", report)
+        self.assertIn("shared roll stream", report)
+        self.assertNotIn("\u2014", report)
+        self.assertNotIn("--", report.split("---", 2)[-1])
+
+
+class ResourceChainTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.sweep = sweep_resource_chain(range(10000))
+
+    def test_resource_gates_discovered(self):
+        self.assertEqual(self.sweep["errors"], [])
+        self.assertTrue(self.sweep["verified"])
+        self.assertEqual(self.sweep["chain"],
+                         ["managed_water", "the_sealed_writ_box",
+                          "the_second_soft_glove"])
+        self.assertEqual(
+            [(r["resource"], r["value"]) for r in self.sweep["gates"]],
+            [("focus", 2), ("morale", 2), ("stamina", 2)])
+        self.assertEqual(self.sweep["failureShares"], [0.4, 0.45, 0.45])
+        rows = resource_gated_graphs(load_graphs())
+        self.assertEqual(len(rows), 3)
+
+    def test_gate_priced_scenario_by_scenario(self):
+        scenarios = self.sweep["scenarios"]
+        self.assertEqual(
+            list(scenarios),
+            ["baseline", "below_threshold", "focus_only",
+             "morale_only", "stamina_only", "all_resources"])
+        self.assertEqual(scenarios["baseline"]["totalEscalations"], 0)
+        self.assertEqual(
+            scenarios["below_threshold"]["totalEscalations"], 0)
+        self.assertEqual(
+            scenarios["below_threshold"]["perQuest"],
+            scenarios["baseline"]["perQuest"])
+        self.assertEqual(scenarios["focus_only"]["totalEscalations"],
+                         4075)
+        self.assertEqual(scenarios["morale_only"]["totalEscalations"],
+                         4516)
+        self.assertEqual(scenarios["stamina_only"]["totalEscalations"],
+                         4445)
+        full = scenarios["all_resources"]
+        self.assertEqual(full["totalEscalations"], 13036)
+        self.assertEqual(full["escalationsPerChain"], 1.3036)
+        self.assertEqual(full["expected"]["escalationsPerChain"], 1.3)
+        self.assertEqual(full["expected"]["atLeastOneShare"], 0.8185)
+        self.assertEqual(full["expected"]["bothShare"], 0.081)
+        self.assertEqual(full["atLeastOneEscalation"], 8205)
+        self.assertEqual(full["bothEscalation"], 807)
+        self.assertEqual(full["distinctCombinations"], 27)
+        for scenario in scenarios.values():
+            self.assertTrue(scenario["resourcesPreserved"])
+            self.assertEqual(scenario["finalClocks"],
+                             scenarios["baseline"]["finalClocks"])
+
+    def test_report_draft_and_findings(self):
+        report = render_resource_chain_report(self.sweep)
+        self.assertIn("status: draft", report)
+        self.assertIn("origin: claude_draft", report)
+        self.assertIn("13036 escalations over 10000 chains", report)
+        self.assertIn("cliff, not a slope", report)
+        self.assertIn("no repeat discount", report)
+        self.assertNotIn("\u2014", report)
+        self.assertNotIn("--", report.split("---", 2)[-1])
+
+
+class FactChainTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.sweep = sweep_fact_chain(range(10000))
+
+    def test_fact_gates_discovered(self):
+        self.assertEqual(self.sweep["errors"], [])
+        self.assertTrue(self.sweep["verified"])
+        self.assertEqual(
+            self.sweep["chain"],
+            ["bribery_ledger", "succession_voices",
+             "the_settling_seals", "the_stamped_tag_row"])
+        self.assertEqual(
+            [r["factId"] for r in self.sweep["gates"]],
+            ["fact.kel_the_unsigned", "fact.anselm_twice_heard",
+             "fact.hollow_support_hab.hidden",
+             "fact.bone_filter_fields.hidden"])
+        self.assertEqual(self.sweep["failureShares"],
+                         [0.4, 0.4, 0.45, 0.45])
+        self.assertEqual(len(fact_gated_graphs(load_graphs())), 4)
+
+    def test_suspected_buys_nothing_and_chain_priced(self):
+        scenarios = self.sweep["scenarios"]
+        self.assertEqual(
+            list(scenarios),
+            ["baseline", "all_suspected", "bribery_ledger_only",
+             "succession_voices_only", "the_settling_seals_only",
+             "the_stamped_tag_row_only", "all_discovered"])
+        self.assertEqual(scenarios["baseline"]["totalEscalations"], 0)
+        self.assertEqual(
+            scenarios["all_suspected"]["totalEscalations"], 0)
+        self.assertEqual(scenarios["all_suspected"]["perQuest"],
+                         scenarios["baseline"]["perQuest"])
+        self.assertEqual(
+            scenarios["bribery_ledger_only"]["totalEscalations"],
+            4075)
+        self.assertEqual(
+            scenarios["succession_voices_only"]["totalEscalations"],
+            3986)
+        self.assertEqual(
+            scenarios["the_settling_seals_only"]["totalEscalations"],
+            4445)
+        self.assertEqual(
+            scenarios["the_stamped_tag_row_only"]["totalEscalations"],
+            4534)
+        full = scenarios["all_discovered"]
+        self.assertEqual(full["totalEscalations"], 17040)
+        self.assertEqual(full["escalationsPerChain"], 1.704)
+        self.assertEqual(full["expected"]["escalationsPerChain"], 1.7)
+        self.assertEqual(full["expected"]["atLeastOneShare"], 0.8911)
+        self.assertEqual(full["expected"]["allShare"], 0.0324)
+        self.assertEqual(full["atLeastOneEscalation"], 8953)
+        self.assertEqual(full["allEscalation"], 353)
+        self.assertEqual(full["distinctCombinations"], 79)
+        for scenario in scenarios.values():
+            self.assertTrue(scenario["factsPreserved"])
+            self.assertEqual(scenario["finalClocks"],
+                             scenarios["baseline"]["finalClocks"])
+
+    def test_report_draft_and_findings(self):
+        report = render_fact_chain_report(self.sweep)
+        self.assertIn("status: draft", report)
+        self.assertIn("origin: claude_draft", report)
+        self.assertIn("17040 escalations over 10000 chains", report)
+        self.assertIn("Suspicion buys nothing", report)
+        self.assertIn("no repeat discount", report)
         self.assertNotIn("\u2014", report)
         self.assertNotIn("--", report.split("---", 2)[-1])

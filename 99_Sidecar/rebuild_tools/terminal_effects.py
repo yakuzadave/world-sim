@@ -4,7 +4,7 @@ Terminal nodes carry text only. The lasting consequence a quest
 recipe promises therefore lands nowhere in campaign state: the
 router loop terminal scene commits an event with empty deltas.
 This module is the labeled proposal, not a corpus change. It holds
-proposed effects for every terminal of the eleven branch graphs,
+proposed effects for every terminal of the branch graphs on disk,
 validates their shape, and dry runs each terminal through the
 runtime validator and campaign state. No graph file is touched.
 Dave approval is what would move effects into the graphs, teach
@@ -21,6 +21,7 @@ terminal. Faction, creditor, and fact IDs must resolve against
 the corpus, so a proposal cannot invent a creditor.
 """
 import argparse
+import collections
 import copy
 import json
 import re
@@ -357,6 +358,111 @@ PROPOSED = {
                       "the salvage crews"),
             _debt("faction.bone_dust_reclaimers", 1,
                   "the public reading carries a price")]},
+    "the_second_soft_glove": {
+        "clean_win": [
+            _standing("faction.the_black_switch", 1,
+                      "the stands answer stand by stand and "
+                      "the count breaks in front of the crews"),
+            _fact("fact.black_switch_yard", "discovered",
+                  "the copied tokens struck from the key "
+                  "cabinet")],
+        "costly_win": [
+            _debt("faction.the_black_switch", 1,
+                  "your own glove left in the key cabinet as "
+                  "surety for crews who never crossed"),
+            _fact("fact.black_switch_yard", "suspected",
+                  "the cabinet keeps your token under "
+                  "accounting")],
+        "escalation": [
+            _clock("heat", 2,
+                   "the key cabinet read aloud with one "
+                   "clerk losing the glove"),
+            _standing("faction.the_black_switch", -1,
+                      "the White Tile Houses gain the list "
+                      "of landings"),
+            _debt("faction.white_tile_houses", 1,
+                  "the public count carries a price")]},
+    "the_settling_seals": {
+        "clean_win": [
+            _standing("faction.white_tile_houses", 1,
+                      "the plumb lines agree and the "
+                      "measure is signed in front of the "
+                      "families"),
+            _fact("fact.hollow_support_hab", "suspected",
+                  "the cracked seals read as settling, "
+                  "not squatting")],
+        "costly_win": [
+            _debt("faction.white_tile_houses", 1,
+                  "your name on the settling page beside "
+                  "the wardens"),
+            _fact("fact.hollow_support_hab", "suspected",
+                  "one landing empties on your reading")],
+        "escalation": [
+            _clock("heat", 2,
+                   "the signed page names a stair route "
+                   "nobody signed for"),
+            _standing("faction.the_black_switch", -1,
+                      "the wardens watch the Black Switch "
+                      "landing by name"),
+            _fact("fact.hollow_support_hab", "discovered",
+                  "the measure runs past the seals to "
+                  "the hollowed columns")]},
+    "the_stamped_tag_row": {
+        "clean_win": [
+            _standing("faction.bone_dust_reclaimers", 1,
+                      "the count agrees tag by tag and "
+                      "the gap is read out loud with "
+                      "the pouch knots signed"),
+            _fact("fact.bone_filter_fields", "suspected",
+                  "the signed row closes to salvage "
+                  "and the runoff line is watched "
+                  "by number")],
+        "costly_win": [
+            _debt("faction.bone_dust_reclaimers", 1,
+                  "your name on the signed tag row "
+                  "beside Toma Bone-Dust"),
+            _fact("fact.bone_filter_fields", "suspected",
+                  "one filter row closes on your "
+                  "reading")],
+        "escalation": [
+            _clock("toxicity", 2,
+                   "the signed row names a runoff "
+                   "line nobody signed for"),
+            _standing("faction.helix_furnace_combine", -1,
+                      "the evidence patrol seals the "
+                      "filter row by number"),
+            _fact("fact.bone_filter_fields", "discovered",
+                  "the count runs past the gap to "
+                  "the purge site behind the tags")]},
+    "the_sealed_writ_box": {
+        "clean_win": [
+            _standing("faction.free_coil_union", 1,
+                      "the boxes count out loud and "
+                      "the union witness signs beside "
+                      "the guard"),
+            _fact("fact.furnace_wage_guard", "suspected",
+                  "the quota board is corrected in "
+                  "the same hand that wrote it")],
+        "costly_win": [
+            _debt("faction.guild_of_stamped_mercy", 1,
+                  "your name under the corrected "
+                  "quota board beside Grat Husk"),
+            _fact("fact.furnace_wage_guard", "suspected",
+                  "the next mismatch is read back "
+                  "to you first")],
+        "escalation": [
+            _clock("heat", 2,
+                   "the count runs past the quota "
+                   "boards to the boxes nobody "
+                   "boarded"),
+            _standing("faction.guild_of_stamped_mercy", -1,
+                      "the heat incident claim is "
+                      "called into the open to "
+                      "explain the gap"),
+            _fact("fact.furnace_wage_guard", "discovered",
+                  "the queue holds its nerve and "
+                  "the witness signs a second "
+                  "sheet")]},
 }
 
 
@@ -542,8 +648,8 @@ def render_markdown():
         "# Branch Terminal State Effects Proposal",
         "",
         "Queue item 97, 2026-12-28. Proposal, draft, bespoke "
-        "only, origin claude_draft. No corpus change: the eleven "
-        "branch graphs stay exactly as promoted, and nothing "
+        "only, origin claude_draft. No corpus change: the "
+        "branch graphs stay exactly as they are, and nothing "
         "here lands in campaign state until Dave approves the "
         "shape and the values. Generated by "
         "tools/terminal_effects.py, regenerate rather than hand "
@@ -612,15 +718,198 @@ def render_markdown():
         "",
         "Approve the shape and values, approve the shape with "
         "named value changes, or hold. Approval queues the "
-        "adoption increment: effects written into the eleven "
+        "adoption increment: effects written into the "
         "graphs, router_loop folding them into the terminal "
         "scene, validator coverage in quest_branches, and the "
-        "clock relief floor rule. The Unweighed Ash, Cold "
-        "Safe Receipt, Mournlight Manifest, Short Ration "
-        "Verse, and Hand That Prayed Twice graphs are "
-        "still draft, their terminals "
-        "take effects only with their own promotion. Asked "
+        "clock relief floor rule. Draft graphs take effects "
+        "only with their own promotion. Asked "
         "once, not repeated hourly.",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def census(proposed=None, graphs=None):
+    """Recount proposed effects across every graph on disk.
+
+    Item 169 refresh. Counts are derived, never hand kept, so a
+    new graph or a changed proposal moves the census on its own.
+    The proposal stays unapproved: census reads, it never writes
+    a graph file or commits an effect.
+    """
+    proposed = PROPOSED if proposed is None else proposed
+    graphs = load_graphs() if graphs is None else graphs
+    by_kind = collections.Counter()
+    by_node_kind = collections.Counter()
+    per_terminal = collections.Counter()
+    clock_amounts = collections.Counter()
+    standing_factions = collections.Counter()
+    debt_creditors = collections.Counter()
+    fact_to = collections.Counter()
+    relief = []
+    standing_net = 0
+    debt_total = 0
+    for name in sorted(proposed):
+        for node_id in sorted(proposed[name]):
+            effects = proposed[name][node_id]
+            per_terminal[len(effects)] += 1
+            for effect in effects:
+                kind = effect["kind"]
+                by_kind[kind] += 1
+                by_node_kind[(node_id, kind)] += 1
+                if kind == "clock":
+                    clock_amounts[(effect["clock"],
+                                   effect["amount"])] += 1
+                    if effect["amount"] < 0:
+                        relief.append(f"{name}.{node_id}")
+                elif kind == "standing":
+                    standing_factions[effect["factionId"]] += 1
+                    standing_net += effect["amount"]
+                elif kind == "debt":
+                    debt_creditors[effect["creditorId"]] += 1
+                    debt_total += effect["amount"]
+                elif kind == "fact":
+                    fact_to[effect["to"]] += 1
+    rows = dry_run(proposed)
+    status = collections.Counter(
+        graph.get("status", "unknown")
+        for graph in graphs.values())
+    return {
+        "graphs": len(graphs),
+        "graphsByStatus": dict(sorted(status.items())),
+        "draftGraphs": sorted(
+            name for name, graph in graphs.items()
+            if graph.get("status") == "draft"),
+        "terminals": sum(len(v) for v in proposed.values()),
+        "effects": sum(by_kind.values()),
+        "byKind": {kind: by_kind.get(kind, 0)
+                   for kind in sorted(EFFECT_KINDS)},
+        "byNodeKind": {f"{node}.{kind}": count
+                       for (node, kind), count
+                       in sorted(by_node_kind.items())},
+        "effectsPerTerminal": {str(k): per_terminal[k]
+                               for k in sorted(per_terminal)},
+        "clockAmounts": {f"{clock} {amount:+d}": count
+                         for (clock, amount), count
+                         in sorted(clock_amounts.items())},
+        "reliefTerminals": relief,
+        "standingFactions": len(standing_factions),
+        "standingNet": standing_net,
+        "debtCreditors": len(debt_creditors),
+        "debtTotal": debt_total,
+        "factTo": dict(sorted(fact_to.items())),
+        "validationErrors": validate_proposal(proposed, graphs),
+        "dryRunValid": sum(1 for r in rows.values() if r["valid"]),
+        "dryRunTotal": len(rows),
+    }
+
+
+def render_census_markdown():
+    data = census()
+    lines = [
+        "---",
+        "id: vantarum.synthesis.terminal_effects_census",
+        "type: synthesis",
+        "name: Terminal Effects Census Refresh",
+        "status: draft",
+        "known: true",
+        "origin: claude_draft",
+        "export:",
+        "  bespoke: true",
+        "  voyage: false",
+        "received: 2027-01-01",
+        "tags:",
+        "  - vantarum/synthesis",
+        "---",
+        "",
+        "# Terminal Effects Census Refresh",
+        "",
+        "Queue item 169, 2027-01-01. Draft, bespoke only, "
+        "origin claude_draft, awaiting Dave promotion. The "
+        "item 97 terminal effects proposal stays unapproved: "
+        "this census recounts it across every graph on disk "
+        "and dry runs it, and nothing lands in a graph file "
+        "or in campaign state. Generated by "
+        "tools/terminal_effects.py, regenerate rather than "
+        "hand edit.",
+        "",
+        "## Counts",
+        "",
+        f"Graphs {data['graphs']}, by status "
+        + ", ".join(f"{k} {v}" for k, v
+                    in data["graphsByStatus"].items())
+        + f". Draft graphs: {', '.join(data['draftGraphs'])}. "
+        f"Terminals {data['terminals']}, proposed effects "
+        f"{data['effects']}. Validation errors "
+        f"{len(data['validationErrors'])}. Dry run at baseline "
+        f"heat {BASELINE['heat']} toxicity "
+        f"{BASELINE['toxicity']}: {data['dryRunValid']} of "
+        f"{data['dryRunTotal']} terminals commit through the "
+        "runtime validator.",
+        "",
+        "Effects by kind: "
+        + ", ".join(f"{k} {v}" for k, v
+                    in data["byKind"].items()) + ".",
+        "",
+        "Effects per terminal: "
+        + ", ".join(f"{v} terminals carry {k}"
+                    for k, v
+                    in data["effectsPerTerminal"].items())
+        + ". No terminal carries one effect or none, and "
+        "none exceeds the bound of three.",
+        "",
+        "## Shape by terminal",
+        "",
+    ]
+    for node_id in ("clean_win", "costly_win", "escalation"):
+        parts = [f"{kind} {data['byNodeKind'].get(f'{node_id}.{kind}', 0)}"
+                 for kind in sorted(EFFECT_KINDS)]
+        lines.append(f"{node_id}: " + ", ".join(parts) + ".")
+        lines.append("")
+    lines += [
+        "Clean wins pay in standing and facts. Costly wins "
+        "pay in debt and suspected facts. Escalations pay in "
+        "clock pressure first, then standing and debt. The "
+        "shape matches the fiction each terminal promises, "
+        "which is the case for the proposal in one line.",
+        "",
+        "## Pressure and relief",
+        "",
+        "Clock effects: "
+        + ", ".join(f"{k} x{v}" for k, v
+                    in data["clockAmounts"].items()) + ".",
+        "",
+        f"Relief terminals: {', '.join(data['reliefTerminals'])}. "
+        "Two terminals relieve heat by one. At heat 0 the "
+        "runtime validator still rejects a below zero result, "
+        "so the clamp at zero recommendation from item 97 "
+        "stands as the open floor rule, unchanged by this "
+        "recount.",
+        "",
+        "## Standing, debt, facts",
+        "",
+        f"Standing effects touch {data['standingFactions']} "
+        f"factions and net {data['standingNet']:+d} across "
+        "every terminal, so the proposal is close to standing "
+        "neutral in aggregate and moves one house at a time "
+        "in play. "
+        f"Debt effects name {data['debtCreditors']} creditors "
+        f"and total {data['debtTotal']} across every "
+        "terminal. Fact effects: "
+        + ", ".join(f"{k} {v}" for k, v
+                    in data["factTo"].items())
+        + ". Discovered facts outnumber suspected, and both "
+        "stay inside the fact IDs the corpus already holds.",
+        "",
+        "## Decision for Dave",
+        "",
+        "Unchanged from item 97, asked once there and not "
+        "re-asked here: approve the shape and values, approve "
+        "the shape with named value changes, or hold. This "
+        "census only proves the proposal still covers every "
+        "terminal on disk and still dry runs clean. Promote "
+        "this census report, or hold it draft, is the one "
+        "new ask.",
         "",
     ]
     return "\n".join(lines)
@@ -631,6 +920,8 @@ def main():
         description="Branch terminal effects proposal")
     ap.add_argument("--write", action="store_true",
                     help="write branch-terminal-effects-48.md")
+    ap.add_argument("--census-write", action="store_true",
+                    help="write terminal-effects-census-74.md")
     args = ap.parse_args()
     errors = validate_proposal()
     rows = dry_run()
@@ -645,6 +936,12 @@ def main():
                / "branch-terminal-effects-48.md")
         out.write_text(render_markdown())
         report["written"] = out.name
+    if args.census_write and not errors:
+        out = (CORPUS.parent
+               / "terminal-effects-census-74.md")
+        out.write_text(render_census_markdown())
+        report["censusWritten"] = out.name
+        report["census"] = census()
     print(json.dumps(report, indent=2))
     return 1 if errors or report["dryRunValid"] != len(rows) \
         else 0

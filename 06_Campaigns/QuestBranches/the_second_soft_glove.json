@@ -1,0 +1,61 @@
+{
+  "export": {
+    "bespoke": true,
+    "voyage": false
+  },
+  "id": "quest_branch.the_second_soft_glove",
+  "nodes": {
+    "clean_win": {
+      "text": "The stands answer stand by stand through one full lift cycle, and the count breaks where the copied glove lands twice. Sable Venn gets the copying accounted for in front of the lift crews, the copied tokens are struck from the key cabinet, and the clerk signs the correction under the mirror light."
+    },
+    "costly_win": {
+      "text": "The copying is accounted for this cycle, paid for with your own glove left in the key cabinet as surety for the crews who never crossed. The cabinet keeps your token under Sable Venn accounting, and the yard learns whose glove to call when the count is read back short."
+    },
+    "escalation": {
+      "text": "Stamina holds through the full lift cycle, so the mirror count runs past the dark platform to the last landing. The key cabinet is read aloud in front of the lift crews, one switch clerk loses the glove, and the White Tile Houses walk away with a list of landings the Black Switch can no longer open quietly. Every glove at Black Switch Yard is counted twice from now on, once by the cabinet and once by the crew."
+    },
+    "setback": {
+      "conditionalBranches": [
+        {
+          "condition": {
+            "kind": "resource_at_least",
+            "resource": "stamina",
+            "value": 2
+          },
+          "next": "escalation"
+        },
+        {
+          "condition": null,
+          "next": "costly_win"
+        }
+      ]
+    },
+    "work_the_stands": {
+      "branches": {
+        "failure": {
+          "clock": {
+            "add": 1,
+            "name": "heat"
+          },
+          "next": "setback"
+        },
+        "strong_success": {
+          "next": "clean_win"
+        },
+        "success": {
+          "next": "costly_win"
+        }
+      },
+      "check": {
+        "difficulty": 12,
+        "label": "Work the switch stands through one full lift cycle and flash the mirror stand by stand in front of the lift crews",
+        "modifier": 2
+      }
+    }
+  },
+  "origin": "claude_draft",
+  "questId": "quest.the_second_soft_glove",
+  "setbackNote": "A copied glove opens a stand nobody signed for, and the lift crews stop answering the mirror.",
+  "start": "work_the_stands",
+  "status": "draft"
+}

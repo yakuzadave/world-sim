@@ -34,9 +34,23 @@ from terminal_effects import PROPOSED
 
 ROOT = Path(__file__).resolve().parent.parent
 REPORT = ROOT / "terminal-preview-sweep-57.md"
+REFRESH_REPORT = ROOT / "terminal-preview-chain-refresh-77.md"
 CHAIN = ("bribery_ledger", "privilege_bypass", "forged_debts")
 START_HEATS = (0, 1, 2)
 TERMINALS = ("clean_win", "costly_win", "escalation")
+
+
+def full_chain(graphs=None):
+    """Every graph on disk in sorted order, item 177 refresh.
+
+    The item 126 sweep chained three quests. The refresh
+    chains all of them on one carried state so preview
+    effects accumulate across the whole corpus of graphs
+    instead of a named subset. Sorted order keeps the
+    chain deterministic as graphs are added.
+    """
+    graphs = graphs if graphs is not None else load_graphs()
+    return tuple(sorted(graphs))
 
 
 def _router_state(state):
@@ -142,8 +156,11 @@ def sweep(seeds=range(10000), graphs=None, chain=CHAIN,
         preview_combos = Counter()
         committed_heat = Counter()
         preview_heat = Counter()
+        committed_toxicity = Counter()
+        preview_toxicity = Counter()
         metrics = Counter()
         first_divergence = Counter()
+        invalid_error_codes = Counter()
         for seed in seeds:
             outcome = run_chain(seed, graphs, chain, heat)
             committed_terms = []
@@ -164,12 +181,18 @@ def sweep(seeds=range(10000), graphs=None, chain=CHAIN,
                     bucket["invalid"][
                         f"{row['graph']}.{row['previewTerminal']}"] += 1
                     metrics["invalidPreviewTerminals"] += 1
+                    for code in row["previewErrors"]:
+                        invalid_error_codes[code] += 1
                 metrics["firedThresholds"] += len(
                     row["firedThresholds"])
             committed_combos[" / ".join(committed_terms)] += 1
             preview_combos[" / ".join(preview_terms)] += 1
             committed_heat[outcome["committed"]["clocks"]["heat"]] += 1
             preview_heat[outcome["preview"]["clocks"]["heat"]] += 1
+            committed_toxicity[
+                outcome["committed"]["clocks"]["toxicity"]] += 1
+            preview_toxicity[
+                outcome["preview"]["clocks"]["toxicity"]] += 1
             if diverged_at is not None:
                 metrics["chainsWithDivergedTerminal"] += 1
                 first_divergence[diverged_at] += 1
@@ -188,6 +211,10 @@ def sweep(seeds=range(10000), graphs=None, chain=CHAIN,
                 metrics["previewHeatAtLeast6"] += 1
             if outcome["committed"]["clocks"]["heat"] >= 6:
                 metrics["committedHeatAtLeast6"] += 1
+            if outcome["preview"]["clocks"]["toxicity"] >= 6:
+                metrics["previewToxicityAtLeast6"] += 1
+            if outcome["committed"]["clocks"]["toxicity"] >= 6:
+                metrics["committedToxicityAtLeast6"] += 1
         total = len(seeds)
         scenarios[str(heat)] = {
             "startHeat": heat,
@@ -216,6 +243,19 @@ def sweep(seeds=range(10000), graphs=None, chain=CHAIN,
                 "previewMean": round(sum(
                     k * n for k, n in preview_heat.items())
                     / total, 3)},
+            "finalToxicity": {
+                "committed": {str(k): committed_toxicity[k]
+                              for k in sorted(committed_toxicity)},
+                "preview": {str(k): preview_toxicity[k]
+                            for k in sorted(preview_toxicity)},
+                "committedMean": round(sum(
+                    k * n for k, n in committed_toxicity.items())
+                    / total, 3),
+                "previewMean": round(sum(
+                    k * n for k, n in preview_toxicity.items())
+                    / total, 3)},
+            "invalidErrorCodes": dict(
+                sorted(invalid_error_codes.items())),
             "firstDivergence": {str(k): first_divergence[k]
                                 for k in sorted(first_divergence)},
             "metrics": {key: metrics.get(key, 0) for key in (
@@ -225,7 +265,9 @@ def sweep(seeds=range(10000), graphs=None, chain=CHAIN,
                 "previewDebts", "previewDiscoveredFacts",
                 "previewSuspectedFacts",
                 "chainsWithPreviewStanding",
-                "previewHeatAtLeast6", "committedHeatAtLeast6")},
+                "previewHeatAtLeast6", "committedHeatAtLeast6",
+                "previewToxicityAtLeast6",
+                "committedToxicityAtLeast6")},
             "shares": {
                 "chainsWithDivergedTerminal": round(
                     metrics["chainsWithDivergedTerminal"] / total, 4),
@@ -234,7 +276,12 @@ def sweep(seeds=range(10000), graphs=None, chain=CHAIN,
                 "previewHeatAtLeast6": round(
                     metrics["previewHeatAtLeast6"] / total, 4),
                 "committedHeatAtLeast6": round(
-                    metrics["committedHeatAtLeast6"] / total, 4)},
+                    metrics["committedHeatAtLeast6"] / total, 4),
+                "previewToxicityAtLeast6": round(
+                    metrics["previewToxicityAtLeast6"] / total, 4),
+                "committedToxicityAtLeast6": round(
+                    metrics["committedToxicityAtLeast6"]
+                    / total, 4)},
         }
     return {"chain": list(chain), "seeds": len(seeds),
             "seedRange": [seeds[0], seeds[-1]],
@@ -421,25 +468,237 @@ def render_markdown(result):
     return "\n".join(lines)
 
 
+def render_refresh_markdown(result):
+    """Render the item 177 full chain refresh report.
+
+    Every number is derived from the sweep result. The
+    item 126 report stays the three quest record; this
+    one prices the same unapproved proposal across every
+    graph on disk chained on one carried state.
+    """
+    seeds = result["seeds"]
+    chain = result["chain"]
+    lines = [
+        "-" * 3,
+        "id: vantarum.synthesis.terminal_preview_chain_refresh",
+        "type: synthesis",
+        "name: Terminal Effects Preview Chain Refresh",
+        "status: draft",
+        "known: true",
+        "origin: claude_draft",
+        "export:",
+        "  bespoke: true",
+        "  voyage: false",
+        "received: 2027-01-02",
+        "tags:",
+        "  - vantarum/synthesis",
+        "-" * 3,
+        "",
+        "# Terminal Effects Preview Chain Refresh",
+        "",
+        "Queue item 177, 2027-01-02. Draft, bespoke only, "
+        "origin claude_draft, awaiting Dave promotion. "
+        "Generated by tools/terminal_preview_sweep.py with "
+        "the refresh flag, regenerate rather than hand "
+        "edit. Proposal only: the item 97 terminal effects "
+        "are not approved, and every preview effect below "
+        "landed nowhere. Nothing was committed.",
+        "",
+        f"Method: all {len(chain)} branch graphs on disk, "
+        f"chained in sorted order ({', '.join(chain)}), "
+        f"routed on both tracks over base seeds "
+        f"{result['seedRange'][0]} to "
+        f"{result['seedRange'][1]}, quest seeds offset by "
+        "position, at starting heat 0, 1, and 2 with "
+        "toxicity 0, no standing, and no facts. The "
+        "committed track commits branch clock deltas "
+        "only. The preview track routes the same seeds "
+        "from a copied state and applies the proposed "
+        "terminal effects through the runtime validator "
+        "after each quest, carrying preview state into "
+        "the next quest. A preview terminal the validator "
+        "rejects leaves preview state unchanged and is "
+        "counted, never clamped. This refresh supersedes "
+        "the three quest chain in "
+        "terminal-preview-sweep-57.md as the current "
+        "measure; that report stays the item 126 record.",
+        "",
+    ]
+    for heat in sorted(result["scenarios"], key=int):
+        scenario = result["scenarios"][heat]
+        metrics = scenario["metrics"]
+        shares = scenario["shares"]
+        lines.append(f"## Starting heat {heat}")
+        lines.append("")
+        for quest in scenario["perQuest"]:
+            committed = ", ".join(
+                f"{t} {n}" for t, n in quest["committed"].items())
+            preview = ", ".join(
+                f"{t} {n}" for t, n in quest["preview"].items())
+            lines.append(
+                f"{quest['graph']} committed of {seeds}: "
+                f"{committed}. Preview: {preview}. Terminal "
+                f"divergence {quest['diverged']} "
+                f"({_pct(quest['divergedShare'])}).")
+        combos = scenario["distinctCombinations"]
+        final_heat = scenario["finalHeat"]
+        final_tox = scenario["finalToxicity"]
+        lines.append(
+            f"Distinct terminal combinations: committed "
+            f"{combos['committed']}, preview "
+            f"{combos['preview']}. Chains with a diverged "
+            f"terminal: "
+            f"{metrics['chainsWithDivergedTerminal']} of "
+            f"{seeds} "
+            f"({_pct(shares['chainsWithDivergedTerminal'])}), "
+            f"first divergence by quest position "
+            f"{scenario['firstDivergence']}. Chains with a "
+            f"diverged final state: "
+            f"{metrics['chainsWithDivergedFinalState']} "
+            f"({_pct(shares['chainsWithDivergedFinalState'])}).")
+        lines.append(
+            f"Final heat mean committed "
+            f"{final_heat['committedMean']}, preview "
+            f"{final_heat['previewMean']}. Final toxicity "
+            f"mean committed {final_tox['committedMean']}, "
+            f"preview {final_tox['previewMean']}. Final "
+            f"heat at least 6: committed "
+            f"{metrics['committedHeatAtLeast6']} "
+            f"({_pct(shares['committedHeatAtLeast6'])}), "
+            f"preview {metrics['previewHeatAtLeast6']} "
+            f"({_pct(shares['previewHeatAtLeast6'])}). Final "
+            f"toxicity at least 6: committed "
+            f"{metrics['committedToxicityAtLeast6']} "
+            f"({_pct(shares['committedToxicityAtLeast6'])}), "
+            f"preview {metrics['previewToxicityAtLeast6']} "
+            f"({_pct(shares['previewToxicityAtLeast6'])}). "
+            f"Preview debts total {metrics['previewDebts']}, "
+            f"discovered facts total "
+            f"{metrics['previewDiscoveredFacts']}, suspected "
+            f"facts total {metrics['previewSuspectedFacts']}, "
+            f"chains ending with preview standing "
+            f"{metrics['chainsWithPreviewStanding']}. "
+            f"Invalid preview terminals: "
+            f"{metrics['invalidPreviewTerminals']}.")
+        lines.append("")
+    base = result["scenarios"]["1"]
+    diverged_names = [q["graph"] for q in base["perQuest"]
+                      if q["diverged"]]
+    invalid_all = {}
+    invalid_codes = {}
+    for scenario in result["scenarios"].values():
+        for code, count in scenario.get(
+                "invalidErrorCodes", {}).items():
+            invalid_codes[code] = (
+                invalid_codes.get(code, 0) + count)
+        for quest in scenario["perQuest"]:
+            for key, count in quest["invalid"].items():
+                invalid_all[key] = invalid_all.get(key, 0) + count
+    lines += [
+        "## Findings",
+        "",
+        f"At starting heat 1, preview terminals diverge "
+        f"from committed in "
+        f"{base['metrics']['chainsWithDivergedTerminal']} "
+        f"of {seeds} full chains "
+        f"({_pct(base['shares']['chainsWithDivergedTerminal'])}), "
+        f"across {base['metrics']['divergedQuests']} "
+        f"diverged quests, while final state diverges in "
+        f"{base['metrics']['chainsWithDivergedFinalState']} "
+        f"({_pct(base['shares']['chainsWithDivergedFinalState'])}). "
+        f"Divergence at heat 1 is confined to "
+        f"{len(diverged_names)} of {len(chain)} graphs: "
+        f"{', '.join(diverged_names) if diverged_names else 'none'}. "
+        "The other graphs route identically on both "
+        "tracks at every seed here, because no earlier "
+        "preview effect moves the clock, standing, fact, "
+        "or resource their conditional reads, or their "
+        "conditional is already saturated by committed "
+        "state. Approving item 97 is still mostly a "
+        "state change and sometimes a route change, now "
+        "measured across the whole graph set.",
+        "",
+        f"Accumulation is the headline at full chain "
+        f"length. Preview final heat mean at heat 1 is "
+        f"{base['finalHeat']['previewMean']} against "
+        f"committed {base['finalHeat']['committedMean']}, "
+        f"and preview final toxicity mean is "
+        f"{base['finalToxicity']['previewMean']} against "
+        f"committed {base['finalToxicity']['committedMean']}. "
+        f"Preview debts total {base['metrics']['previewDebts']} "
+        f"across {seeds} chains and suspected facts total "
+        f"{base['metrics']['previewSuspectedFacts']}, about "
+        f"{base['metrics']['previewDebts'] / seeds:.1f} "
+        f"debts and "
+        f"{base['metrics']['previewSuspectedFacts'] / seeds:.1f} "
+        "suspected facts per full chain. That is the "
+        "price of the proposal as "
+        "written at campaign scale, and it is a tuning "
+        "input for Dave, not a verdict: the chain runs "
+        "every quest back to back with no rest, relief, "
+        "or spending between them.",
+        "",
+        f"Invalid preview terminals total "
+        f"{sum(invalid_all.values())} across the three "
+        f"starts, by terminal {dict(sorted(invalid_all.items()))}, "
+        f"error codes {dict(sorted(invalid_codes.items()))}. "
+        "Each one is a proposed effect the validator "
+        "rejects against the preview state it met, left "
+        "unapplied exactly as item 114 reports, and the "
+        "whole terminal event is refused, so its "
+        "standing, debt, and fact effects are lost with "
+        "the clock effect. At full chain length the "
+        "dominant case is no longer relief at the floor: "
+        "escalation terminals carrying heat plus 2 meet a "
+        "clock already near the cap of 10 and are refused "
+        "whole, while relief below zero is the rare case "
+        "in the list above. Both ends of the clock need "
+        "a rule before item 97 can land as written, "
+        "clamp at zero and at the cap, or partial "
+        "application, and that stays Dave decision with "
+        "the proposal itself.",
+        "",
+        "Balance note, proposal only: options on record "
+        "stand, approve as proposed, approve with clock "
+        "effects halved or capped, or hold. No corpus "
+        "change in this item, and nothing above is canon "
+        "until Dave approves the proposal and promotes "
+        "this report.",
+        "",
+    ]
+    return "\n".join(lines)
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="Terminal effects preview diversity sweep")
     parser.add_argument("--seeds", type=int, default=10000,
                         help="base seeds 0 to N minus 1")
-    parser.add_argument("--out", default=str(REPORT),
+    parser.add_argument("--out", default=None,
                         help="report path to write")
+    parser.add_argument("--refresh", action="store_true",
+                        help="chain every graph on disk, "
+                             "item 177 refresh report")
     parser.add_argument("--check", action="store_true",
                         help="fail if the report on disk differs "
                              "from a fresh render")
     parser.add_argument("--json", action="store_true",
                         help="print the sweep summary as JSON")
     args = parser.parse_args()
-    result = sweep(range(args.seeds))
+    if args.refresh:
+        result = sweep(range(args.seeds), chain=full_chain())
+    else:
+        result = sweep(range(args.seeds))
     if args.json:
         print(json.dumps(result, indent=2))
         return 0
-    text = render_markdown(result)
-    out = Path(args.out)
+    if args.refresh:
+        text = render_refresh_markdown(result)
+        default_out = REFRESH_REPORT
+    else:
+        text = render_markdown(result)
+        default_out = REPORT
+    out = Path(args.out) if args.out else default_out
     if args.check:
         if not out.exists() or out.read_text() != text:
             print(f"stale: {out}")

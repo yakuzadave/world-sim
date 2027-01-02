@@ -22,11 +22,19 @@ REPORT = ROOT / "quest-graph-coverage-60.md"
 # Item 145 emptied this list, item 146 added the Gate Book Names
 # draft quest with a named exception, and item 151 built its branch
 # graph and removed the exception in the same run. Item 153 added
-# the Second Soft Glove draft quest with a named exception.
-EXCEPTIONS = {
-    "quest.the_second_soft_glove":
-        "batch eleven quest, branch graph not yet built",
-}
+# the Second Soft Glove draft quest with a named exception, and
+# item 159 built its branch graph and removed the exception in the
+# same run, leaving zero exceptions. Item 160 added The
+# Settling Seals draft quest with a named exception, and
+# item 165 built its branch graph and removed the exception
+# in the same run, leaving zero exceptions again. Item 166
+# added The Stamped Tag Row draft quest with a named exception, and
+# item 172 built its branch graph and removed the exception
+# in the same run, leaving zero exceptions again. Item 173
+# added The Sealed Writ Box draft quest with a named exception, and
+# item 179 built its branch graph and removed the exception
+# in the same run, leaving zero exceptions again.
+EXCEPTIONS = {}
 
 
 def expected_export_counts(graphs):

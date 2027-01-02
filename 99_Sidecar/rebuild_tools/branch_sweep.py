@@ -299,7 +299,7 @@ def render_clock_report(sweep):
         "",
         "Method: every quest branch graph routed over seeds 0 to 999 "
         "at every heat and toxicity start pair from 0, 3, and 6, nine "
-        "cells per graph, 99 cells in all. No facts discovered, no "
+        "cells per graph, 162 cells in all. No facts discovered, no "
         "standing, no resources, so only a clock conditional can arm. "
         "Each cell records terminal counts, branch clock advances, "
         "thresholds fired inside the branch, crisis resets, and final "
@@ -327,8 +327,8 @@ def render_clock_report(sweep):
     lines += [
         "## Findings",
         "",
-        "Crisis reset share is 0 in all 126 cells, measured across "
-        "126000 routes. Every graph failure branch adds exactly 1 to one "
+        "Crisis reset share is 0 in all 162 cells, measured across "
+        "162000 routes. Every graph failure branch adds exactly 1 to one "
         "clock, so the highest reachable value from a start of 6 is 7, "
         "three short of the crisis line at 10. A branch alone cannot "
         "cause a crisis from any start in this sweep. Crisis needs a "
@@ -337,7 +337,7 @@ def render_clock_report(sweep):
         "suite verifies that path at a start of 9 so the zero here is a "
         "measured zero, not a blind counter.",
         "",
-        "Thresholds fired inside the branch are also 0 in all 117 "
+        "Thresholds fired inside the branch are also 0 in all 162 "
         "cells. Starts of 0, 3, and 6 sit on or below a threshold, and "
         "a plus 1 advance from any of them crosses none of 3, 6, or 10. "
         "The threshold moment for an armed start happened earlier, on "
@@ -355,18 +355,20 @@ def render_clock_report(sweep):
         "furnace_negligence and toxicity start does not move "
         "privilege_bypass, each graph reads only its own clock.",
         "",
-        "The other ten graphs are clock start blind at the terminal "
+        "The other sixteen graphs are clock start blind at the terminal "
         "level. Their conditionals read a discovered fact, standing, "
-        "or focus, none of which this sweep arms, so escalation stays "
+        "or a resource, none of which this sweep arms, so escalation stays "
         "0 in all nine cells and failure folds into costly_win at "
         "every start. Their branch clock still advances on failure, "
         "heat for bribery_ledger, forged_debts, succession_voices, "
         "the_cold_safe_receipt, the_mournlight_manifest, "
         "the_short_ration_verse, "
-        "the_hand_that_prayed_twice, and "
-        "the_wet_confession, "
-        "toxicity for managed_water and "
-        "the_unweighed_ash, so the cost "
+        "the_hand_that_prayed_twice, the_wet_confession, "
+        "the_ninth_bell_count, the_gate_book_names, "
+        "the_second_soft_glove, the_settling_seals, and "
+        "the_sealed_writ_box, "
+        "toxicity for managed_water, "
+        "the_unweighed_ash, and the_stamped_tag_row, so the cost "
         "lands in campaign state even when the ending does not move.",
         "",
         "Balance note, proposal only: entering a quest already at heat "
@@ -1738,8 +1740,9 @@ def render_clean_win_audit_report(audit):
         f"{audit['graphs'] * 20} faces. Success is 10 faces in "
         "every graph, so costly_win share from the success "
         "band is uniform. Strong faces run 1 to 2 per graph: "
-        "the eight draft graphs and the two difficulty 13 ready "
-        "graphs clean win only on a roll of 20, the other "
+        "the twelve modifier 2 difficulty 12 graphs and the "
+        "two difficulty 13 ready graphs clean win only on a "
+        "roll of 20, the other "
         "four ready graphs on 19 or 20. Clean win stays the "
         "rarest ending everywhere, by design.",
         "",
@@ -1969,6 +1972,8 @@ def render_conditional_census_report(census):
         f"{fact['conditionals']}, clock gates are "
         f"{clock['conditionals']}, and the resource gate is "
         f"{resource['conditionals']}, managed_water reading focus "
+        f"at least 2, the_second_soft_glove reading stamina "
+        f"at least 2, and the_sealed_writ_box reading morale "
         f"at least 2. The gate mix is a standing system with clock, "
         f"fact, and resource readers at the edges, not an even "
         f"spread.",
@@ -1997,6 +2002,1028 @@ def render_conditional_census_report(census):
         "",
     ]
     return "\n".join(lines)
+
+# Standing repeat pair chain, queue item 162. Item 156 found two
+# factions repeat as standing gates, Bone Dust Reclaimers and Free
+# Coil Union, each on two graphs. This mode discovers every repeat
+# standing faction from the graphs on disk, chains its graphs in
+# sorted order on one carried state, and prices a single standing
+# gain taken before the chain against baseline with no standing.
+# Quest seeds offset by position, as in the chain modes, so the two
+# checks do not share a roll sequence. Exact expectations come from
+# failure face shares: the setback conditional only reads standing
+# on a failed check, so one gain is worth the sum of both failure
+# shares in expected escalations per chain, against one failure
+# share if the same standing armed a single graph.
+STANDING_REPEAT_SCENARIOS = ("baseline", "standing_gain")
+
+
+def standing_repeat_pairs(graphs):
+    """Repeat standing factions and the graphs each one arms.
+
+    A faction qualifies when at least two graphs carry a
+    standing_at_least conditional on it. The gain value is the
+    highest threshold among its graphs, so one gain to that value
+    arms every graph in the pair. Pairs and graphs sort by name
+    so the report is stable as graphs are added.
+    """
+    found = {}
+    for name, graph in sorted(graphs.items()):
+        for _node_id, cond, _next in conditionals(graph):
+            if cond["kind"] != "standing_at_least":
+                continue
+            found.setdefault(cond["factionId"], []).append(
+                {"graph": name, "value": cond["value"]})
+    pairs = []
+    for faction, rows in sorted(found.items()):
+        graph_names = sorted({row["graph"] for row in rows})
+        if len(graph_names) < 2:
+            continue
+        pairs.append({
+            "factionId": faction,
+            "graphs": graph_names,
+            "value": max(row["value"] for row in rows),
+            "thresholds": {row["graph"]: row["value"]
+                           for row in rows},
+        })
+    return pairs
+
+
+def _standing_pair_state(pair, label):
+    if label not in STANDING_REPEAT_SCENARIOS:
+        raise ValueError(f"unknown standing repeat scenario: {label}")
+    state = copy.deepcopy(BASELINE)
+    if label == "standing_gain":
+        state["standing"][pair["factionId"]] = pair["value"]
+    return state
+
+
+def sweep_standing_repeat_pairs(seeds=range(10000), graphs=None):
+    """Route each repeat pair chain with and without one gain.
+
+    Baseline carries no standing, so failure folds into
+    costly_win at both setbacks. Standing gain puts the pair
+    faction at its threshold before the first quest and asserts
+    it arrives unchanged after the second, because branches
+    commit clock deltas only today. Per scenario the sweep
+    records terminal combinations, per quest terminals, the
+    escalation count distribution across the chain, and final
+    clocks, so the clock price of the pair sits beside the
+    terminal price. Errors name any break in the pricing
+    identities: clean_win must not move, escalation gained must
+    equal costly_win lost, and standing must be preserved.
+    """
+    seeds = list(seeds)
+    if graphs is None:
+        graphs, errors = validate_all()
+    else:
+        errors = []
+    pairs = standing_repeat_pairs(graphs)
+    if not pairs:
+        errors.append("no repeat standing faction found")
+    results = {}
+    for pair in pairs:
+        chain = pair["graphs"]
+        scenarios = {}
+        for label in STANDING_REPEAT_SCENARIOS:
+            combos = Counter()
+            per_quest = [Counter() for _ in chain]
+            escalation_counts = Counter()
+            final_clocks = Counter()
+            standing_preserved = True
+            for seed in seeds:
+                start = _standing_pair_state(pair, label)
+                state = copy.deepcopy(start)
+                terms = []
+                for index, name in enumerate(chain):
+                    term, _outcome, state = _route_one(
+                        graphs[name], state, seed + index * 10000)
+                    terms.append(term)
+                    per_quest[index][term] += 1
+                combos[" / ".join(terms)] += 1
+                escalation_counts[terms.count("escalation")] += 1
+                clocks = state["clocks"]
+                final_clocks[
+                    f"heat {clocks['heat']} "
+                    f"toxicity {clocks['toxicity']}"] += 1
+                standing_preserved = standing_preserved and (
+                    state["standing"] == start["standing"])
+            total_escalations = sum(
+                count * n for count, n in escalation_counts.items())
+            scenarios[label] = {
+                "start": _standing_pair_state(pair, label),
+                "distinctCombinations": len(combos),
+                "combinations": dict(sorted(combos.items())),
+                "perQuest": [
+                    {"graph": name,
+                     "counts": {t: per_quest[i].get(t, 0)
+                                for t in terminals(graphs[name])}}
+                    for i, name in enumerate(chain)],
+                "escalationCounts": {
+                    str(k): escalation_counts.get(k, 0)
+                    for k in range(len(chain) + 1)},
+                "totalEscalations": total_escalations,
+                "escalationsPerChain": round(
+                    total_escalations / len(seeds), 4) if seeds else 0,
+                "atLeastOneEscalation": (
+                    len(seeds) - escalation_counts.get(0, 0)),
+                "bothEscalation": escalation_counts.get(
+                    len(chain), 0),
+                "finalClocks": dict(sorted(final_clocks.items())),
+                "standingPreserved": standing_preserved,
+            }
+        shares = [face_counts(graphs[name]).get("failure", 0) / 20
+                  for name in chain]
+        no_escalation = 1.0
+        both = 1.0
+        for share in shares:
+            no_escalation *= 1 - share
+            both *= share
+        pair_errors = []
+        base = scenarios["baseline"]
+        gain = scenarios["standing_gain"]
+        for label, scenario in scenarios.items():
+            if not scenario["standingPreserved"]:
+                pair_errors.append(f"{label} standing not preserved")
+        for index, name in enumerate(chain):
+            base_counts = base["perQuest"][index]["counts"]
+            gain_counts = gain["perQuest"][index]["counts"]
+            if base_counts.get("clean_win", 0) != gain_counts.get(
+                    "clean_win", 0):
+                pair_errors.append(f"{name} clean_win moved")
+            escalation_gain = (gain_counts.get("escalation", 0)
+                               - base_counts.get("escalation", 0))
+            costly_drop = (base_counts.get("costly_win", 0)
+                           - gain_counts.get("costly_win", 0))
+            if escalation_gain != costly_drop:
+                pair_errors.append(
+                    f"{name} escalation gain does not match "
+                    "costly_win drop")
+            if gain_counts.get("escalation", 0) == 0:
+                pair_errors.append(
+                    f"{name} escalation never routed with standing")
+        results[pair["factionId"]] = {
+            "factionId": pair["factionId"],
+            "value": pair["value"],
+            "chain": chain,
+            "failureShares": shares,
+            "expected": {
+                "escalationsPerChain": round(sum(shares), 4),
+                "singleGraphEscalations": round(
+                    sum(shares) / len(shares), 4) if shares else 0,
+                "atLeastOneShare": round(1 - no_escalation, 4),
+                "bothShare": round(both, 4),
+            },
+            "scenarios": scenarios,
+            "errors": pair_errors,
+        }
+        errors = list(errors) + [
+            f"{pair['factionId']}: {e}" for e in pair_errors]
+    return {"pairs": len(pairs), "seeds": len(seeds),
+            "errors": errors, "results": results,
+            "verified": not errors and bool(results)}
+
+
+def render_standing_repeat_pair_report(sweep):
+    seeds = sweep["seeds"]
+    lines = [
+        "-" * 3,
+        "id: vantarum.synthesis.standing_repeat_pair_chain",
+        "type: synthesis",
+        "name: Standing Repeat Pair Chain",
+        "status: draft",
+        "known: true",
+        "origin: claude_draft",
+        "export:",
+        "  bespoke: true",
+        "  voyage: false",
+        "received: 2026-12-31",
+        "tags:",
+        "  - vantarum/synthesis",
+        "-" * 3,
+        "",
+        "# Standing Repeat Pair Chain",
+        "",
+        "Queue item 162, 2026-12-31. Draft, bespoke only, origin "
+        "claude_draft, awaiting Dave promotion. Generated by "
+        "tools/branch_sweep.py, regenerate rather than hand edit.",
+        "",
+        f"Method: every faction that gates two or more quest "
+        f"branch graphs with a standing_at_least conditional is "
+        f"discovered from the graphs on disk, and its graphs are "
+        f"chained in sorted order on one carried state over base "
+        f"seeds 0 to {seeds - 1}, quest seeds offset by position "
+        f"so the checks do not share a roll sequence. Baseline "
+        f"is heat 2, toxicity 0, no standing. Standing gain is "
+        f"the same state with one gain to the pair threshold "
+        f"taken before the first quest. Exact expectations come "
+        f"from failure face shares, because the setback "
+        f"conditional only reads standing on a failed check.",
+        "",
+    ]
+    for faction, result in sweep["results"].items():
+        expected = result["expected"]
+        lines.append(f"## {faction}")
+        lines.append("")
+        lines.append(
+            f"Chain: {' then '.join(result['chain'])}. One gain "
+            f"to standing {result['value']} arms both graphs. "
+            f"Failure shares {result['failureShares']}, expected "
+            f"escalations per chain "
+            f"{expected['escalationsPerChain']} against "
+            f"{expected['singleGraphEscalations']} if the same "
+            f"standing armed one graph, at least one escalation "
+            f"share {expected['atLeastOneShare']}, both "
+            f"escalation share {expected['bothShare']}.")
+        lines.append("")
+        for label in STANDING_REPEAT_SCENARIOS:
+            scenario = result["scenarios"][label]
+            lines.append(f"### {label}")
+            lines.append("")
+            lines.append(
+                f"Distinct combinations observed: "
+                f"{scenario['distinctCombinations']} of "
+                f"9. "
+                f"Total escalations "
+                f"{scenario['totalEscalations']} over {seeds} "
+                f"chains, {scenario['escalationsPerChain']} per "
+                f"chain. At least one escalation in "
+                f"{scenario['atLeastOneEscalation']} chains, "
+                f"both quests escalate in "
+                f"{scenario['bothEscalation']}. Escalation count "
+                f"distribution: " + ", ".join(
+                    f"{k} escalations {n}" for k, n in
+                    scenario["escalationCounts"].items()) + ".")
+            for quest in scenario["perQuest"]:
+                counts = ", ".join(
+                    f"{t} {n}" for t, n in quest["counts"].items())
+                lines.append(
+                    f"{quest['graph']} terminals of {seeds}: "
+                    f"{counts}.")
+            clocks = ", ".join(
+                f"{k} {n}" for k, n in
+                scenario["finalClocks"].items())
+            lines.append(f"Final clocks: {clocks}.")
+            lines.append("")
+    lines += ["## Findings", ""]
+    for faction, result in sweep["results"].items():
+        base = result["scenarios"]["baseline"]
+        gain = result["scenarios"]["standing_gain"]
+        expected = result["expected"]
+        lines.append(
+            f"{faction}: baseline escalation is "
+            f"{base['totalEscalations']} across both quests, "
+            f"because neither setback gate is met and failure "
+            f"folds into costly_win. One gain to standing "
+            f"{result['value']} before the chain routes "
+            f"{gain['totalEscalations']} escalations over "
+            f"{seeds} chains, {gain['escalationsPerChain']} per "
+            f"chain against the exact expectation of "
+            f"{expected['escalationsPerChain']}, with at least "
+            f"one escalation in {gain['atLeastOneEscalation']} "
+            f"chains and both quests escalating in "
+            f"{gain['bothEscalation']}. The same gain spent on a "
+            f"single graph would price at "
+            f"{expected['singleGraphEscalations']} expected "
+            f"escalations, so the repeat gate doubles the return "
+            f"on one standing gain without a second gain, a "
+            f"second faction, or any change to clean_win, which "
+            f"is asserted unchanged per quest. Every escalation "
+            f"gained is a costly_win lost, also asserted.")
+        lines.append("")
+    lines += [
+        "The two pairs price the same on terminals and differ "
+        "on clocks. Every graph in both pairs carries modifier "
+        "2 against difficulty 12, failure 9 of 20 faces, so the "
+        "expected return is identical. The Bone Dust chain "
+        "splits its failure clocks, heat from the gate book "
+        "and toxicity from the ash row, so a double failure "
+        "ends heat 3 and toxicity 1. The Free Coil chain stacks "
+        "heat on heat, so a double failure ends heat 4, one "
+        "point deeper past the heat threshold at 3. The "
+        "identical seeded counts across the two pairs are the "
+        "shared roll stream on identical check lines, not a "
+        "copy error. Standing itself is preserved through both chains in every "
+        "routed seed, asserted, because branches commit clock "
+        "deltas only today. Until terminal effects land, a "
+        "repeat standing gain is a session level asset: earn "
+        "it once, and every later graph gated on that faction "
+        "reads it at its setback.",
+        "",
+        "Balance note, proposal only: repeat factions are the "
+        "highest leverage standing in the corpus, worth twice "
+        "a single gate per gain. If a third graph joins either "
+        "faction, the same gain prices at three failure shares "
+        "with no extra cost, and this sweep will discover and "
+        "price it on the next run. No corpus change in this "
+        "item.",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+
+# Resource conditional chain, queue item 168. Two graphs gate
+# their setback on a resource today, managed_water on focus at
+# least 2 and the_second_soft_glove on stamina at least 2, and
+# no resource repeats across graphs. This mode discovers every
+# resource gated graph on disk, chains them in sorted order on
+# one carried state, and prices the gate scenario by scenario:
+# no resources, both resources one point below threshold, each
+# resource alone at threshold, and every resource at threshold.
+# Unlike the standing repeat pairs in item 162, where one gain
+# arms both graphs, each resource here arms only its own graph,
+# so the full price is two separate holdings. Exact
+# expectations come from failure face shares, because the
+# setback conditional only reads the resource on a failed check.
+
+
+def resource_gated_graphs(graphs):
+    """Resource gated graphs in sorted order with their gates.
+
+    One row per graph carrying a resource_at_least conditional.
+    The threshold is the highest value among that graph
+    conditionals on its resource, so holding that value arms
+    the graph. A graph gating on two resources would need a
+    richer row, so that shape is an error here rather than a
+    silent half price.
+    """
+    rows = []
+    for name, graph in sorted(graphs.items()):
+        gates = {}
+        for _node_id, cond, _next in conditionals(graph):
+            if cond["kind"] != "resource_at_least":
+                continue
+            gates[cond["resource"]] = max(
+                gates.get(cond["resource"], 0), cond["value"])
+        if not gates:
+            continue
+        if len(gates) > 1:
+            raise ValueError(
+                f"{name} gates on more than one resource")
+        resource, value = next(iter(gates.items()))
+        rows.append({"graph": name, "resource": resource,
+                     "value": value})
+    return rows
+
+
+def resource_chain_scenarios(rows):
+    """Scenario labels for the discovered resource gates."""
+    labels = ["baseline", "below_threshold"]
+    labels += [f"{row['resource']}_only" for row in rows]
+    labels.append("all_resources")
+    return tuple(labels)
+
+
+def _resource_chain_state(rows, label):
+    if label not in resource_chain_scenarios(rows):
+        raise ValueError(f"unknown resource chain scenario: {label}")
+    state = copy.deepcopy(BASELINE)
+    for row in rows:
+        if label == "below_threshold":
+            state["resources"][row["resource"]] = row["value"] - 1
+        elif label == "all_resources" or label == (
+                f"{row['resource']}_only"):
+            state["resources"][row["resource"]] = row["value"]
+    return state
+
+
+def _resource_armed(row, label):
+    return label == "all_resources" or label == (
+        f"{row['resource']}_only")
+
+
+def sweep_resource_chain(seeds=range(10000), graphs=None):
+    """Route the resource gated chain under each holding.
+
+    Baseline holds no resources and below_threshold holds each
+    resource one point under its gate, so failure folds into
+    costly_win at both setbacks in either state. Each single
+    resource scenario arms one graph and leaves the other
+    folded, which prices the two holdings separately.
+    All resources arms every graph. Resources are asserted
+    preserved through the chain in every scenario, because
+    branches commit clock deltas only today. Errors name any
+    break in the pricing identities: clean_win must not move
+    against baseline, escalation gained must equal costly_win
+    lost, an unarmed graph must never escalate, and an armed
+    graph must escalate somewhere over the seed range.
+    """
+    seeds = list(seeds)
+    if graphs is None:
+        graphs, errors = validate_all()
+    else:
+        errors = []
+    rows = resource_gated_graphs(graphs)
+    if len(rows) < 2:
+        errors.append("fewer than two resource gated graphs found")
+    chain = [row["graph"] for row in rows]
+    shares = [face_counts(graphs[name]).get("failure", 0) / 20
+              for name in chain]
+    scenarios = {}
+    for label in resource_chain_scenarios(rows):
+        combos = Counter()
+        per_quest = [Counter() for _ in chain]
+        escalation_counts = Counter()
+        final_clocks = Counter()
+        resources_preserved = True
+        for seed in seeds:
+            start = _resource_chain_state(rows, label)
+            state = copy.deepcopy(start)
+            terms = []
+            for index, name in enumerate(chain):
+                term, _outcome, state = _route_one(
+                    graphs[name], state, seed + index * 10000)
+                terms.append(term)
+                per_quest[index][term] += 1
+            combos[" / ".join(terms)] += 1
+            escalation_counts[terms.count("escalation")] += 1
+            clocks = state["clocks"]
+            final_clocks[
+                f"heat {clocks['heat']} "
+                f"toxicity {clocks['toxicity']}"] += 1
+            resources_preserved = resources_preserved and (
+                state["resources"] == start["resources"])
+        total_escalations = sum(
+            count * n for count, n in escalation_counts.items())
+        armed_shares = [share for row, share in zip(rows, shares)
+                        if _resource_armed(row, label)]
+        no_escalation = 1.0
+        all_escalation = 1.0
+        for share in armed_shares:
+            no_escalation *= 1 - share
+            all_escalation *= share
+        scenarios[label] = {
+            "start": _resource_chain_state(rows, label),
+            "armedGraphs": [row["graph"] for row in rows
+                            if _resource_armed(row, label)],
+            "distinctCombinations": len(combos),
+            "combinations": dict(sorted(combos.items())),
+            "perQuest": [
+                {"graph": name,
+                 "counts": {t: per_quest[i].get(t, 0)
+                            for t in terminals(graphs[name])}}
+                for i, name in enumerate(chain)],
+            "escalationCounts": {
+                str(k): escalation_counts.get(k, 0)
+                for k in range(len(chain) + 1)},
+            "totalEscalations": total_escalations,
+            "escalationsPerChain": round(
+                total_escalations / len(seeds), 4) if seeds else 0,
+            "atLeastOneEscalation": (
+                len(seeds) - escalation_counts.get(0, 0)),
+            "bothEscalation": escalation_counts.get(len(chain), 0),
+            "finalClocks": dict(sorted(final_clocks.items())),
+            "resourcesPreserved": resources_preserved,
+            "expected": {
+                "escalationsPerChain": round(sum(armed_shares), 4),
+                "atLeastOneShare": round(1 - no_escalation, 4),
+                "bothShare": round(all_escalation, 4)
+                if len(armed_shares) == len(chain) else 0,
+            },
+        }
+    base = scenarios["baseline"]
+    for label, scenario in scenarios.items():
+        if not scenario["resourcesPreserved"]:
+            errors.append(f"{label} resources not preserved")
+        for index, row in enumerate(rows):
+            base_counts = base["perQuest"][index]["counts"]
+            counts = scenario["perQuest"][index]["counts"]
+            if base_counts.get("clean_win", 0) != counts.get(
+                    "clean_win", 0):
+                errors.append(
+                    f"{label} {row['graph']} clean_win moved")
+            escalation_gain = (counts.get("escalation", 0)
+                               - base_counts.get("escalation", 0))
+            costly_drop = (base_counts.get("costly_win", 0)
+                           - counts.get("costly_win", 0))
+            if escalation_gain != costly_drop:
+                errors.append(
+                    f"{label} {row['graph']} escalation gain does "
+                    "not match costly_win drop")
+            if _resource_armed(row, label):
+                if counts.get("escalation", 0) == 0:
+                    errors.append(
+                        f"{label} {row['graph']} escalation never "
+                        "routed while armed")
+            elif counts.get("escalation", 0) != 0:
+                errors.append(
+                    f"{label} {row['graph']} escalated unarmed")
+    below = scenarios["below_threshold"]
+    if below["totalEscalations"] != base["totalEscalations"]:
+        errors.append("below_threshold differs from baseline")
+    return {"graphs": len(rows), "chain": chain, "gates": rows,
+            "failureShares": shares, "seeds": len(seeds),
+            "errors": errors, "scenarios": scenarios,
+            "verified": not errors and len(rows) >= 2}
+
+
+def render_resource_chain_report(sweep):
+    seeds = sweep["seeds"]
+    gates = ", ".join(
+        f"{row['graph']} on {row['resource']} at least "
+        f"{row['value']}" for row in sweep["gates"])
+    lines = [
+        "-" * 3,
+        "id: vantarum.synthesis.resource_conditional_chain",
+        "type: synthesis",
+        "name: Resource Conditional Chain Sweep",
+        "status: draft",
+        "known: true",
+        "origin: claude_draft",
+        "export:",
+        "  bespoke: true",
+        "  voyage: false",
+        "received: 2027-01-01",
+        "tags:",
+        "  - vantarum/synthesis",
+        "-" * 3,
+        "",
+        "# Resource Conditional Chain Sweep",
+        "",
+        "Queue item 168, 2027-01-01. Draft, bespoke only, origin "
+        "claude_draft, awaiting Dave promotion. Generated by "
+        "tools/branch_sweep.py, regenerate rather than hand edit.",
+        "",
+        f"Method: every graph gating its setback on a resource "
+        f"is discovered from the graphs on disk, {gates}, and "
+        f"the graphs are chained in sorted order on one carried "
+        f"state over base seeds 0 to {seeds - 1}, quest seeds "
+        f"offset by position so the checks do not share a roll "
+        f"sequence. Baseline is heat 2, toxicity 0, no "
+        f"resources. Below threshold holds each resource one "
+        f"point under its gate. Each single resource scenario "
+        f"holds one resource at threshold and the others not at "
+        f"all. All resources holds every resource at threshold. "
+        f"Exact expectations come from failure face shares "
+        f"{sweep['failureShares']}, because the setback "
+        f"conditional only reads the resource on a failed check.",
+        "",
+    ]
+    for label, scenario in sweep["scenarios"].items():
+        expected = scenario["expected"]
+        lines.append(f"## {label}")
+        lines.append("")
+        lines.append(
+            f"Armed graphs: "
+            f"{', '.join(scenario['armedGraphs']) or 'none'}. "
+            f"Expected escalations per chain "
+            f"{expected['escalationsPerChain']}, at least one "
+            f"escalation share {expected['atLeastOneShare']}, "
+            f"both escalation share {expected['bothShare']}.")
+        lines.append("")
+        lines.append(
+            f"Distinct combinations observed: "
+            f"{scenario['distinctCombinations']} of "
+            f"{3 ** len(sweep['chain'])}. "
+            f"Total escalations "
+            f"{scenario['totalEscalations']} over {seeds} "
+            f"chains, {scenario['escalationsPerChain']} per "
+            f"chain. At least one escalation in "
+            f"{scenario['atLeastOneEscalation']} chains, "
+            f"all quests escalate in "
+            f"{scenario['bothEscalation']}. Escalation count "
+            f"distribution: " + ", ".join(
+                f"{k} escalations {n}" for k, n in
+                scenario["escalationCounts"].items()) + ".")
+        for quest in scenario["perQuest"]:
+            counts = ", ".join(
+                f"{t} {n}" for t, n in quest["counts"].items())
+            lines.append(
+                f"{quest['graph']} terminals of {seeds}: "
+                f"{counts}.")
+        clocks = ", ".join(
+            f"{k} {n}" for k, n in
+            scenario["finalClocks"].items())
+        lines.append(f"Final clocks: {clocks}.")
+        lines.append("")
+    base = sweep["scenarios"]["baseline"]
+    below = sweep["scenarios"]["below_threshold"]
+    full = sweep["scenarios"]["all_resources"]
+    singles = [sweep["scenarios"][f"{row['resource']}_only"]
+               for row in sweep["gates"]]
+    lines += ["## Findings", ""]
+    lines.append(
+        f"The gate is a cliff, not a slope. Baseline routes "
+        f"{base['totalEscalations']} escalations and below "
+        f"threshold, holding each resource at 1 against a gate "
+        f"of 2, routes {below['totalEscalations']}, identical "
+        f"terminals in every chain, asserted. One point under "
+        f"the gate buys exactly what holding nothing buys, so "
+        f"the second point of each resource is the whole price "
+        f"and the first point is dead weight for these graphs.")
+    lines.append("")
+    for row, single, share in zip(
+            sweep["gates"], singles, sweep["failureShares"]):
+        lines.append(
+            f"Holding {row['resource']} at {row['value']} alone "
+            f"routes {single['totalEscalations']} escalations "
+            f"over {seeds} chains, "
+            f"{single['escalationsPerChain']} per chain against "
+            f"the exact failure share {share} for "
+            f"{row['graph']}, and the other graphs never "
+            f"escalates, asserted. Each resource arms only its "
+            f"own graph.")
+        lines.append("")
+    lines.append(
+        f"Holding every resource routes "
+        f"{full['totalEscalations']} escalations over {seeds} "
+        f"chains, {full['escalationsPerChain']} per chain "
+        f"against the exact expectation of "
+        f"{full['expected']['escalationsPerChain']}, the sum of "
+        f"the failure shares, with at least one escalation in "
+        f"{full['atLeastOneEscalation']} chains and all "
+        f"quests escalating in {full['bothEscalation']}. That "
+        f"is the contrast with the standing repeat pairs of "
+        f"item 162: there one gain to standing 1 armed two "
+        f"graphs and priced at 0.9 expected escalations, while "
+        f"here three separate holdings at 2 each price at "
+        f"{full['expected']['escalationsPerChain']}. No "
+        f"resource repeats across graphs today, so there is no "
+        f"repeat discount to collect, and a resource spent or "
+        f"drained below 2 between the quests would fold the "
+        f"second setback back into costly_win. Resources "
+        f"themselves are preserved through the chain in every "
+        f"routed seed, asserted, because branches commit clock "
+        f"deltas only today. Clean win never moves in any "
+        f"scenario, asserted per quest, and every escalation "
+        f"gained is a costly_win lost, also asserted.")
+    lines.append("")
+    lines.append(
+        "The clock price splits across both clocks. Managed "
+        "water failure adds toxicity and the writ box and "
+        "glove failures add heat, so a triple failure ends "
+        "heat 4 and toxicity 1 from the heat 2 baseline. "
+        "Arming the "
+        "resources changes no clock count: final clocks are "
+        "identical in every scenario, because the conditional "
+        "reads the resource after the failure clock has "
+        "already committed.")
+    lines.append("")
+    lines.append(
+        "Balance note, proposal only: if another graph joins "
+        "a resource, that holding starts pricing like a "
+        "standing repeat pair, two failure shares for one "
+        "holding, and this sweep will discover and price it on "
+        "the next run. Until then the resource gate is the "
+        "most expensive conditional kind per escalation in "
+        "the corpus, three holdings at threshold for what one "
+        "standing gain buys. No corpus change in this item.")
+    lines.append("")
+    return "\n".join(lines)
+
+
+# Fact conditional chain sweep, queue item 175. Every graph
+# gating its setback on a discovered fact is discovered from
+# the graphs on disk and chained in sorted order on one
+# carried state. Baseline knows nothing, all_suspected holds
+# every gate fact as suspected only, each single scenario
+# discovers one fact, and all_discovered discovers every
+# fact. Suspected is the fact analogue of below threshold in
+# item 168: the router condition reads discoveredIds only,
+# so suspicion alone should buy exactly what ignorance buys.
+# Each fact arms only its own graph today, no fact repeats
+# across graphs, so the full price is one discovery per
+# graph. Exact expectations come from failure face shares,
+# because the setback conditional only reads the fact on a
+# failed check.
+
+
+def fact_gated_graphs(graphs):
+    """Fact gated graphs in sorted order with their gate facts.
+
+    One row per graph carrying a fact_discovered conditional.
+    A graph gating on two facts would need a richer row, so
+    that shape is an error here rather than a silent half
+    price, matching the resource gate guard in item 168.
+    """
+    rows = []
+    for name, graph in sorted(graphs.items()):
+        facts = []
+        for _node_id, cond, _next in conditionals(graph):
+            if cond["kind"] != "fact_discovered":
+                continue
+            if cond["factId"] not in facts:
+                facts.append(cond["factId"])
+        if not facts:
+            continue
+        if len(facts) > 1:
+            raise ValueError(
+                f"{name} gates on more than one fact")
+        rows.append({"graph": name, "factId": facts[0]})
+    return rows
+
+
+def fact_chain_scenarios(rows):
+    """Scenario labels for the discovered fact gates."""
+    labels = ["baseline", "all_suspected"]
+    labels += [f"{row['graph']}_only" for row in rows]
+    labels.append("all_discovered")
+    return tuple(labels)
+
+
+def _fact_chain_state(rows, label):
+    if label not in fact_chain_scenarios(rows):
+        raise ValueError(f"unknown fact chain scenario: {label}")
+    state = copy.deepcopy(BASELINE)
+    state["suspectedFactIds"] = []
+    for row in rows:
+        if label == "all_suspected":
+            state["suspectedFactIds"].append(row["factId"])
+        elif label == "all_discovered" or label == (
+                f"{row['graph']}_only"):
+            state["discoveredIds"].append(row["factId"])
+    return state
+
+
+def _fact_armed(row, label):
+    return label == "all_discovered" or label == (
+        f"{row['graph']}_only")
+
+
+def sweep_fact_chain(seeds=range(10000), graphs=None):
+    """Route the fact gated chain under each knowledge state.
+
+    Baseline and all_suspected both fold every failure into
+    costly_win, because the conditional reads discoveredIds
+    only and suspectedFactIds is never consulted. Each
+    single discovery arms one graph and leaves the rest
+    folded, pricing the discoveries separately.
+    All discovered arms every graph. Fact lists are asserted
+    preserved through the chain in every scenario, because
+    branches commit clock deltas only today. Errors name any
+    break in the pricing identities: clean_win must not move
+    against baseline, escalation gained must equal costly_win
+    lost, an unarmed graph must never escalate, an armed
+    graph must escalate somewhere over the seed range, and
+    all_suspected must match baseline terminal for terminal.
+    """
+    seeds = list(seeds)
+    if graphs is None:
+        graphs, errors = validate_all()
+    else:
+        errors = []
+    rows = fact_gated_graphs(graphs)
+    if len(rows) < 2:
+        errors.append("fewer than two fact gated graphs found")
+    chain = [row["graph"] for row in rows]
+    shares = [face_counts(graphs[name]).get("failure", 0) / 20
+              for name in chain]
+    scenarios = {}
+    for label in fact_chain_scenarios(rows):
+        combos = Counter()
+        per_quest = [Counter() for _ in chain]
+        escalation_counts = Counter()
+        final_clocks = Counter()
+        facts_preserved = True
+        for seed in seeds:
+            start = _fact_chain_state(rows, label)
+            state = copy.deepcopy(start)
+            terms = []
+            for index, name in enumerate(chain):
+                term, _outcome, state = _route_one(
+                    graphs[name], state, seed + index * 10000)
+                terms.append(term)
+                per_quest[index][term] += 1
+            combos[" / ".join(terms)] += 1
+            escalation_counts[terms.count("escalation")] += 1
+            clocks = state["clocks"]
+            final_clocks[
+                f"heat {clocks['heat']} "
+                f"toxicity {clocks['toxicity']}"] += 1
+            facts_preserved = facts_preserved and (
+                state["discoveredIds"] == start["discoveredIds"]
+                and state["suspectedFactIds"]
+                == start["suspectedFactIds"])
+        total_escalations = sum(
+            count * n for count, n in escalation_counts.items())
+        armed_shares = [share for row, share in zip(rows, shares)
+                        if _fact_armed(row, label)]
+        no_escalation = 1.0
+        all_escalation = 1.0
+        for share in armed_shares:
+            no_escalation *= 1 - share
+            all_escalation *= share
+        scenarios[label] = {
+            "start": _fact_chain_state(rows, label),
+            "armedGraphs": [row["graph"] for row in rows
+                            if _fact_armed(row, label)],
+            "distinctCombinations": len(combos),
+            "combinations": dict(sorted(combos.items())),
+            "perQuest": [
+                {"graph": name,
+                 "counts": {t: per_quest[i].get(t, 0)
+                            for t in terminals(graphs[name])}}
+                for i, name in enumerate(chain)],
+            "escalationCounts": {
+                str(k): escalation_counts.get(k, 0)
+                for k in range(len(chain) + 1)},
+            "totalEscalations": total_escalations,
+            "escalationsPerChain": round(
+                total_escalations / len(seeds), 4) if seeds else 0,
+            "atLeastOneEscalation": (
+                len(seeds) - escalation_counts.get(0, 0)),
+            "allEscalation": escalation_counts.get(len(chain), 0),
+            "finalClocks": dict(sorted(final_clocks.items())),
+            "factsPreserved": facts_preserved,
+            "expected": {
+                "escalationsPerChain": round(sum(armed_shares), 4),
+                "atLeastOneShare": round(1 - no_escalation, 4),
+                "allShare": round(all_escalation, 4)
+                if len(armed_shares) == len(chain) else 0,
+            },
+        }
+    base = scenarios["baseline"]
+    for label, scenario in scenarios.items():
+        if not scenario["factsPreserved"]:
+            errors.append(f"{label} facts not preserved")
+        if scenario["finalClocks"] != base["finalClocks"]:
+            errors.append(f"{label} final clocks moved")
+        for index, row in enumerate(rows):
+            base_counts = base["perQuest"][index]["counts"]
+            counts = scenario["perQuest"][index]["counts"]
+            if base_counts.get("clean_win", 0) != counts.get(
+                    "clean_win", 0):
+                errors.append(
+                    f"{label} {row['graph']} clean_win moved")
+            escalation_gain = (counts.get("escalation", 0)
+                               - base_counts.get("escalation", 0))
+            costly_drop = (base_counts.get("costly_win", 0)
+                           - counts.get("costly_win", 0))
+            if escalation_gain != costly_drop:
+                errors.append(
+                    f"{label} {row['graph']} escalation gain does "
+                    "not match costly_win drop")
+            if _fact_armed(row, label):
+                if counts.get("escalation", 0) == 0:
+                    errors.append(
+                        f"{label} {row['graph']} escalation never "
+                        "routed while armed")
+            elif counts.get("escalation", 0) != 0:
+                errors.append(
+                    f"{label} {row['graph']} escalated unarmed")
+    suspected = scenarios["all_suspected"]
+    if suspected["perQuest"] != base["perQuest"]:
+        errors.append("all_suspected differs from baseline")
+    return {"graphs": len(rows), "chain": chain, "gates": rows,
+            "failureShares": shares, "seeds": len(seeds),
+            "errors": errors, "scenarios": scenarios,
+            "verified": not errors and len(rows) >= 2}
+
+
+def render_fact_chain_report(sweep):
+    seeds = sweep["seeds"]
+    gates = ", ".join(
+        f"{row['graph']} on {row['factId']} discovered"
+        for row in sweep["gates"])
+    possible = 3 ** sweep["graphs"]
+    lines = [
+        "-" * 3,
+        "id: vantarum.synthesis.fact_conditional_chain",
+        "type: synthesis",
+        "name: Fact Conditional Chain Sweep",
+        "status: draft",
+        "known: true",
+        "origin: claude_draft",
+        "export:",
+        "  bespoke: true",
+        "  voyage: false",
+        "received: 2027-01-01",
+        "tags:",
+        "  - vantarum/synthesis",
+        "-" * 3,
+        "",
+        "# Fact Conditional Chain Sweep",
+        "",
+        "Queue item 175, 2027-01-01. Draft, bespoke only, origin "
+        "claude_draft, awaiting Dave promotion. Generated by "
+        "tools/branch_sweep.py, regenerate rather than hand edit.",
+        "",
+        f"Method: every graph gating its setback on a discovered "
+        f"fact is discovered from the graphs on disk, {gates}, "
+        f"and the graphs are chained in sorted order on one "
+        f"carried state over base seeds 0 to {seeds - 1}, quest "
+        f"seeds offset by position so the checks do not share a "
+        f"roll sequence. Baseline is heat 2, toxicity 0, no "
+        f"facts known. All suspected holds every gate fact as "
+        f"suspected only. Each single scenario discovers one "
+        f"fact and no other. All discovered discovers every "
+        f"fact. Exact expectations come from failure face "
+        f"shares {sweep['failureShares']}, because the setback "
+        f"conditional only reads the fact on a failed check.",
+        "",
+    ]
+    for label, scenario in sweep["scenarios"].items():
+        expected = scenario["expected"]
+        lines.append(f"## {label}")
+        lines.append("")
+        lines.append(
+            f"Armed graphs: "
+            f"{', '.join(scenario['armedGraphs']) or 'none'}. "
+            f"Expected escalations per chain "
+            f"{expected['escalationsPerChain']}, at least one "
+            f"escalation share {expected['atLeastOneShare']}, "
+            f"all escalation share {expected['allShare']}.")
+        lines.append("")
+        lines.append(
+            f"Distinct combinations observed: "
+            f"{scenario['distinctCombinations']} of {possible}. "
+            f"Total escalations "
+            f"{scenario['totalEscalations']} over {seeds} "
+            f"chains, {scenario['escalationsPerChain']} per "
+            f"chain. At least one escalation in "
+            f"{scenario['atLeastOneEscalation']} chains, "
+            f"all quests escalate in "
+            f"{scenario['allEscalation']}. Escalation count "
+            f"distribution: " + ", ".join(
+                f"{k} escalations {n}" for k, n in
+                scenario["escalationCounts"].items()) + ".")
+        for quest in scenario["perQuest"]:
+            counts = ", ".join(
+                f"{t} {n}" for t, n in quest["counts"].items())
+            lines.append(
+                f"{quest['graph']} terminals of {seeds}: "
+                f"{counts}.")
+        clocks = ", ".join(
+            f"{k} {n}" for k, n in
+            scenario["finalClocks"].items())
+        lines.append(f"Final clocks: {clocks}.")
+        lines.append("")
+    base = sweep["scenarios"]["baseline"]
+    suspected = sweep["scenarios"]["all_suspected"]
+    full = sweep["scenarios"]["all_discovered"]
+    singles = [sweep["scenarios"][f"{row['graph']}_only"]
+               for row in sweep["gates"]]
+    lines += ["## Findings", ""]
+    lines.append(
+        f"Suspicion buys nothing. Baseline routes "
+        f"{base['totalEscalations']} escalations and all "
+        f"suspected, holding every gate fact as suspected only, "
+        f"routes {suspected['totalEscalations']}, identical "
+        f"terminals in every chain, asserted. The router "
+        f"condition reads discoveredIds only, so a suspected "
+        f"fact folds the setback into costly_win exactly as an "
+        f"unknown fact does. That is the fact analogue of the "
+        f"below threshold result in item 168, with one "
+        f"difference: a resource point under the gate is at "
+        f"least spendable elsewhere, while suspicion has no "
+        f"other reader in the branch graphs today.")
+    lines.append("")
+    for row, single, share in zip(
+            sweep["gates"], singles, sweep["failureShares"]):
+        lines.append(
+            f"Discovering {row['factId']} alone routes "
+            f"{single['totalEscalations']} escalations over "
+            f"{seeds} chains, {single['escalationsPerChain']} "
+            f"per chain against the exact failure share {share} "
+            f"for {row['graph']}, and no other graph escalates, "
+            f"asserted. Each fact arms only its own graph.")
+        lines.append("")
+    lines.append(
+        f"Discovering every fact routes "
+        f"{full['totalEscalations']} escalations over {seeds} "
+        f"chains, {full['escalationsPerChain']} per chain "
+        f"against the exact expectation of "
+        f"{full['expected']['escalationsPerChain']}, the sum of "
+        f"all four failure shares, with at least one "
+        f"escalation in {full['atLeastOneEscalation']} chains "
+        f"and all four quests escalating in "
+        f"{full['allEscalation']}. No fact repeats across "
+        f"graphs today, so there is no repeat discount to "
+        f"collect: four separate discoveries price the full "
+        f"chain, where one standing gain in item 162 armed "
+        f"two graphs at once. Fact lists are preserved "
+        f"through the chain in every routed seed, asserted, "
+        f"because branches commit clock deltas only today, "
+        f"and a fact discovered between quests would arm the "
+        f"later setback on the carried state. Clean win "
+        f"never moves in any scenario, asserted per quest, "
+        f"and every escalation gained is a costly_win lost, "
+        f"also asserted.")
+    lines.append("")
+    lines.append(
+        "The clock price is heat heavy. Three of the four "
+        "failures add heat and only the stamped tag row adds "
+        "toxicity, so a four failure chain ends heat 5 and "
+        "toxicity 1 from the heat 2 baseline, crossing the "
+        "heat threshold at 3 on the second failure. Arming "
+        "the facts changes no clock count: final clocks are "
+        "identical in every scenario, asserted, because the "
+        "conditional reads the fact after the failure clock "
+        "has already committed.")
+    lines.append("")
+    lines.append(
+        "Balance note, proposal only: if a second graph joins "
+        "any of these facts, that discovery starts pricing "
+        "like a standing repeat pair, two failure shares for "
+        "one discovery, and this sweep will discover and "
+        "price it on the next run. Until then knowledge is "
+        "priced per graph, and the suspected tier stays a "
+        "narrative state with no branch weight until a graph "
+        "gates on it directly. No corpus change in this item.")
+    lines.append("")
+    return "\n".join(lines)
+
 
 
 def main():
@@ -2036,7 +3063,60 @@ def main():
                     help="census every graph conditional kind and share")
     ap.add_argument("--conditional-census-report", default=None,
                     help="write the draft conditional census report")
+    ap.add_argument("--standing-repeat-pairs", action="store_true",
+                    help="price one standing gain arming repeat pairs")
+    ap.add_argument("--standing-repeat-pairs-report", default=None,
+                    help="write the draft standing repeat pair report")
+    ap.add_argument("--resource-chain", action="store_true",
+                    help="price the resource gated graph chain")
+    ap.add_argument("--resource-chain-report", default=None,
+                    help="write the draft resource chain report")
+    ap.add_argument("--fact-chain", action="store_true",
+                    help="price the fact gated graph chain")
+    ap.add_argument("--fact-chain-report", default=None,
+                    help="write the draft fact chain report")
     args = ap.parse_args()
+    if args.fact_chain or args.fact_chain_report:
+        sweep = sweep_fact_chain(range(args.seeds))
+        if args.fact_chain_report:
+            Path(args.fact_chain_report).write_text(
+                render_fact_chain_report(sweep))
+        print(json.dumps({"graphs": sweep["graphs"],
+                          "chain": sweep["chain"],
+                          "gates": sweep["gates"],
+                          "failureShares": sweep["failureShares"],
+                          "seeds": sweep["seeds"],
+                          "errors": sweep["errors"],
+                          "verified": sweep["verified"],
+                          "scenarios": sweep["scenarios"]},
+                         indent=2))
+        raise SystemExit(1 if sweep["errors"] else 0)
+    if args.resource_chain or args.resource_chain_report:
+        sweep = sweep_resource_chain(range(args.seeds))
+        if args.resource_chain_report:
+            Path(args.resource_chain_report).write_text(
+                render_resource_chain_report(sweep))
+        print(json.dumps({"graphs": sweep["graphs"],
+                          "chain": sweep["chain"],
+                          "gates": sweep["gates"],
+                          "failureShares": sweep["failureShares"],
+                          "seeds": sweep["seeds"],
+                          "errors": sweep["errors"],
+                          "verified": sweep["verified"],
+                          "scenarios": sweep["scenarios"]},
+                         indent=2))
+        raise SystemExit(1 if sweep["errors"] else 0)
+    if args.standing_repeat_pairs or args.standing_repeat_pairs_report:
+        sweep = sweep_standing_repeat_pairs(range(args.seeds))
+        if args.standing_repeat_pairs_report:
+            Path(args.standing_repeat_pairs_report).write_text(
+                render_standing_repeat_pair_report(sweep))
+        print(json.dumps({"pairs": sweep["pairs"],
+                          "seeds": sweep["seeds"],
+                          "errors": sweep["errors"],
+                          "verified": sweep["verified"],
+                          "results": sweep["results"]}, indent=2))
+        raise SystemExit(1 if sweep["errors"] else 0)
     if args.conditional_census or args.conditional_census_report:
         census = conditional_census(range(args.seeds))
         if args.conditional_census_report:

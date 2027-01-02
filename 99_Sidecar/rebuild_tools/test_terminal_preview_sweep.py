@@ -140,6 +140,62 @@ class TerminalPreviewSweepTest(unittest.TestCase):
                 with redirect_stdout(io.StringIO()):
                     self.assertEqual(sweep_module.main(), 1)
 
+    def test_full_chain_refresh_counts(self):
+        chain = sweep_module.full_chain(self.graphs)
+        self.assertEqual(chain, tuple(sorted(self.graphs)))
+        self.assertGreaterEqual(len(chain), 17)
+        result = sweep_module.sweep(
+            range(200), graphs=self.graphs, chain=chain)
+        self.assertEqual(result["chain"], list(chain))
+        self.assertIs(result["landed"], False)
+        for scenario in result["scenarios"].values():
+            self.assertEqual(len(scenario["perQuest"]),
+                             len(chain))
+            for quest in scenario["perQuest"]:
+                self.assertEqual(
+                    sum(quest["committed"].values()), 200)
+                self.assertEqual(
+                    sum(quest["preview"].values()), 200)
+            self.assertEqual(
+                scenario["metrics"]
+                ["chainsWithDivergedFinalState"], 200)
+            self.assertIn("finalToxicity", scenario)
+            self.assertGreater(
+                scenario["finalHeat"]["previewMean"],
+                scenario["finalHeat"]["committedMean"])
+        diverged = [q["graph"] for q in
+                    result["scenarios"]["1"]["perQuest"]
+                    if q["diverged"]]
+        self.assertIn("privilege_bypass", diverged)
+        self.assertLess(len(diverged), len(chain))
+
+    def test_refresh_report_labels_and_cli(self):
+        chain = sweep_module.full_chain(self.graphs)
+        result = sweep_module.sweep(
+            range(50), graphs=self.graphs, chain=chain)
+        text = sweep_module.render_refresh_markdown(result)
+        for label in ("status: draft", "origin: claude_draft",
+                      "bespoke: true", "voyage: false",
+                      "Proposal only", "landed nowhere",
+                      "Nothing was committed",
+                      "awaiting Dave promotion",
+                      "item 177"):
+            self.assertIn(label, text)
+        self.assertTrue(
+            sweep_module.REFRESH_REPORT.exists())
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "refresh.md"
+            argv = ["terminal_preview_sweep.py", "--refresh",
+                    "--seeds", "10", "--out", str(out)]
+            with patch("sys.argv", argv):
+                with redirect_stdout(io.StringIO()):
+                    self.assertEqual(sweep_module.main(), 0)
+            self.assertIn("Chain Refresh", out.read_text())
+            argv = argv + ["--check"]
+            with patch("sys.argv", argv):
+                with redirect_stdout(io.StringIO()):
+                    self.assertEqual(sweep_module.main(), 0)
+
 
 if __name__ == "__main__":
     unittest.main()

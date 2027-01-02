@@ -21,78 +21,94 @@ Method: every quest branch graph on disk routed over seeds 0 to 9999 in two stat
 
 ## Census by kind
 
-clock_at_least: 2 conditionals on 2 graphs, 2 distinct targets (heat at least 3 x1, toxicity at least 3 x1). Baseline escalation 4551, armed escalation 8626, armed share 0.4313 against expected 0.425.
+clock_at_least: 2 conditionals on 2 graphs, 2 distinct targets (heat at least 3 x1, toxicity at least 3 x1). Baseline escalation 454, armed escalation 862, armed share 0.431 against expected 0.425.
 
-fact_discovered: 2 conditionals on 2 graphs, 2 distinct targets (fact.anselm_twice_heard x1, fact.kel_the_unsigned x1). Baseline escalation 0, armed escalation 8150, armed share 0.4075 against expected 0.4.
+fact_discovered: 4 conditionals on 4 graphs, 4 distinct targets (fact.anselm_twice_heard x1, fact.bone_filter_fields.hidden x1, fact.hollow_support_hab.hidden x1, fact.kel_the_unsigned x1). Baseline escalation 0, armed escalation 1724, armed share 0.431 against expected 0.425.
 
-resource_at_least: 1 conditional on 1 graph, 1 distinct targets (focus at least 2 x1). Baseline escalation 0, armed escalation 4075, armed share 0.4075 against expected 0.4.
+resource_at_least: 3 conditionals on 3 graphs, 3 distinct targets (focus at least 2 x1, morale at least 2 x1, stamina at least 2 x1). Baseline escalation 0, armed escalation 1316, armed share 0.4387 against expected 0.4333.
 
-standing_at_least: 9 conditionals on 9 graphs, 7 distinct targets (faction.bone_dust_reclaimers at least 1 x2, faction.chain_choir at least 1 x1, faction.free_coil_union at least 1 x2, faction.gravewater_kin at least 1 x1, faction.guild_of_stamped_mercy at least 1 x1, faction.sepulcher_of_recovered_hands at least 1 x1, faction.white_tile_houses at least 1 x1). Baseline escalation 0, armed escalation 40959, armed share 0.4551 against expected 0.45.
+standing_at_least: 9 conditionals on 9 graphs, 7 distinct targets (faction.bone_dust_reclaimers at least 1 x2, faction.chain_choir at least 1 x1, faction.free_coil_union at least 1 x2, faction.gravewater_kin at least 1 x1, faction.guild_of_stamped_mercy at least 1 x1, faction.sepulcher_of_recovered_hands at least 1 x1, faction.white_tile_houses at least 1 x1). Baseline escalation 0, armed escalation 4086, armed share 0.454 against expected 0.45.
 
 ## Per graph
 
 ### bribery_ledger
 
-Status ready. Conditional: setback: fact fact.kel_the_unsigned discovered to escalation. Failure faces 8 of 20, expected armed share 0.4. Baseline escalation 0 of 10000 (share 0.0), armed escalation 4075 of 10000 (share 0.4075), gain 4075.
+Status ready. Conditional: setback: fact fact.kel_the_unsigned discovered to escalation. Failure faces 8 of 20, expected armed share 0.4. Baseline escalation 0 of 1000 (share 0.0), armed escalation 408 of 1000 (share 0.408), gain 408.
 
 ### forged_debts
 
-Status ready. Conditional: setback: standing with faction.guild_of_stamped_mercy at least 1 to escalation. Failure faces 9 of 20, expected armed share 0.45. Baseline escalation 0 of 10000 (share 0.0), armed escalation 4551 of 10000 (share 0.4551), gain 4551.
+Status ready. Conditional: setback: standing with faction.guild_of_stamped_mercy at least 1 to escalation. Failure faces 9 of 20, expected armed share 0.45. Baseline escalation 0 of 1000 (share 0.0), armed escalation 454 of 1000 (share 0.454), gain 454.
 
 ### furnace_negligence
 
-Status ready. Conditional: setback: toxicity at least 3 to escalation. Failure faces 8 of 20, expected armed share 0.4. Baseline escalation 0 of 10000 (share 0.0), armed escalation 4075 of 10000 (share 0.4075), gain 4075.
+Status ready. Conditional: setback: toxicity at least 3 to escalation. Failure faces 8 of 20, expected armed share 0.4. Baseline escalation 0 of 1000 (share 0.0), armed escalation 408 of 1000 (share 0.408), gain 408.
 
 ### managed_water
 
-Status ready. Conditional: setback: resource focus at least 2 to escalation. Failure faces 8 of 20, expected armed share 0.4. Baseline escalation 0 of 10000 (share 0.0), armed escalation 4075 of 10000 (share 0.4075), gain 4075.
+Status ready. Conditional: setback: resource focus at least 2 to escalation. Failure faces 8 of 20, expected armed share 0.4. Baseline escalation 0 of 1000 (share 0.0), armed escalation 408 of 1000 (share 0.408), gain 408.
 
 ### privilege_bypass
 
-Status ready. Conditional: setback: heat at least 3 to escalation. Failure faces 9 of 20, expected armed share 0.45. Baseline escalation 4551 of 10000 (share 0.4551), armed escalation 4551 of 10000 (share 0.4551), gain 0.
+Status ready. Conditional: setback: heat at least 3 to escalation. Failure faces 9 of 20, expected armed share 0.45. Baseline escalation 454 of 1000 (share 0.454), armed escalation 454 of 1000 (share 0.454), gain 0.
 
 ### succession_voices
 
-Status ready. Conditional: setback: fact fact.anselm_twice_heard discovered to escalation. Failure faces 8 of 20, expected armed share 0.4. Baseline escalation 0 of 10000 (share 0.0), armed escalation 4075 of 10000 (share 0.4075), gain 4075.
+Status ready. Conditional: setback: fact fact.anselm_twice_heard discovered to escalation. Failure faces 8 of 20, expected armed share 0.4. Baseline escalation 0 of 1000 (share 0.0), armed escalation 408 of 1000 (share 0.408), gain 408.
 
 ### the_cold_safe_receipt
 
-Status ready. Conditional: setback: standing with faction.white_tile_houses at least 1 to escalation. Failure faces 9 of 20, expected armed share 0.45. Baseline escalation 0 of 10000 (share 0.0), armed escalation 4551 of 10000 (share 0.4551), gain 4551.
+Status ready. Conditional: setback: standing with faction.white_tile_houses at least 1 to escalation. Failure faces 9 of 20, expected armed share 0.45. Baseline escalation 0 of 1000 (share 0.0), armed escalation 454 of 1000 (share 0.454), gain 454.
 
 ### the_gate_book_names
 
-Status ready. Conditional: setback: standing with faction.bone_dust_reclaimers at least 1 to escalation. Failure faces 9 of 20, expected armed share 0.45. Baseline escalation 0 of 10000 (share 0.0), armed escalation 4551 of 10000 (share 0.4551), gain 4551.
+Status ready. Conditional: setback: standing with faction.bone_dust_reclaimers at least 1 to escalation. Failure faces 9 of 20, expected armed share 0.45. Baseline escalation 0 of 1000 (share 0.0), armed escalation 454 of 1000 (share 0.454), gain 454.
 
 ### the_hand_that_prayed_twice
 
-Status ready. Conditional: setback: standing with faction.sepulcher_of_recovered_hands at least 1 to escalation. Failure faces 9 of 20, expected armed share 0.45. Baseline escalation 0 of 10000 (share 0.0), armed escalation 4551 of 10000 (share 0.4551), gain 4551.
+Status ready. Conditional: setback: standing with faction.sepulcher_of_recovered_hands at least 1 to escalation. Failure faces 9 of 20, expected armed share 0.45. Baseline escalation 0 of 1000 (share 0.0), armed escalation 454 of 1000 (share 0.454), gain 454.
 
 ### the_mournlight_manifest
 
-Status ready. Conditional: setback: standing with faction.gravewater_kin at least 1 to escalation. Failure faces 9 of 20, expected armed share 0.45. Baseline escalation 0 of 10000 (share 0.0), armed escalation 4551 of 10000 (share 0.4551), gain 4551.
+Status ready. Conditional: setback: standing with faction.gravewater_kin at least 1 to escalation. Failure faces 9 of 20, expected armed share 0.45. Baseline escalation 0 of 1000 (share 0.0), armed escalation 454 of 1000 (share 0.454), gain 454.
 
 ### the_ninth_bell_count
 
-Status ready. Conditional: setback: standing with faction.free_coil_union at least 1 to escalation. Failure faces 9 of 20, expected armed share 0.45. Baseline escalation 0 of 10000 (share 0.0), armed escalation 4551 of 10000 (share 0.4551), gain 4551.
+Status ready. Conditional: setback: standing with faction.free_coil_union at least 1 to escalation. Failure faces 9 of 20, expected armed share 0.45. Baseline escalation 0 of 1000 (share 0.0), armed escalation 454 of 1000 (share 0.454), gain 454.
+
+### the_sealed_writ_box
+
+Status draft. Conditional: setback: resource morale at least 2 to escalation. Failure faces 9 of 20, expected armed share 0.45. Baseline escalation 0 of 1000 (share 0.0), armed escalation 454 of 1000 (share 0.454), gain 454.
+
+### the_second_soft_glove
+
+Status draft. Conditional: setback: resource stamina at least 2 to escalation. Failure faces 9 of 20, expected armed share 0.45. Baseline escalation 0 of 1000 (share 0.0), armed escalation 454 of 1000 (share 0.454), gain 454.
+
+### the_settling_seals
+
+Status draft. Conditional: setback: fact fact.hollow_support_hab.hidden discovered to escalation. Failure faces 9 of 20, expected armed share 0.45. Baseline escalation 0 of 1000 (share 0.0), armed escalation 454 of 1000 (share 0.454), gain 454.
 
 ### the_short_ration_verse
 
-Status ready. Conditional: setback: standing with faction.chain_choir at least 1 to escalation. Failure faces 9 of 20, expected armed share 0.45. Baseline escalation 0 of 10000 (share 0.0), armed escalation 4551 of 10000 (share 0.4551), gain 4551.
+Status ready. Conditional: setback: standing with faction.chain_choir at least 1 to escalation. Failure faces 9 of 20, expected armed share 0.45. Baseline escalation 0 of 1000 (share 0.0), armed escalation 454 of 1000 (share 0.454), gain 454.
+
+### the_stamped_tag_row
+
+Status draft. Conditional: setback: fact fact.bone_filter_fields.hidden discovered to escalation. Failure faces 9 of 20, expected armed share 0.45. Baseline escalation 0 of 1000 (share 0.0), armed escalation 454 of 1000 (share 0.454), gain 454.
 
 ### the_unweighed_ash
 
-Status ready. Conditional: setback: standing with faction.bone_dust_reclaimers at least 1 to escalation. Failure faces 9 of 20, expected armed share 0.45. Baseline escalation 0 of 10000 (share 0.0), armed escalation 4551 of 10000 (share 0.4551), gain 4551.
+Status ready. Conditional: setback: standing with faction.bone_dust_reclaimers at least 1 to escalation. Failure faces 9 of 20, expected armed share 0.45. Baseline escalation 0 of 1000 (share 0.0), armed escalation 454 of 1000 (share 0.454), gain 454.
 
 ### the_wet_confession
 
-Status ready. Conditional: setback: standing with faction.free_coil_union at least 1 to escalation. Failure faces 9 of 20, expected armed share 0.45. Baseline escalation 0 of 10000 (share 0.0), armed escalation 4551 of 10000 (share 0.4551), gain 4551.
+Status ready. Conditional: setback: standing with faction.free_coil_union at least 1 to escalation. Failure faces 9 of 20, expected armed share 0.45. Baseline escalation 0 of 1000 (share 0.0), armed escalation 454 of 1000 (share 0.454), gain 454.
 
 ## Findings
 
-14 conditionals on 14 graphs, one per graph, every one on the setback node and every one routing failure to escalation when armed and to costly_win when not. No graph carries a conditional on a success path, so arming never touches clean_win, asserted per graph, and every escalation gained is a costly_win lost, also asserted.
+18 conditionals on 18 graphs, one per graph, every one on the setback node and every one routing failure to escalation when armed and to costly_win when not. No graph carries a conditional on a success path, so arming never touches clean_win, asserted per graph, and every escalation gained is a costly_win lost, also asserted.
 
-Standing is the dominant gate: 9 of 14 conditionals, across 7 distinct factions at standing at least 1. Two factions repeat, Bone Dust Reclaimers and Free Coil Union, so one standing gain arms two graphs at once. Fact gates are 2, clock gates are 2, and the resource gate is 1, managed_water reading focus at least 2. The gate mix is a standing system with clock, fact, and resource readers at the edges, not an even spread.
+Standing is the dominant gate: 9 of 18 conditionals, across 7 distinct factions at standing at least 1. Two factions repeat, Bone Dust Reclaimers and Free Coil Union, so one standing gain arms two graphs at once. Fact gates are 4, clock gates are 2, and the resource gate is 3, managed_water reading focus at least 2, the_second_soft_glove reading stamina at least 2, and the_sealed_writ_box reading morale at least 2. The gate mix is a standing system with clock, fact, and resource readers at the edges, not an even spread.
 
-Armed share tracks failure faces, not gate kind. Graphs with 8 failure faces arm to about 0.40 and graphs with 9 failure faces arm to about 0.45, seeded shares 0.4075 to 0.4551 against expected 0.4 and 0.45. Kind totals differ only because the graphs behind each kind carry different check lines. No tuning proposed.
+Armed share tracks failure faces, not gate kind. Graphs with 8 failure faces arm to about 0.40 and graphs with 9 failure faces arm to about 0.45, seeded shares 0.408 to 0.454 against expected 0.4 and 0.45. Kind totals differ only because the graphs behind each kind carry different check lines. No tuning proposed.
 
 One graph self arms at baseline: privilege_bypass. Baseline heat is 2, its failure adds heat 1, and its conditional reads heat at least 3, so the failure itself crosses the line and baseline escalation already equals armed escalation. The other clock gate, furnace_negligence reading toxicity at least 3 from a baseline of 0 plus a failure step of 1, does not self arm. Every standing, fact, and resource gate is exogenous at baseline: nothing in a single graph run grants standing, discovers a fact, or grants a resource before its own setback reads it.

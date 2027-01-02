@@ -101,10 +101,14 @@ class BundleGraphTests(unittest.TestCase):
 
     def test_real_graphs_ready_in_voyage(self):
         graphs = load_graphs()
-        self.assertEqual(len(graphs), 14)
+        self.assertEqual(len(graphs), 18)
         voyage, _ = compile_voyage([], graphs)
         self.assertEqual(len(voyage["questBranches"]), 14)
-        self.assertEqual(voyage["barredQuestBranches"], [])
+        self.assertEqual(voyage["barredQuestBranches"],
+                         ["quest_branch.the_sealed_writ_box",
+                          "quest_branch.the_second_soft_glove",
+                          "quest_branch.the_settling_seals",
+                          "quest_branch.the_stamped_tag_row"])
 
 
 class GraphDriftTests(unittest.TestCase):

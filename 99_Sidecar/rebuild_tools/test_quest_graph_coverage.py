@@ -19,16 +19,16 @@ class QuestGraphCoverageTest(unittest.TestCase):
     def test_live_coverage_clean(self):
         result = live_audit()
         self.assertEqual(result["errors"], [])
-        self.assertEqual(result["quests"], 15)
-        self.assertEqual(result["graphs"], 14)
-        self.assertEqual(result["covered"], 14)
-        self.assertEqual(result["exceptions"], ["quest.the_second_soft_glove"])
+        self.assertEqual(result["quests"], 18)
+        self.assertEqual(result["graphs"], 18)
+        self.assertEqual(result["covered"], 18)
+        self.assertEqual(result["exceptions"], [])
         self.assertEqual(result["uncovered"], [])
-        self.assertEqual(result["exportCounts"]["runtime"], 14)
+        self.assertEqual(result["exportCounts"]["runtime"], 18)
         self.assertEqual(result["exportCounts"]["voyage"], 14)
-        self.assertEqual(result["exportCounts"]["barred"], 0)
+        self.assertEqual(result["exportCounts"]["barred"], 4)
         self.assertEqual(len(result["exportCounts"]
-                             ["barredQuestBranches"]), 0)
+                             ["barredQuestBranches"]), 4)
 
     def test_named_exception_covers_gap(self):
         result = audit(QUESTS, GRAPHS,
@@ -99,9 +99,9 @@ class QuestGraphCoverageTest(unittest.TestCase):
         report = render_report(result)
         self.assertIn("status: ready", report)
         self.assertIn("quest.the_ninth_bell_count", report)
-        self.assertEqual(list(EXCEPTIONS), ["quest.the_second_soft_glove"])
-        self.assertIn("named exceptions 1", report)
-        self.assertIn("runtime 14, voyage 14, barred 0", report)
+        self.assertEqual(list(EXCEPTIONS), [])
+        self.assertIn("named exceptions 0", report)
+        self.assertIn("runtime 18, voyage 14, barred 4", report)
         self.assertNotIn("\u2014", report)
 
 

@@ -1,0 +1,60 @@
+{
+  "export": {
+    "bespoke": true,
+    "voyage": false
+  },
+  "id": "quest_branch.the_stamped_tag_row",
+  "nodes": {
+    "clean_win": {
+      "text": "The count agrees tag by tag in front of both crews, and the gap in the stamp sequence reads out loud with the pouch knots signed. Toma Bone-Dust signs the row closed to salvage for good, the Helix evidence patrol leaves the tags in reclaimer hands, and the quiet runoff line gets watched by number from now on."
+    },
+    "costly_win": {
+      "text": "The count holds for this cycle, paid for with your name on the signed tag row beside Toma Bone-Dust. One filter row closes to salvage on your reading, the reclaimers who stay know whose count kept the row, and the Helix Furnace Combine keeps a copy of your signature for the next gap."
+    },
+    "count_the_tag_row": {
+      "branches": {
+        "failure": {
+          "clock": {
+            "add": 1,
+            "name": "toxicity"
+          },
+          "next": "setback"
+        },
+        "strong_success": {
+          "next": "clean_win"
+        },
+        "success": {
+          "next": "costly_win"
+        }
+      },
+      "check": {
+        "difficulty": 12,
+        "label": "Count the stamped tag row tag by tag in front of both crews and read the gap in the stamp sequence out loud",
+        "modifier": 2
+      }
+    },
+    "escalation": {
+      "text": "The purge site behind the tags is already known, so the count runs past the gap to where the sequence started. The signed row names a runoff line nobody signed for, the Helix evidence patrol seals the filter row by number, and the Bone Dust Reclaimers argue over who carried purge tags into the fields. Every stamped tag at the Bone Filter Fields is read twice from now on, once for the count and once for the purge."
+    },
+    "setback": {
+      "conditionalBranches": [
+        {
+          "condition": {
+            "factId": "fact.bone_filter_fields.hidden",
+            "kind": "fact_discovered"
+          },
+          "next": "escalation"
+        },
+        {
+          "condition": null,
+          "next": "costly_win"
+        }
+      ]
+    }
+  },
+  "origin": "claude_draft",
+  "questId": "quest.the_stamped_tag_row",
+  "setbackNote": "A stamp reads cleaner than a count, and the patrol trusts the sequence over the crew.",
+  "start": "count_the_tag_row",
+  "status": "draft"
+}

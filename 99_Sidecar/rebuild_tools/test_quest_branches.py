@@ -6,7 +6,7 @@ from story_router import route
 class QuestBranchesTest(unittest.TestCase):
     def test_thirteen_graphs_validate(self):
         graphs, errors = validate_all()
-        self.assertEqual(len(graphs), 14)
+        self.assertEqual(len(graphs), 18)
         self.assertEqual(errors, [])
 
     def test_unweighed_ash_ready_promoted(self):
@@ -194,6 +194,55 @@ class QuestBranchesTest(unittest.TestCase):
         result = route(graph["nodes"], "setback", state, seed=7)
         self.assertEqual(result["finalNode"], "costly_win")
 
+    def test_second_soft_glove_draft_bespoke(self):
+        graph = load_graphs()["the_second_soft_glove"]
+        self.assertEqual(graph["status"], "draft")
+        self.assertEqual(graph["origin"], "claude_draft")
+        self.assertEqual(graph["export"],
+                         {"bespoke": True, "voyage": False})
+        self.assertNotIn("promoted", graph)
+        self.assertEqual(graph["questId"],
+                         "quest.the_second_soft_glove")
+        check = graph["nodes"][graph["start"]]["check"]
+        self.assertEqual(20 + check["modifier"] - check["difficulty"], 10)
+        result = route(graph["nodes"], graph["start"], seed=7)
+        self.assertEqual(result["finalNode"], "costly_win")
+
+    def test_second_soft_glove_stamina_escalation(self):
+        graph = load_graphs()["the_second_soft_glove"]
+        state = {"clocks": {"heat": 0, "toxicity": 0}, "discoveredIds": [],
+                 "standing": {}, "resources": {"stamina": 2}}
+        result = route(graph["nodes"], "setback", state, seed=7)
+        self.assertEqual(result["finalNode"], "escalation")
+        state["resources"] = {"stamina": 1}
+        result = route(graph["nodes"], "setback", state, seed=7)
+        self.assertEqual(result["finalNode"], "costly_win")
+
+    def test_settling_seals_draft_bespoke(self):
+        graph = load_graphs()["the_settling_seals"]
+        self.assertEqual(graph["status"], "draft")
+        self.assertEqual(graph["origin"], "claude_draft")
+        self.assertEqual(graph["export"],
+                         {"bespoke": True, "voyage": False})
+        self.assertNotIn("promoted", graph)
+        self.assertEqual(graph["questId"],
+                         "quest.the_settling_seals")
+        check = graph["nodes"][graph["start"]]["check"]
+        self.assertEqual(20 + check["modifier"] - check["difficulty"], 10)
+        result = route(graph["nodes"], graph["start"], seed=7)
+        self.assertEqual(result["finalNode"], "costly_win")
+
+    def test_settling_seals_fact_escalation(self):
+        graph = load_graphs()["the_settling_seals"]
+        state = {"clocks": {"heat": 0, "toxicity": 0},
+                 "discoveredIds": ["fact.hollow_support_hab.hidden"],
+                 "standing": {}, "resources": {}}
+        result = route(graph["nodes"], "setback", state, seed=7)
+        self.assertEqual(result["finalNode"], "escalation")
+        state["discoveredIds"] = []
+        result = route(graph["nodes"], "setback", state, seed=7)
+        self.assertEqual(result["finalNode"], "costly_win")
+
     def test_each_graph_routes_to_terminal(self):
         for name, graph in load_graphs().items():
             result = route(graph["nodes"], graph["start"], seed=7)
@@ -269,6 +318,56 @@ class QuestBranchesTest(unittest.TestCase):
                 self.assertTrue(again["promoted"][0]["alreadyReady"])
             finally:
                 promote_module.CORPUS = original
+
+    def test_stamped_tag_row_draft_bespoke(self):
+        graph = load_graphs()["the_stamped_tag_row"]
+        self.assertEqual(graph["status"], "draft")
+        self.assertEqual(graph["origin"], "claude_draft")
+        self.assertEqual(graph["export"],
+                         {"bespoke": True, "voyage": False})
+        self.assertNotIn("promoted", graph)
+        self.assertEqual(graph["questId"],
+                         "quest.the_stamped_tag_row")
+        check = graph["nodes"][graph["start"]]["check"]
+        self.assertEqual(20 + check["modifier"] - check["difficulty"], 10)
+        result = route(graph["nodes"], graph["start"], seed=7)
+        self.assertEqual(result["finalNode"], "costly_win")
+
+    def test_stamped_tag_row_fact_escalation(self):
+        graph = load_graphs()["the_stamped_tag_row"]
+        state = {"clocks": {"heat": 0, "toxicity": 0},
+                 "discoveredIds": ["fact.bone_filter_fields.hidden"],
+                 "standing": {}, "resources": {}}
+        result = route(graph["nodes"], "setback", state, seed=7)
+        self.assertEqual(result["finalNode"], "escalation")
+        state["discoveredIds"] = []
+        result = route(graph["nodes"], "setback", state, seed=7)
+        self.assertEqual(result["finalNode"], "costly_win")
+
+    def test_sealed_writ_box_draft_bespoke(self):
+        graph = load_graphs()["the_sealed_writ_box"]
+        self.assertEqual(graph["status"], "draft")
+        self.assertEqual(graph["origin"], "claude_draft")
+        self.assertEqual(graph["export"],
+                         {"bespoke": True, "voyage": False})
+        self.assertNotIn("promoted", graph)
+        self.assertEqual(graph["questId"],
+                         "quest.the_sealed_writ_box")
+        check = graph["nodes"][graph["start"]]["check"]
+        self.assertEqual(20 + check["modifier"] - check["difficulty"], 10)
+        result = route(graph["nodes"], graph["start"], seed=7)
+        self.assertEqual(result["finalNode"], "costly_win")
+
+    def test_sealed_writ_box_morale_escalation(self):
+        graph = load_graphs()["the_sealed_writ_box"]
+        state = {"clocks": {"heat": 0, "toxicity": 0},
+                 "discoveredIds": [], "standing": {},
+                 "resources": {"morale": 2}}
+        result = route(graph["nodes"], "setback", state, seed=7)
+        self.assertEqual(result["finalNode"], "escalation")
+        state["resources"] = {"morale": 1}
+        result = route(graph["nodes"], "setback", state, seed=7)
+        self.assertEqual(result["finalNode"], "costly_win")
 
     def test_conditional_escalation(self):
         graph = load_graphs()["privilege_bypass"]

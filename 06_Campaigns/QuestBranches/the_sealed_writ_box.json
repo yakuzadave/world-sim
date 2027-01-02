@@ -1,0 +1,61 @@
+{
+  "export": {
+    "bespoke": true,
+    "voyage": false
+  },
+  "id": "quest_branch.the_sealed_writ_box",
+  "nodes": {
+    "clean_win": {
+      "text": "The boxes count out loud box by box in front of the wage queue, and the quota board is corrected in the same hand that wrote it. Grat Husk signs the count beside the union witness, the chit window opens past the guard shift, and the Guild prices the witness post into the next quota instead of arguing it away."
+    },
+    "costly_win": {
+      "text": "The count holds for this shift, paid for with your name under the corrected quota board beside Grat Husk. The window opens and the queue gets paid, but the guard post keeps your signature on the writ box count, and the next mismatch at the Furnace Wage Guard will be read back to you first."
+    },
+    "count_the_writ_boxes": {
+      "branches": {
+        "failure": {
+          "clock": {
+            "add": 1,
+            "name": "heat"
+          },
+          "next": "setback"
+        },
+        "strong_success": {
+          "next": "clean_win"
+        },
+        "success": {
+          "next": "costly_win"
+        }
+      },
+      "check": {
+        "difficulty": 12,
+        "label": "Count the sealed writ boxes out loud at the chit window with a union witness signing beside the guard",
+        "modifier": 2
+      }
+    },
+    "escalation": {
+      "text": "The queue holds its nerve and will not disperse for a closed window, so the count runs past the quota boards to the boxes nobody boarded. The union witness signs a second sheet, the guard post calls the heat incident claim into the open to explain the gap, and every sealed writ box at the Furnace Wage Guard is counted twice from now on, once for the quota and once for the queue."
+    },
+    "setback": {
+      "conditionalBranches": [
+        {
+          "condition": {
+            "kind": "resource_at_least",
+            "resource": "morale",
+            "value": 2
+          },
+          "next": "escalation"
+        },
+        {
+          "condition": null,
+          "next": "costly_win"
+        }
+      ]
+    }
+  },
+  "origin": "claude_draft",
+  "questId": "quest.the_sealed_writ_box",
+  "setbackNote": "A sealed box counts for whoever holds the board, and the guard trusts the board over the queue.",
+  "start": "count_the_writ_boxes",
+  "status": "draft"
+}

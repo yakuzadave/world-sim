@@ -1,4 +1,4 @@
-"""Tests for the human play packets, queue items 105, 113, 125, 134, 140, 147, and 154."""
+"""Tests for the human play packets, queue items 105, 113, 125, 134, 140, 147, 154, 161, 167, and 174."""
 import unittest
 
 from corpus_loader import by_id
@@ -181,6 +181,79 @@ class HumanPlayPacketTest(unittest.TestCase):
                 objects[quest["clientId"]]]
         for truth in hidden_truths(held):
             self.assertNotIn(truth, text)
+
+    def test_packet_eight_second_soft_glove(self):
+        text = build_packet(
+            "quest.the_second_soft_glove", "table.spireline_rumor",
+            packet_id="vantarum.synthesis.human_play_packet_eight_70",
+            name="Human Play Packet Eight", item=161,
+            received="2026-12-31",
+            focus=["Stamina conditional: escalation at stamina 2."])
+        self.assertIn("id: vantarum.synthesis.human_play_packet_eight_70", text)
+        self.assertIn("# Human Play Packet Eight", text)
+        self.assertIn("Queue item 161", text)
+        self.assertIn("work_the_stands", text)
+        self.assertIn("resource_at_least", text)
+        self.assertIn("stamina", text)
+        self.assertIn("clock heat plus 1", text)
+        self.assertIn("Spireline Rumor Table", text)
+        self.assertIn("status draft", text)
+        self.assertIn("1d20 plus 2 against difficulty 12", text)
+        objects = by_id()
+        quest = objects["quest.the_second_soft_glove"]
+        held = [quest, objects[quest["locationId"]],
+                objects[quest["clientId"]]]
+        for truth in hidden_truths(held):
+            self.assertNotIn(truth, text)
+
+    def test_packet_nine_settling_seals(self):
+        text = build_packet(
+            "quest.the_settling_seals", "table.brownout_spire_rumor",
+            packet_id="vantarum.synthesis.human_play_packet_nine_72",
+            name="Human Play Packet Nine", item=167,
+            received="2027-01-01",
+            focus=["Fact conditional: escalation if fact discovered."])
+        self.assertIn("id: vantarum.synthesis.human_play_packet_nine_72", text)
+        self.assertIn("# Human Play Packet Nine", text)
+        self.assertIn("Queue item 167", text)
+        self.assertIn("measure_the_landings", text)
+        self.assertIn("fact_discovered", text)
+        self.assertIn("fact.hollow_support_hab.hidden", text)
+        self.assertIn("clock heat plus 1", text)
+        self.assertIn("Brownout Spire Rumor Table", text)
+        self.assertIn("status draft", text)
+        self.assertIn("1d20 plus 2 against difficulty 12", text)
+        objects = by_id()
+        quest = objects["quest.the_settling_seals"]
+        held = [quest, objects[quest["locationId"]],
+                objects[quest["clientId"]]]
+        for truth in hidden_truths(held):
+            self.assertNotIn(truth, text)
+
+    def test_packet_ten_stamped_tag_row(self):
+        text = build_packet(
+            "quest.the_stamped_tag_row", "table.sintered_barrens_rumor",
+            packet_id="vantarum.synthesis.human_play_packet_ten_75",
+            name="Human Play Packet Ten", item=174,
+            received="2027-01-01",
+            focus=["Fact conditional: escalation if fact discovered."])
+        self.assertIn("id: vantarum.synthesis.human_play_packet_ten_75", text)
+        self.assertIn("# Human Play Packet Ten", text)
+        self.assertIn("Queue item 174", text)
+        self.assertIn("count_the_tag_row", text)
+        self.assertIn("fact_discovered", text)
+        self.assertIn("fact.bone_filter_fields.hidden", text)
+        self.assertIn("clock toxicity plus 1", text)
+        self.assertIn("Sintered Barrens Rumor Table", text)
+        self.assertIn("status draft", text)
+        self.assertIn("1d20 plus 2 against difficulty 12", text)
+        objects = by_id()
+        quest = objects["quest.the_stamped_tag_row"]
+        held = [quest, objects[quest["locationId"]],
+                objects[quest["clientId"]]]
+        for truth in hidden_truths(held):
+            self.assertNotIn(truth, text)
+
 
     def test_unknown_table_rejected(self):
         with self.assertRaises(ValueError):
