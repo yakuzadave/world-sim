@@ -1,9 +1,4 @@
----
-id: location.<% tp.file.title.toLowerCase().replaceAll(" ", "_").replaceAll("-", "_") %>
-type: location
-name: "<% tp.file.title %>"
-status: draft
-known: false
+<% tp.file.include("[[snippets/front-matter-header]]", {type: "location"}) %>
 basicInfo: ""
 x: 0
 y: 0
@@ -16,29 +11,18 @@ areas: {}
 factions: []
 factionIds: []
 visualTags: []
-hiddenInfo: ""
-created: '<% tp.date.now("YYYY-MM-DD") %>'
-updated: '<% tp.date.now("YYYY-MM-DD") %>'
-export:
-  voyage: true
-  bespoke: true
-tags:
-  - vantarum/location
----
+<% tp.file.include("[[snippets/front-matter-footer]]", {voyage: "true", tag: "vantarum/location"}) %>
 
 # <% tp.file.title %>
 
 ## Description
-
+<% tp.file.cursor() %>
 ## Features
 - 
 
-## Scene Pressures
--
+<% tp.file.include("[[snippets/scene-pressures]]") %>
 
 ## History
 - 
 
-## Hidden Info
-> [!secret]
->
+<% tp.file.include("[[snippets/hidden-info]]") %>

@@ -26,7 +26,9 @@ def create(kind, name, dry_run=False, variables=None):
     dest = dest_dir / f"{slug}.md"
     if dest.exists():
         raise FileExistsError(f"object exists: {dest}")
-    text = TemplaterPy(title=name, variables=variables or {}).render(template.read_text())
+    vars_ = dict(variables or {})
+    vars_["status"] = "draft"
+    text = TemplaterPy(title=name, variables=vars_, template_path=template).render(template.read_text())
     if not dry_run:
         dest_dir.mkdir(parents=True, exist_ok=True)
         dest.write_text(text)

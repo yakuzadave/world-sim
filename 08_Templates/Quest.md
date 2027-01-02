@@ -1,9 +1,4 @@
----
-id: quest.<% tp.file.title.toLowerCase().replaceAll(" ", "_").replaceAll("-", "_") %>
-type: quest
-name: "<% tp.file.title %>"
-status: draft
-known: false
+<% tp.file.include("[[snippets/front-matter-header]]", {type: "quest"}) %>
 client: ""
 clientId: ""
 pressure: ""
@@ -15,32 +10,9 @@ factionIds: []
 noncombatRoute: ""
 consequence: ""
 reward: ""
-hiddenInfo: ""
-created: '<% tp.date.now("YYYY-MM-DD") %>'
-updated: '<% tp.date.now("YYYY-MM-DD") %>'
-export:
-  voyage: false
-  bespoke: true
-tags:
-  - vantarum/quest
----
+<% tp.file.include("[[snippets/front-matter-footer]]", {voyage: "false", tag: "vantarum/quest"}) %>
 
 # <% tp.file.title %>
-## Brief
-Concrete client or pressure. No predetermined destiny.
+<% tp.file.cursor() %><% tp.file.include("[[snippets/quest-recipe]]") %>
 
-## Obstacle
-Practical problem at the location, not abstract difficulty.
-
-## Conflicting Interests
-At least two factions or NPCs who want different outcomes.
-
-## Noncombat Route
--
-
-## Consequence
-What changes in reputation, territory, resources, access, or relationships.
-
-## Hidden Info
-> [!secret]
->
+<% tp.file.include("[[snippets/hidden-info]]") %>

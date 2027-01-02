@@ -1,9 +1,4 @@
----
-id: faction.<% tp.file.title.toLowerCase().replaceAll(" ", "_").replaceAll("-", "_") %>
-type: faction
-name: "<% tp.file.title %>"
-status: draft
-known: false
+<% tp.file.include("[[snippets/front-matter-header]]", {type: "faction"}) %>
 factionType: minor
 baseLocation: ""
 baseLocationId: ""
@@ -13,22 +8,14 @@ values: []
 conflicts: []
 conflictIds: []
 signature: ""
-hiddenInfo: ""
-created: '<% tp.date.now("YYYY-MM-DD") %>'
-updated: '<% tp.date.now("YYYY-MM-DD") %>'
-export:
-  voyage: true
-  bespoke: true
-tags:
-  - vantarum/faction
----
+<% tp.file.include("[[snippets/front-matter-footer]]", {voyage: "true", tag: "vantarum/faction"}) %>
 
 # <% tp.file.title %>
 
 ## Public Face
 
 > [!info] Description
-> 
+> <% tp.file.cursor() %>
 
 ## Wants
 - 
@@ -39,7 +26,5 @@ tags:
 ## Relationships
 - 
 
-## Hidden Info
-> [!secret]
->
+<% tp.file.include("[[snippets/hidden-info]]") %>
 

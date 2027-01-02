@@ -20,7 +20,7 @@ Queue item 135, 2027-01-02. Promoted by Dave 2026-12-31, origin claude_draft. Ge
 
 ## Counts
 
-Quests 18, branch graphs 18, covered 18, named exceptions 0, uncovered 0, errors 0.
+Quests 19, branch graphs 18, covered 18, named exceptions 1, uncovered 0, errors 0.
 
 Graph status: {'draft': 4, 'ready': 14}. Export quest branches runtime 18, voyage 14, barred 4. Barred graphs are the draft graphs, named in the export report and absent from the Voyage export.
 
@@ -43,6 +43,7 @@ Graph status: {'draft': 4, 'ready': 14}. Export quest branches runtime 18, voyag
 - quest.the_short_ration_verse (ready): quest_branch.the_short_ration_verse (ready).
 - quest.the_stamped_tag_row (draft): quest_branch.the_stamped_tag_row (draft).
 - quest.the_unweighed_ash (ready): quest_branch.the_unweighed_ash (ready).
+- quest.the_verse_at_the_gate (draft): no graph. Exception: draft quest added in content batch fifteen, branch graph queued as a later increment
 - quest.the_wet_confession (ready): quest_branch.the_wet_confession (ready).
 
 ## Findings

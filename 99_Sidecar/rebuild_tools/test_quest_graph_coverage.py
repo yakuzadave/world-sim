@@ -19,10 +19,10 @@ class QuestGraphCoverageTest(unittest.TestCase):
     def test_live_coverage_clean(self):
         result = live_audit()
         self.assertEqual(result["errors"], [])
-        self.assertEqual(result["quests"], 18)
+        self.assertEqual(result["quests"], 19)
         self.assertEqual(result["graphs"], 18)
         self.assertEqual(result["covered"], 18)
-        self.assertEqual(result["exceptions"], [])
+        self.assertEqual(result["exceptions"], ["quest.the_verse_at_the_gate"])
         self.assertEqual(result["uncovered"], [])
         self.assertEqual(result["exportCounts"]["runtime"], 18)
         self.assertEqual(result["exportCounts"]["voyage"], 14)
@@ -99,8 +99,8 @@ class QuestGraphCoverageTest(unittest.TestCase):
         report = render_report(result)
         self.assertIn("status: ready", report)
         self.assertIn("quest.the_ninth_bell_count", report)
-        self.assertEqual(list(EXCEPTIONS), [])
-        self.assertIn("named exceptions 0", report)
+        self.assertEqual(list(EXCEPTIONS), ["quest.the_verse_at_the_gate"])
+        self.assertIn("named exceptions 1", report)
         self.assertIn("runtime 18, voyage 14, barred 4", report)
         self.assertNotIn("\u2014", report)
 

@@ -255,6 +255,31 @@ class HumanPlayPacketTest(unittest.TestCase):
             self.assertNotIn(truth, text)
 
 
+    def test_packet_eleven_sealed_writ_box(self):
+        text = build_packet(
+            "quest.the_sealed_writ_box", "table.furnace_belt_rumor",
+            packet_id="vantarum.synthesis.human_play_packet_eleven_78",
+            name="Human Play Packet Eleven", item=181,
+            received="2027-01-02",
+            focus=["Resource conditional: escalation if morale at least 2."])
+        self.assertIn("id: vantarum.synthesis.human_play_packet_eleven_78", text)
+        self.assertIn("# Human Play Packet Eleven", text)
+        self.assertIn("Queue item 181", text)
+        self.assertIn("count_the_writ_boxes", text)
+        self.assertIn("resource_at_least", text)
+        self.assertIn('"morale"', text)
+        self.assertIn("clock heat plus 1", text)
+        self.assertIn("Furnace Belt Rumor Table", text)
+        self.assertIn("status draft", text)
+        self.assertIn("1d20 plus 2 against difficulty 12", text)
+        objects = by_id()
+        quest = objects["quest.the_sealed_writ_box"]
+        held = [quest, objects[quest["locationId"]],
+                objects[quest["clientId"]]]
+        for truth in hidden_truths(held):
+            self.assertNotIn(truth, text)
+
+
     def test_unknown_table_rejected(self):
         with self.assertRaises(ValueError):
             build_packet(table_id="table.no_such_table")

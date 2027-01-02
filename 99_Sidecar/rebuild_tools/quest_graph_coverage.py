@@ -33,8 +33,14 @@ REPORT = ROOT / "quest-graph-coverage-60.md"
 # in the same run, leaving zero exceptions again. Item 173
 # added The Sealed Writ Box draft quest with a named exception, and
 # item 179 built its branch graph and removed the exception
-# in the same run, leaving zero exceptions again.
-EXCEPTIONS = {}
+# in the same run, leaving zero exceptions again. Item 180
+# added The Verse at the Gate draft quest with a named
+# exception.
+EXCEPTIONS = {
+    "quest.the_verse_at_the_gate": (
+        "draft quest added in content batch fifteen, branch "
+        "graph queued as a later increment"),
+}
 
 
 def expected_export_counts(graphs):

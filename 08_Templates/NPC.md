@@ -1,29 +1,16 @@
----
-id: npc.<% tp.file.title.toLowerCase().replaceAll(" ", "_").replaceAll("-", "_") %>
-type: npc
-name: "<% tp.file.title %>"
-status: draft
-known: false
+<% tp.file.include("[[snippets/front-matter-header]]", {type: "npc"}) %>
 role: ""
 faction: ""
 factionId: ""
 location: ""
 locationId: ""
-hiddenInfo: ""
-created: '<% tp.date.now("YYYY-MM-DD") %>'
-updated: '<% tp.date.now("YYYY-MM-DD") %>'
-export:
-  voyage: true
-  bespoke: true
-tags:
-  - vantarum/npc
----
+<% tp.file.include("[[snippets/front-matter-footer]]", {voyage: "true", tag: "vantarum/npc"}) %>
 
 # <% tp.file.title %>
 
 ## Description
 > [!info] Brief description
-
+<% tp.file.cursor() %>
 ## Personality
 - 
 
@@ -35,6 +22,4 @@ tags:
 - Faction: <% tp.frontmatter.faction %>
 - Location: <% tp.frontmatter.location %>
 
-## Secrets
-> [!secret]
->
+<% tp.file.include("[[snippets/hidden-info]]", {heading: "Secrets"}) %>
